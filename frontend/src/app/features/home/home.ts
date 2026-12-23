@@ -3,15 +3,17 @@ import { Meta, Title } from '@angular/platform-browser';
 
 import { LanguageService } from '../../core/services/language.service';
 import { Hero } from './hero/hero';
+import { DailyStrip } from './daily-strip/daily-strip';
 import { Author } from './author/author';
 import { Project } from './project/project';
 import { Corpus } from './corpus/corpus';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, Author, Project, Corpus],
+  imports: [Hero, DailyStrip, Author, Project, Corpus],
   template: `
     <app-hero />
+    <app-daily-strip />
     <app-author />
     <app-project />
     <app-corpus />

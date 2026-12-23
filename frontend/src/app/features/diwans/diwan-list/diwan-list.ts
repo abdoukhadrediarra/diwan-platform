@@ -6,6 +6,7 @@ import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { Loadable, loadable } from '../../../core/api';
 import { CorpusService } from '../../../core/services/corpus.service';
 import { LanguageService } from '../../../core/services/language.service';
+import { OfflineCacheService } from '../../../core/services/offline-cache.service';
 import { DiwanSummary } from '../../../core/models/api.model';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 
@@ -18,6 +19,7 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 export class DiwanList {
   private readonly corpus = inject(CorpusService);
   protected readonly i18n = inject(LanguageService);
+  protected readonly offline = inject(OfflineCacheService);
   protected readonly remote = toSignal(loadable(inject(DiwanApi).diwans()), {
     initialValue: { state: 'loading' } as Loadable<DiwanSummary[]>,
   });

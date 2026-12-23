@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, catchError, of } from 'rxjs';
+import { Observable, catchError, from, of, switchMap } from 'rxjs';
 import { API_BASE_URL } from '../api';
+import { OfflineCacheService } from './offline-cache.service';
 
 export interface SearchResultLine {
   bayt_number: number | null;
@@ -31,6 +32,7 @@ export interface SearchResponse {
   scope: string;
   total: number;
   results: SearchResultItem[];
+  offline?: boolean;
   error?: string;
 }
 
@@ -38,6 +40,7 @@ export interface SearchResponse {
 export class SearchService {
   private readonly http = inject(HttpClient);
   private readonly apiBase = inject(API_BASE_URL);
+  private readonly offline = inject(OfflineCacheService);
 
   private get baseUrl(): string {
     const base = this.apiBase.endsWith('/') ? this.apiBase.slice(0, -1) : this.apiBase;
@@ -56,6 +59,10 @@ export class SearchService {
       });
     }
 
+    if (typeof window !== 'undefined' && !this.offline.isOnline()) {
+      return from(this.offline.searchOffline(q, scope, diwan));
+    }
+
     let params = new HttpParams()
       .set('q', q)
       .set('scope', scope);
@@ -66,6 +73,11 @@ export class SearchService {
 
     return this.http.get<SearchResponse>(this.baseUrl, { params }).pipe(
       catchError((err) => {
+        if (typeof window !== 'undefined' && (err?.status === 0 || !this.offline.isOnline())) {
+          return from(this.offline.searchOffline(q, scope, diwan)).pipe(
+            switchMap((res) => of(res)),
+          );
+        }
         const message = err?.error?.error || 'Une erreur est survenue lors de la recherche.';
         return of({
           query: q,
@@ -75,7 +87,7 @@ export class SearchService {
           results: [],
           error: message,
         });
-      })
+      }),
     );
   }
 }

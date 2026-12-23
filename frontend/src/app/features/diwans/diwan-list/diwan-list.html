@@ -25,6 +25,11 @@
                 <strong>{{ d.poemCount | number }}</strong>
                 {{ i18n.t(d.poemCount > 1 ? 'diwan.poemsOnline' : 'diwan.poemOnline') }}
               }
+              @if (offline.cachedCountForDiwan(d.slug) > 0) {
+                <span class="offline-badge ms-2">
+                  {{ i18n.t('offline.diwanSavedBadge').replace('{count}', '' + offline.cachedCountForDiwan(d.slug)) }}
+                </span>
+              }
             </span>
           </a>
         </li>

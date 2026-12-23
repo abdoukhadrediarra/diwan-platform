@@ -11,6 +11,7 @@ from django.db.models import Count, IntegerField, Prefetch, Q, Sum, Value
 from django.http import HttpResponse
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -55,6 +56,7 @@ class ApiRootView(APIView):
                 "corpus": base + "corpus/",
                 "diwans": base + "diwans/",
                 "one_diwan": base + "diwans/diwan-01/",
+                "diwan_bundle": base + "diwans/diwan-01/bundle/",
                 "one_poem": base + "diwans/diwan-01/poems/008/",
                 "search": base + "search/?q=",
             },
@@ -102,6 +104,82 @@ class PoemDetailView(RetrieveAPIView):
         queryset = Poem.objects.select_related("diwan").prefetch_related(Prefetch("lines", queryset=lines))
         return get_object_or_404(queryset, diwan__slug=self.kwargs["diwan"], slug=self.kwargs["poem"],
                                  status=Status.PUBLISHED)
+
+
+class DiwanBundleView(APIView):
+    """Return one diwan plus all of its published poems (lines & transcriptions) for offline download."""
+
+    def get(self, request, diwan: str):
+        diwan_obj = get_object_or_404(diwans_with_counts(), slug=diwan)
+        lines_qs = Line.objects.order_by("position").prefetch_related(
+            Prefetch("transcriptions", queryset=LineTranscription.objects.all())
+        )
+        poems = list(
+            Poem.objects.filter(diwan=diwan_obj, status=Status.PUBLISHED)
+            .select_related("diwan")
+            .prefetch_related(Prefetch("lines", queryset=lines_qs))
+            .order_by("number")
+        )
+        diwan_obj.published_poems = poems
+        diwan_data = DiwanDetailSerializer(diwan_obj).data
+
+        diwan_ref = {
+            "number": diwan_obj.number,
+            "slug": diwan_obj.slug,
+            "title": diwan_obj.title,
+        }
+
+        poems_data = []
+        total = len(poems)
+        for idx, poem in enumerate(poems):
+            prev_poem = poems[idx - 1] if idx > 0 else None
+            next_poem = poems[idx + 1] if idx + 1 < total else None
+            pdf_base = reverse("api-poem-pdf", kwargs={"diwan": diwan_obj.slug, "poem": poem.slug})
+            pdf_full = request.build_absolute_uri(pdf_base)
+            lines_data = [
+                {
+                    "position": line.position,
+                    "section": line.section,
+                    "kind": line.kind,
+                    "bayt_number": line.bayt_number,
+                    "hemistichs": line.hemistichs,
+                    "transcription": {t.style: t.parts for t in line.transcriptions.all()},
+                }
+                for line in poem.lines.all()
+            ]
+            poems_data.append({
+                "code": poem.code,
+                "number": poem.number,
+                "slug": poem.slug,
+                "title": poem.title,
+                "title_source": poem.title_source,
+                "is_acrostic": poem.is_acrostic,
+                "acrostic_match": poem.acrostic_match,
+                "incipit": poem.incipit,
+                "bayt_count": poem.bayt_count,
+                "hemistichs_per_bayt": poem.hemistichs_per_bayt,
+                "diwan": diwan_ref,
+                "lines": lines_data,
+                "previous": (
+                    {"slug": prev_poem.slug, "title": prev_poem.title, "number": prev_poem.number}
+                    if prev_poem else None
+                ),
+                "next": (
+                    {"slug": next_poem.slug, "title": next_poem.title, "number": next_poem.number}
+                    if next_poem else None
+                ),
+                "downloads": {
+                    "pdf": pdf_full,
+                    "pdf_transcription": f"{pdf_full}?transcription=1",
+                    "pdf_wolofal": f"{pdf_full}?script=wolofal",
+                    "pdf_wolofal_transcription": f"{pdf_full}?script=wolofal&transcription=1",
+                },
+            })
+
+        return Response({
+            "diwan": diwan_data,
+            "poems": poems_data,
+        })
 
 
 class SearchView(APIView):

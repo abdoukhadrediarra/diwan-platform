@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/api_client.dart';
 import '../../core/config.dart';
-import '../../core/format.dart';
+import '../../core/i18n.dart';
+import '../../core/offline_cache.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
+import '../../data/corpus_static.dart';
+import '../../shared/widgets/script_toggle.dart';
 
-/// The address of the Django API, to reach the computer from an emulator or a real phone.
+/// Application settings: interface language, reading theme/font/script, offline cache, Django API address.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -35,19 +38,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _save() async {
-    await SettingsScope.of(context).setApiBaseUrl(_controller.text);
+    final settings = SettingsScope.of(context);
+    await settings.setApiBaseUrl(_controller.text);
     if (!mounted) return;
-    _controller.text = SettingsScope.of(context).apiBaseUrl;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Adresse enregistrée.')));
+    _controller.text = settings.apiBaseUrl;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(settings.strings.t('settings.saved'))),
+    );
   }
 
   Future<void> _test() async {
+    final strings = SettingsScope.of(context).strings;
     setState(() => _testing = true);
     final url = _controller.text.trim().replaceAll(RegExp(r'/+$'), '');
     String message;
     try {
       final corpus = await ApiClient(url).corpus();
-      message = 'Connexion réussie : ${plural(corpus.poemCount, 'khassida', 'khassaïdes')} en ligne.';
+      final countText = strings.countLabel(corpus.poemCount, 'detail.singlePoem', 'detail.poemsCount');
+      message = strings.t('settings.testSuccess', {'count': countText});
     } catch (e) {
       message = '$e';
     }
@@ -56,50 +64,266 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _clearCache() async {
+    final strings = SettingsScope.of(context).strings;
+    final cache = CacheScope.of(context);
+    if (cache.pinnedPoemCount > 0) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(strings.t('settings.cacheClear')),
+          content: Text(strings.t('offline.clearConfirm', {'count': '${cache.pinnedPoemCount}'})),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(strings.t('action.cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(strings.t('action.confirm')),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    await cache.clear();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(strings.t('settings.cacheCleared'))),
+    );
+  }
+
+  String _formatBytes(int bytes) {
+    if (bytes < 1024) return '$bytes o';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} Ko';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(2)} Mo';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final strings = settings.strings;
+    final palette = DiwanPalette.of(context);
+    final cache = CacheScope.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Paramètres')),
+      appBar: AppBar(title: Text(strings.t('settings.title'))),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text('Adresse du serveur', style: TextStyle(fontFamily: arabicFont, fontSize: 26, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          const Text(
-            'L\u2019application lit les poèmes depuis l\u2019API Django. Pendant le développement, indiquez ici l\u2019adresse de l\u2019ordinateur qui fait tourner le backend.',
-            style: TextStyle(color: DiwanColors.muted, height: 1.5),
+          // Language
+          Text(
+            strings.t('settings.languageTitle'),
+            style: TextStyle(fontFamily: arabicFont, fontSize: 24, fontWeight: FontWeight.w700, color: palette.ink),
+          ),
+          const SizedBox(height: 4),
+          Text(strings.t('settings.languageDesc'), style: TextStyle(color: palette.muted, height: 1.45)),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final lang in AppLanguage.values)
+                ChoiceChip(
+                  label: Text('${lang.shortCode} · ${lang.label}'),
+                  selected: settings.language == lang,
+                  showCheckmark: false,
+                  selectedColor: palette.emerald,
+                  labelStyle: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: settings.language == lang ? palette.onEmerald : palette.ink,
+                  ),
+                  onSelected: (_) => settings.setLanguage(lang),
+                ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const Divider(),
+          const SizedBox(height: 20),
+
+          // Reading & Appearance
+          Text(
+            strings.t('settings.readingTitle'),
+            style: TextStyle(fontFamily: arabicFont, fontSize: 24, fontWeight: FontWeight.w700, color: palette.ink),
+          ),
+          const SizedBox(height: 12),
+          Text(strings.t('reader.themeLabel'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final t in ReaderTheme.values)
+                ChoiceChip(
+                  label: Text(strings.t(_themeKey(t))),
+                  selected: settings.readerTheme == t,
+                  showCheckmark: false,
+                  selectedColor: palette.emerald,
+                  labelStyle: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: settings.readerTheme == t ? palette.onEmerald : palette.ink,
+                  ),
+                  onSelected: (_) => settings.setReaderTheme(t),
+                ),
+            ],
           ),
           const SizedBox(height: 16),
-          TextField(
-            controller: _controller,
-            keyboardType: TextInputType.url,
-            autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Adresse de l\u2019API', hintText: 'http://192.168.1.20:8000/api/v1'),
+          Text(strings.t('reader.fontSizeLabel'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+          Row(
+            children: [
+              OutlinedButton(
+                onPressed: settings.fontSizeLevel > 1 ? settings.decreaseFontSize : null,
+                child: const Text('A-'),
+              ),
+              Expanded(
+                child: Slider(
+                  min: 1,
+                  max: 5,
+                  divisions: 4,
+                  value: settings.fontSizeLevel.toDouble(),
+                  activeColor: palette.emerald,
+                  onChanged: (v) => settings.setFontSizeLevel(v.round()),
+                ),
+              ),
+              Text('${settings.fontSizeLevel}/5', style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                onPressed: settings.fontSizeLevel < 5 ? settings.increaseFontSize : null,
+                child: const Text('A+'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(strings.t('script.label'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+          const SizedBox(height: 8),
+          const Align(alignment: AlignmentDirectional.centerStart, child: ScriptToggle()),
+          const SizedBox(height: 8),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(strings.t('poem.showTranscription'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.ink)),
+            subtitle: Text(strings.t('poem.transcriptionSub'), style: TextStyle(color: palette.muted)),
+            value: settings.showTranscription,
+            onChanged: settings.setShowTranscription,
+          ),
+          const SizedBox(height: 16),
+          const Divider(),
+          const SizedBox(height: 20),
+
+          // Offline cache
+          Text(
+            strings.t('settings.cacheTitle'),
+            style: TextStyle(fontFamily: arabicFont, fontSize: 24, fontWeight: FontWeight.w700, color: palette.ink),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            strings.t('settings.cacheCount', {'count': '${cache.cachedPoemCount}'}),
+            style: TextStyle(color: palette.muted, height: 1.45),
+          ),
+          if (cache.pinnedPoemCount > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                strings.t('offline.pinnedCount', {'count': '${cache.pinnedPoemCount}'}),
+                style: TextStyle(color: palette.emerald, fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              strings.t('offline.storageSize', {'size': _formatBytes(cache.approximateBytes())}),
+              style: TextStyle(color: palette.muted, fontSize: 13),
+            ),
+          ),
+          if (staticDiwans.any((d) => cache.cachedCountForDiwan(d.slug) > 0)) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final d in staticDiwans)
+                  if (cache.cachedCountForDiwan(d.slug) > 0)
+                    Chip(
+                      avatar: Icon(Icons.offline_pin, size: 16, color: palette.emerald),
+                      label: Text(
+                        '${strings.t('diwan.label')} ${d.number} · ${cache.cachedCountForDiwan(d.slug)}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: cache.cachedPoemCount > 0 ? _clearCache : null,
+              icon: const Icon(Icons.delete_sweep_outlined),
+              label: Text(strings.t('settings.cacheClear')),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Divider(),
+          const SizedBox(height: 20),
+
+          // Server address
+          Text(
+            strings.t('settings.serverTitle'),
+            style: TextStyle(fontFamily: arabicFont, fontSize: 24, fontWeight: FontWeight.w700, color: palette.ink),
+          ),
+          const SizedBox(height: 6),
+          Text(strings.t('settings.serverDesc'), style: TextStyle(color: palette.muted, height: 1.5)),
+          const SizedBox(height: 16),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: TextField(
+              controller: _controller,
+              keyboardType: TextInputType.url,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: strings.t('settings.apiLabel'),
+                hintText: 'http://192.168.1.20:8000/api/v1',
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            ActionChip(label: const Text('Émulateur Android'), onPressed: () => _controller.text = ApiConfig.androidEmulator),
-            ActionChip(label: const Text('Simulateur iOS'), onPressed: () => _controller.text = ApiConfig.localComputer),
-            ActionChip(label: const Text('Valeur par défaut'), onPressed: () => _controller.text = ApiConfig.defaultBaseUrl),
+            ActionChip(label: Text(strings.t('settings.androidChip')), onPressed: () => _controller.text = ApiConfig.androidEmulator),
+            ActionChip(label: Text(strings.t('settings.iosChip')), onPressed: () => _controller.text = ApiConfig.localComputer),
+            ActionChip(label: Text(strings.t('settings.defaultChip')), onPressed: () => _controller.text = ApiConfig.defaultBaseUrl),
           ]),
           const SizedBox(height: 20),
           Row(children: [
-            Expanded(child: OutlinedButton(onPressed: _testing ? null : _test, child: Text(_testing ? 'Test…' : 'Tester la connexion'))),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: _testing ? null : _test,
+                child: Text(_testing ? strings.t('settings.testing') : strings.t('settings.test')),
+              ),
+            ),
             const SizedBox(width: 12),
-            Expanded(child: FilledButton(onPressed: _save, child: const Text('Enregistrer'))),
+            Expanded(
+              child: FilledButton(
+                onPressed: _save,
+                child: Text(strings.t('settings.save')),
+              ),
+            ),
           ]),
           const SizedBox(height: 28),
-          const Text('Téléphone réel', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          Text(strings.t('settings.realPhoneTitle'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: palette.ink)),
           const SizedBox(height: 6),
-          const Text(
-            '1. Téléphone et ordinateur sur le même Wi-Fi.\n'
-            '2. Sur l\u2019ordinateur : python manage.py runserver 0.0.0.0:8000\n'
-            '3. Ajouter l\u2019adresse IP de l\u2019ordinateur à DJANGO_ALLOWED_HOSTS.\n'
-            '4. Ici : http://<adresse IP>:8000/api/v1',
-            style: TextStyle(height: 1.6),
-          ),
+          Text(strings.t('settings.realPhoneSteps'), style: TextStyle(height: 1.6, color: palette.ink)),
         ],
       ),
     );
+  }
+
+  String _themeKey(ReaderTheme theme) {
+    switch (theme) {
+      case ReaderTheme.light:
+        return 'reader.themeLight';
+      case ReaderTheme.sepia:
+        return 'reader.themeSepia';
+      case ReaderTheme.dark:
+        return 'reader.themeDark';
+    }
   }
 }

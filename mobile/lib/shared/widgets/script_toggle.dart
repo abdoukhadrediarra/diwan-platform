@@ -11,8 +11,12 @@ class ScriptToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
+    final palette = DiwanPalette.of(context);
+    final strings = settings.strings;
+
     return Wrap(
       spacing: 8,
+      runSpacing: 8,
       alignment: WrapAlignment.center,
       children: [
         for (final script in ArabicScript.values)
@@ -20,15 +24,15 @@ class ScriptToggle extends StatelessWidget {
             selected: settings.script == script,
             onSelected: (_) => settings.setScript(script),
             showCheckmark: false,
-            selectedColor: DiwanColors.emerald,
-            backgroundColor: Colors.white,
-            side: const BorderSide(color: DiwanColors.rule),
+            selectedColor: palette.emerald,
+            backgroundColor: palette.inputFill,
+            side: BorderSide(color: settings.script == script ? palette.emerald : palette.rule),
             labelStyle: TextStyle(
               fontWeight: FontWeight.w600,
-              color: settings.script == script ? Colors.white : DiwanColors.ink,
+              color: settings.script == script ? palette.onEmerald : palette.ink,
             ),
             label: Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(script.label),
+              Text(strings.t('script.${script.name}')),
               const SizedBox(width: 8),
               Text(
                 script.sample,
@@ -36,7 +40,7 @@ class ScriptToggle extends StatelessWidget {
                 style: arabicStyle(
                   size: 17,
                   height: 1.1,
-                  color: settings.script == script ? Colors.white : DiwanColors.ink,
+                  color: settings.script == script ? palette.onEmerald : palette.ink,
                   script: script,
                 ),
               ),

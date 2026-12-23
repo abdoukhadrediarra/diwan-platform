@@ -31,9 +31,11 @@
 
 <section class="verse" aria-label="Un vers du corpus">
   <div class="container">
-    <app-bayt [bayt]="bayt" />
-    <p class="verse-caption">
-      {{ captionParts[0] }}<span class="ar" lang="ar">{{ bayt.poemName }}</span>{{ captionParts[1] }}
-    </p>
+    <div class="verse-frame">
+      <app-bayt [bayt]="bayt" />
+      <p class="verse-caption">
+        {{ captionParts[0] }}<span class="ar" lang="ar">{{ bayt.poemName }}</span>{{ captionParts[1] }}
+      </p>
+    </div>
   </div>
 </section>

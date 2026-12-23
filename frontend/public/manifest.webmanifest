@@ -1,0 +1,16 @@
+{
+  "name": "Diwan — Khassaïdes de Cheikh Ahmadou Bamba",
+  "short_name": "Diwan",
+  "description": "Les sept diwans de Cheikh Ahmadou Bamba, vocalisés, transcrits et disponibles hors-ligne.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0f5a44",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
