@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { SearchResponse, SearchResultItem, SearchService } from '../../core/services/search.service';
+import { OfflineCacheService } from '../../core/services/offline-cache.service';
 import { LanguageService } from '../../core/services/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { Breadcrumb } from '../../shared/breadcrumb/breadcrumb';
@@ -18,6 +19,7 @@ export class SearchPage implements OnInit {
   private readonly searchService = inject(SearchService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  protected readonly offline = inject(OfflineCacheService);
   protected readonly lang = inject(LanguageService);
 
   readonly query = signal('');

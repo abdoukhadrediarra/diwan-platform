@@ -42,7 +42,7 @@ class PoemLine {
     required this.kind,
     required this.baytNumber,
     required this.hemistichs,
-    required this.acrosticSpans,
+    this.acrosticSpans = const [],
     required this.transcription,
   });
 

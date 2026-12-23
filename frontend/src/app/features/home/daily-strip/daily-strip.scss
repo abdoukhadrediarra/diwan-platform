@@ -1,0 +1,130 @@
+.daily-strip {
+  padding-block: 2rem 0.5rem;
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.daily-grid.single {
+  grid-template-columns: minmax(0, 44rem);
+  justify-content: center;
+}
+
+.daily-card {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.35rem 1.5rem;
+  background: #fbfcfa;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--emerald);
+  border-radius: .75rem;
+  box-shadow: 0 4px 14px rgba(15, 90, 68, .05);
+}
+
+.daily-card-today {
+  border-top-color: var(--gold);
+}
+
+.daily-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.daily-kicker {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--emerald);
+}
+
+.daily-kicker-gold {
+  color: var(--gold);
+}
+
+.hijri-pill {
+  padding: .18rem .65rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--stone);
+  border-radius: 999px;
+}
+
+.daily-dismiss {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 .25rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+.daily-poem-title {
+  margin: .15rem 0 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: right;
+}
+
+.daily-meta {
+  margin: 0;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+.daily-progress {
+  height: 5px;
+  background: var(--stone);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: .2rem;
+}
+
+.daily-progress-bar {
+  height: 100%;
+  background: var(--emerald);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+.daily-actions {
+  margin-top: auto;
+  padding-top: .75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.daily-btn,
+.daily-btn-outline {
+  padding: .5rem 1.15rem;
+  font-size: .92rem;
+}
+
+.daily-btn-outline {
+  border-color: var(--emerald);
+  color: var(--emerald);
+
+  &:hover {
+    background: var(--emerald);
+    color: #fff;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+}

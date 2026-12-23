@@ -1,0 +1,56 @@
+@if (progress.lastRead() || dailyPick()) {
+  <section class="daily-strip" [attr.aria-label]="i18n.t('daily.ofTheDay')">
+    <div class="container">
+      <div class="daily-grid" [class.single]="!progress.lastRead() || !dailyPick()">
+        @if (progress.lastRead(); as r) {
+          <article class="daily-card daily-card-resume">
+            <div class="daily-card-head">
+              <span class="daily-kicker">{{ i18n.t('daily.resumeTitle') }}</span>
+              <button type="button" class="daily-dismiss" [title]="i18n.t('daily.dismiss')"
+                      [attr.aria-label]="i18n.t('daily.dismiss')" (click)="progress.clear()">
+                ×
+              </button>
+            </div>
+            <h3 class="daily-poem-title ar" lang="ar">{{ r.title }}</h3>
+            <p class="daily-meta">
+              {{ i18n.t('diwan.label') }} {{ r.diwanNumber }} · {{ i18n.t('poem.label') }} {{ r.poemNumber }} · {{ resumeProgressText() }}
+            </p>
+            @if (r.baytCount > 0) {
+              <div class="daily-progress" aria-hidden="true">
+                <div class="daily-progress-bar" [style.width.%]="progressPct()"></div>
+              </div>
+            }
+            <div class="daily-actions">
+              <a class="btn btn-primary daily-btn"
+                 [routerLink]="['/diwans', r.diwanSlug, r.poemSlug]"
+                 [queryParams]="{ bayt: r.baytNumber }">
+                {{ i18n.t('daily.resumeAction') }} →
+              </a>
+            </div>
+          </article>
+        }
+
+        @if (dailyPick(); as pick) {
+          <article class="daily-card daily-card-today">
+            <div class="daily-card-head">
+              <span class="daily-kicker daily-kicker-gold">{{ i18n.t('daily.ofTheDay') }}</span>
+              @if (hijriDate()) {
+                <span class="hijri-pill">{{ hijriDate() }}</span>
+              }
+            </div>
+            <h3 class="daily-poem-title ar" lang="ar">{{ pick.poem.title }}</h3>
+            <p class="daily-meta">
+              {{ i18n.t('diwan.label') }} {{ pick.diwan.number }} · {{ pick.poem.bayt_count | number }} {{ i18n.t('poem.abyat') }}
+            </p>
+            <div class="daily-actions">
+              <a class="btn btn-outline-secondary daily-btn-outline"
+                 [routerLink]="['/diwans', pick.diwan.slug, pick.poem.slug]">
+                {{ i18n.t('daily.readNow') }} →
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

@@ -8,6 +8,7 @@ import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { Loadable, loadable } from '../../../core/api';
 import { DiwanDetail, PoemSummary } from '../../../core/models/api.model';
 import { FavoritesService } from '../../../core/services/favorites.service';
+import { OfflineCacheService } from '../../../core/services/offline-cache.service';
 import { normalizeArabic } from '../../../core/arabic';
 import { LanguageService } from '../../../core/services/language.service';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
@@ -22,6 +23,7 @@ import { NotFound } from '../../../shared/not-found/not-found';
 export class DiwanDetailPage {
   private readonly api = inject(DiwanApi);
   protected readonly favorites = inject(FavoritesService);
+  protected readonly offline = inject(OfflineCacheService);
   protected readonly i18n = inject(LanguageService);
 
   protected readonly diwan = toSignal(
@@ -78,6 +80,11 @@ export class DiwanDetailPage {
     this.currentPage.set(1);
   }
 
+  protected clearSearch(): void {
+    this.query.set('');
+    this.currentPage.set(1);
+  }
+
   protected setPage(page: number): void {
     if (page >= 1 && page <= this.totalPages() && page !== this.currentPage()) {
       this.currentPage.set(page);
@@ -106,6 +113,18 @@ export class DiwanDetailPage {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
+  }
+
+  protected async downloadOffline(slug: string): Promise<void> {
+    try {
+      await this.api.downloadDiwanOffline(slug);
+    } catch (err) {
+      console.error('Erreur téléchargement hors-ligne du diwan', err);
+    }
+  }
+
+  protected async removeOffline(slug: string): Promise<void> {
+    await this.offline.removeDiwanPoems(slug);
   }
 
   protected toggleFavorite(event: Event, poem: PoemSummary, diwan: DiwanDetail): void {

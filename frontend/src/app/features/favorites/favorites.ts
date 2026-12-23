@@ -3,6 +3,8 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { FavoritesService, FavoritePoem } from '../../core/services/favorites.service';
+import { DiwanApi } from '../../core/services/diwan-api.service';
+import { OfflineCacheService } from '../../core/services/offline-cache.service';
 import { LanguageService } from '../../core/services/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { normalizeArabic } from '../../core/arabic';
@@ -15,9 +17,23 @@ import { Breadcrumb } from '../../shared/breadcrumb/breadcrumb';
   styleUrl: './favorites.scss',
 })
 export class FavoritesPage {
+  private readonly api = inject(DiwanApi);
+  protected readonly offline = inject(OfflineCacheService);
   protected readonly favoritesService = inject(FavoritesService);
   protected readonly lang = inject(LanguageService);
   protected readonly query = signal('');
+
+  protected readonly pinnedFavCount = computed(() =>
+    this.favoritesService.favorites().filter((p) => this.offline.isPoemPinned(p.diwanSlug, p.slug)).length,
+  );
+
+  protected async downloadFavoritesOffline(): Promise<void> {
+    try {
+      await this.api.downloadFavoritesOffline(this.favoritesService.favorites());
+    } catch (err) {
+      console.error('Erreur téléchargement hors-ligne des favoris', err);
+    }
+  }
 
   protected readonly filteredFavorites = computed(() => {
     const list = this.favoritesService.favorites();
@@ -41,6 +57,10 @@ export class FavoritesPage {
 
   protected onSearch(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
+  }
+
+  protected clearSearch(): void {
+    this.query.set('');
   }
 
   protected remove(event: Event, code: string): void {

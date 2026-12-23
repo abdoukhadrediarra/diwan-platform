@@ -458,5 +458,175 @@ export const TRANSLATIONS: Record<string, Entry> = {
     ar: 'عرض القصائد من {start} إلى {end} من أصل {total}',
     wo: 'Wone xasida yi jóoge {start} ba {end} ci {total}',
   },
+
+  // ---------------------------------------------------------------- daily reading & resume
+  'daily.resumeTitle': {
+    fr: 'Reprendre la lecture',
+    en: 'Resume reading',
+    ar: 'استكمال القراءة',
+    wo: 'Kontine njàng mi',
+  },
+  'daily.resumeAction': {
+    fr: 'Reprendre',
+    en: 'Resume',
+    ar: 'متابعة',
+    wo: 'Kontine',
+  },
+  'daily.baytProgress': {
+    fr: 'Bayt {current} / {total}',
+    en: 'Bayt {current} / {total}',
+    ar: 'البيت {current} / {total}',
+    wo: 'Bayt {current} / {total}',
+  },
+  'daily.ofTheDay': {
+    fr: 'Khassida du jour',
+    en: 'Khassida of the day',
+    ar: 'قصيدة اليوم',
+    wo: 'Xasida bu bés bi',
+  },
+  'daily.readNow': {
+    fr: 'Lire maintenant',
+    en: 'Read now',
+    ar: 'اقرأ الآن',
+    wo: 'Jàng leegi',
+  },
+  'daily.dismiss': {
+    fr: 'Masquer',
+    en: 'Dismiss',
+    ar: 'إخفاء',
+    wo: 'Nëbb',
+  },
+
+  // ---------------------------------------------------------------- recitation mode
+  'recite.mode': {
+    fr: 'Mode récitation',
+    en: 'Recitation mode',
+    ar: 'وضع التلاوة',
+    wo: 'Melo wu jàng',
+  },
+  'recite.exit': {
+    fr: 'Quitter',
+    en: 'Exit',
+    ar: 'خروج',
+    wo: 'Génn',
+  },
+  'recite.play': {
+    fr: 'Défiler',
+    en: 'Auto-scroll',
+    ar: 'تمرير تلقائي',
+    wo: 'Doox',
+  },
+  'recite.pause': {
+    fr: 'Pause',
+    en: 'Pause',
+    ar: 'إيقاف مؤقت',
+    wo: 'Taxaw',
+  },
+  'recite.screenAwake': {
+    fr: 'Écran actif',
+    en: 'Screen awake',
+    ar: 'الشاشة نشطة',
+    wo: 'Ekraan bi ubbi na',
+  },
+
+  // ---------------------------------------------------------------- per-bayt actions
+  'bayt.copy': {
+    fr: 'Copier le bayt',
+    en: 'Copy bayt',
+    ar: 'نسخ البيت',
+    wo: 'Duppi bayt bi',
+  },
+  'bayt.copied': {
+    fr: 'Bayt copié !',
+    en: 'Bayt copied!',
+    ar: 'تم نسخ البيت!',
+    wo: 'Bayt bi duppiku na!',
+  },
+  'bayt.share': {
+    fr: 'Partager le bayt',
+    en: 'Share bayt',
+    ar: 'مشاركة البيت',
+    wo: 'Séddale bayt bi',
+  },
+  'bayt.bookmarkHere': {
+    fr: 'Marquer ici',
+    en: 'Bookmark here',
+    ar: 'حفظ الموضع',
+    wo: 'Denc fii',
+  },
+  'bayt.bookmarked': {
+    fr: 'Position enregistrée',
+    en: 'Position saved',
+    ar: 'تم حفظ الموضع',
+    wo: 'Béréb bi dencu na',
+  },
+
+  // ---------------------------------------------------------------- offline mode
+  'offline.banner': {
+    fr: 'Mode hors-ligne · {count} khassaïdes disponibles localement.',
+    en: 'Offline mode · {count} khassaïdes available locally.',
+    ar: 'وضع عدم الاتصال · {count} قصيدة متاحة محليًا.',
+    wo: 'Dox ci biir àll · {count} xasida jàppandi nañu.',
+  },
+  'offline.downloadDiwan': {
+    fr: 'Télécharger hors-ligne',
+    en: 'Download offline',
+    ar: 'تنزيل للقراءة دون إنترنت',
+    wo: 'Yeb ngir jàng ci biir àll',
+  },
+  'offline.downloadingProgress': {
+    fr: 'Téléchargement : {done} / {total}',
+    en: 'Downloading: {done} / {total}',
+    ar: 'جارٍ التنزيل: {done} / {total}',
+    wo: 'Yeb gi: {done} / {total}',
+  },
+  'offline.savedCount': {
+    fr: '{saved} / {total} disponibles hors-ligne',
+    en: '{saved} / {total} available offline',
+    ar: '{saved} / {total} متاحة دون إنترنت',
+    wo: '{saved} / {total} dencu nañu ci biir àll',
+  },
+  'offline.ready': {
+    fr: 'Disponible hors-ligne',
+    en: 'Available offline',
+    ar: 'متاح دون إنترنت',
+    wo: 'Jàppandi na ci biir àll',
+  },
+  'offline.removeDiwan': {
+    fr: 'Retirer',
+    en: 'Remove',
+    ar: 'إزالة',
+    wo: 'Màbb',
+  },
+  'offline.savePoem': {
+    fr: 'Hors-ligne',
+    en: 'Offline',
+    ar: 'حفظ دون إنترنت',
+    wo: 'Denc',
+  },
+  'offline.savedPoem': {
+    fr: 'Enregistré hors-ligne',
+    en: 'Saved offline',
+    ar: 'محفوظ دون إنترنت',
+    wo: 'Dencu na',
+  },
+  'offline.downloadFavorites': {
+    fr: 'Disponible hors-ligne',
+    en: 'Save offline',
+    ar: 'حفظ دون إنترنت',
+    wo: 'Denc ci biir àll',
+  },
+  'offline.diwanSavedBadge': {
+    fr: '{count} hors-ligne',
+    en: '{count} offline',
+    ar: '{count} محفوظة',
+    wo: '{count} dencu',
+  },
+  'offline.searchBanner': {
+    fr: 'Mode hors-ligne : recherche effectuée dans vos {count} khassaïdes enregistrées.',
+    en: 'Offline mode: searching across your {count} saved khassaïdes.',
+    ar: 'وضع عدم الاتصال: البحث في {count} قصيدة محفوظة.',
+    wo: 'Dox ci biir àll: seet ci sa {count} xasida yi dencu.',
+  },
 };
 

@@ -1,5 +1,12 @@
 <a class="visually-hidden-focusable skip-link" href="#contenu">{{ i18n.t('nav.skip') }}</a>
 <app-site-header />
+@if (!offline.isOnline()) {
+  <div class="offline-banner" role="status">
+    <div class="container">
+      {{ i18n.t('offline.banner').replace('{count}', '' + offline.cachedCount()) }}
+    </div>
+  </div>
+}
 <main id="contenu">
   <router-outlet />
 </main>

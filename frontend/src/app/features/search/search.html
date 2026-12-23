@@ -48,6 +48,11 @@
         <p class="loading-text">{{ 'search.loading' | t }}</p>
       </div>
     } @else if (response(); as res) {
+      @if (res.offline) {
+        <p class="offline-notice" role="status">
+          {{ ('offline.searchBanner' | t).replace('{count}', '' + offline.cachedCount()) }}
+        </p>
+      }
       <div class="search-results-meta">
         <p class="results-count" aria-live="polite">
           <strong>{{ res.total | number }}</strong>

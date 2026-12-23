@@ -1,12 +1,15 @@
-<div class="bayt ar" lang="ar">
-  @for (h of bayt().hemistichs; track $index) {
-    <span class="hemistich">{{ h }}</span>
+<div class="bayt" lang="ar">
+  @for (h of bayt().hemistichs; track $index; let last = $last) {
+    <div class="hemistich-cell">
+      <p class="hemistich ar" lang="ar">{{ h }}</p>
+      @if (showTranscription() && bayt().transcription?.[$index]; as part) {
+        <p class="transcription" lang="fr">{{ part }}</p>
+      }
+    </div>
+    @if (!last) {
+      <div class="hemistich-sep" aria-hidden="true">
+        <span class="sep-diamond"></span>
+      </div>
+    }
   }
 </div>
-@if (showTranscription() && bayt().transcription?.length) {
-  <p class="transcription" lang="fr">
-    @for (part of bayt().transcription; track $index; let last = $last) {
-      <span>{{ part }}</span>@if (!last) {<span class="sep" aria-hidden="true">|</span>}
-    }
-  </p>
-}

@@ -3,20 +3,19 @@
 Application Android et iOS de la plateforme Diwan. Elle lit les diwans et les khassaïdes depuis **la même API Django**
 que le site web : un poème importé dans la base apparaît en même temps sur le site et dans l'application.
 
-## Écrans
+## Écrans et fonctionnalités
 
 | Écran | Contenu | API |
 |---|---|---|
-| Accueil | Cheikh Ahmadou Bamba, le corpus en chiffres, sa vie, le projet | `/api/v1/corpus/` |
+| Accueil | Cheikh Ahmadou Bamba, corpus en chiffres, biographie complète, chronologie, projet & xidma | `/api/v1/corpus/` |
 | Les diwans | Les 7 diwans et le nombre de khassaïdes en ligne | `/api/v1/diwans/` |
-| Un diwan | Ses khassaïdes, recherche par nom (sans harakat) | `/api/v1/diwans/diwan-01/` |
-| Une khassida | Nom, texte vocalisé, lettres de l'acrostiche en rouge, transcription, poèmes voisins | `/api/v1/diwans/diwan-01/poems/008/` |
-| Paramètres | Adresse du serveur, test de connexion | |
+| Un diwan | Khassaïdes (pagination 50 par page), recherche arabe sans harakat, favoris | `/api/v1/diwans/diwan-01/` |
+| Recherche | Recherche globale (titres, codes, vers arabes, transcription phonétique), filtres par périmètre et diwan | `/api/v1/search/` |
+| Favoris | Liste locale persistante des khassaïdes enregistrées, filtre, partage de liste | — |
+| Une khassida | Texte vocalisé, acrostiche en rouge, écriture Classique/Wolofal, transcription, thèmes (Clair/Sépia/Sombre), taille A-/A+, PDF, partage, poèmes voisins | `/api/v1/diwans/diwan-01/poems/008/` + `.../pdf/` |
+| Paramètres | Langue (FR, EN, AR avec RTL, Wolof), lecture & apparence, cache hors-ligne, adresse du serveur | — |
 
 ## Installation (une seule fois)
-
-Ce dossier contient le code (`lib/`), les polices, la photo et la configuration (`pubspec.yaml`).
-Les dossiers propres à chaque système (`android/`, `ios/`) sont générés par Flutter :
 
 ```bash
 cd diwan-platform/mobile
@@ -26,9 +25,6 @@ flutter pub get
 flutter test
 flutter run
 ```
-
-`flutter create .` ajoute seulement les fichiers manquants : il ne remplace ni `lib/`, ni `pubspec.yaml`, ni `test/widget_test.dart`.
-`setup_platforms.py` autorise l'accès Internet et le HTTP vers l'ordinateur pendant le développement, et nomme l'application « Diwan ».
 
 ## Adresse de l'API
 
@@ -40,33 +36,38 @@ flutter run
 
 ## Style d'écriture : classique ou wolofal
 
-Sur la page d'une khassida, le lecteur choisit entre les lettres arabes classiques (Amiri) et le **style wolofal**,
+Sur la page d'une khassida ou dans **Paramètres**, le lecteur choisit entre les lettres arabes classiques (Amiri) et le **style wolofal**,
 la police développée pour ce projet par Abdou Khadre Mbacké. Le choix est enregistré sur le téléphone et
-s'applique à toutes les pages. Les réglages propres à chaque style (taille, interligne, espace entre les mots)
-sont réunis dans l'enum `ArabicScript` de `lib/core/theme.dart`. Voir `docs/polices.md`.
+s'applique à toutes les pages.
 
 ## Organisation du code
 
 ```
 lib/
-├── main.dart, app.dart           démarrage, thème, langue française
+├── main.dart, app.dart           démarrage, scopes, thème dynamique, i18n et direction RTL/LTR
 ├── core/
 │   ├── config.dart               adresse de l'API par défaut
-│   ├── settings.dart             paramètres enregistrés sur le téléphone
-│   ├── api_client.dart           appels à l'API (décodage UTF-8 de l'arabe)
+│   ├── settings.dart             paramètres enregistrés (API, langue, thème, taille, script, transcription)
+│   ├── favorites.dart            stockage local des favoris
+│   ├── offline_cache.dart        cache hors-ligne LRU (corpus, diwans, 40 khassaïdes)
+│   ├── i18n.dart                 dictionnaire FR / EN / AR / WO
+│   ├── api_client.dart           appels à l'API, recherche et téléchargement PDF
 │   ├── arabic.dart               recherche sans harakat, lettres d'acrostiche
 │   ├── format.dart               nombres à la française
-│   └── theme.dart                couleurs et polices de la plateforme
+│   └── theme.dart                palettes Clair / Sépia / Sombre et polices
 ├── data/
 │   ├── corpus_static.dart        titres et chiffres des 7 diwans (disponibles hors connexion)
-│   └── models/                   corpus.dart, diwan.dart, poem.dart (mêmes champs que l'API)
+│   └── models/                   corpus.dart, diwan.dart, poem.dart, search.dart, favorite.dart
 ├── features/
+│   ├── shell/                    navigation principale à 4 onglets
 │   ├── home/                     accueil
-│   ├── diwans/                   liste des diwans, page d'un diwan
-│   ├── poem/                     page d'une khassida
-│   └── settings/                 adresse du serveur
-└── shared/widgets/               bayt, texte arabe, messages, numéro
+│   ├── diwans/                   liste des diwans, page d'un diwan (paginée 50/page)
+│   ├── search/                   recherche globale dans le corpus
+│   ├── favorites/                khassaïdes favorites
+│   ├── poem/                     lecteur de khassida (thèmes, taille, PDF, partage, favoris)
+│   └── settings/                 langue, lecture, cache hors-ligne, adresse du serveur
+└── shared/widgets/               bayt, texte arabe, sélecteur de langue, messages, numéro
 assets/
-├── images/cheikh-ahmadou-bamba.jpg
-└── fonts/                        Amiri, Source Sans 3 (licence OFL)
+├── images/cheikh-ahmadou-bamba.jpg, logo.png
+└── fonts/                        Amiri, Wolofal, Source Sans 3
 ```
