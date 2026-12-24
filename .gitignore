@@ -22,3 +22,6 @@ mobile/.flutter-plugins-dependencies
 Thumbs.db
 .vscode/
 .idea/
+
+# Local API keys
+gemini_keys*

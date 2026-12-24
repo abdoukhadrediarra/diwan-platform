@@ -167,6 +167,19 @@ export const TRANSLATIONS: Record<string, Entry> = {
     ar: 'دواوين الشيخ أحمد بمب السبعة: قصائد مشكولة ومنقولة بالحروف اللاتينية وتُقرأ واحدة واحدة.',
     wo: 'Juróom-ñaari diwan yu Sëriñ Ahmadu Bamba: xasida yu ñu tekki, bind ci araafu latin te ñu mën leen a jàng benn-benn.',
   },
+  // descriptions shown by search engines and link previews ({…} filled in by the page)
+  'meta.poemDescription': {
+    fr: '{title} — khassida de Cheikh Ahmadou Bamba, diwan {n}, {count} abyat : texte arabe vocalisé et transcription en caractères latins.',
+    en: '{title} — khassida by Cheikh Ahmadou Bamba, diwan {n}, {count} abyat: vocalised Arabic text and transcription in Latin letters.',
+    ar: '{title} — قصيدة للشيخ أحمد بمب، الديوان {n}، {count} بيتًا: نص عربي مشكول ونقل بالحروف اللاتينية.',
+    wo: '{title} — xasidab Sëriñ Ahmadu Bamba, diwan {n}, {count} abyaat: mbind araab mu am tekki ak bind ci araafu latin.',
+  },
+  'meta.diwanDescription': {
+    fr: '{title} — diwan {n} de Cheikh Ahmadou Bamba : {count} khassaïdes en ligne, vocalisées et transcrites en caractères latins.',
+    en: '{title} — diwan {n} of Cheikh Ahmadou Bamba: {count} khassaïdes online, vocalised and transcribed in Latin letters.',
+    ar: '{title} — الديوان {n} للشيخ أحمد بمب: {count} قصيدة مشكولة ومنقولة بالحروف اللاتينية.',
+    wo: '{title} — diwan {n} bu Sëriñ Ahmadu Bamba: {count} xasida ci internet, ñu tekki leen te bind leen ci araafu latin.',
+  },
 
   'home.projectText': {
     fr: 'Les khassaïdes sont récitées, chantées et étudiées chaque jour. Pourtant, beaucoup de lecteurs n’ont accès qu’à des éditions dispersées, souvent sans voyelles. Diwan donne à chaque poème une page, un texte fiable et les outils pour le lire, le retrouver et le partager.',

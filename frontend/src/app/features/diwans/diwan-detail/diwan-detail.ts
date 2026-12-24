@@ -1,7 +1,6 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { DiwanApi } from '../../../core/services/diwan-api.service';
@@ -10,7 +9,9 @@ import { DiwanDetail, PoemSummary } from '../../../core/models/api.model';
 import { FavoritesService } from '../../../core/services/favorites.service';
 import { OfflineCacheService } from '../../../core/services/offline-cache.service';
 import { normalizeArabic } from '../../../core/arabic';
+import { apiDiwanSlug, diwanNames, diwanPath, poemPath } from '../../../core/paths';
 import { LanguageService } from '../../../core/services/language.service';
+import { SeoService } from '../../../core/services/seo.service';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 import { NotFound } from '../../../shared/not-found/not-found';
 
@@ -27,7 +28,7 @@ export class DiwanDetailPage {
   protected readonly i18n = inject(LanguageService);
 
   protected readonly diwan = toSignal(
-    inject(ActivatedRoute).paramMap.pipe(switchMap((p) => loadable(this.api.diwan(p.get('diwan') ?? '')))),
+    inject(ActivatedRoute).paramMap.pipe(switchMap((p) => loadable(this.api.diwan(apiDiwanSlug(p.get('diwan')))))),
     { initialValue: { state: 'loading' } as Loadable<DiwanDetail> },
   );
 
@@ -68,11 +69,44 @@ export class DiwanDetailPage {
   });
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(SeoService);
     effect(() => {
       const d = this.diwan();
-      if (d.state === 'ready') title.setTitle(`${d.data.title} | Diwan ${d.data.number} | Diwan`);
+      if (d.state !== 'ready') return;
+      const path = diwanPath(d.data.number);
+      seo.useAddress(path);
+      const origin = seo.origin();
+      const names = diwanNames(d.data.number);
+      seo.set({
+        title: `${names.arabic} (${names.latin}) – Cheikh Ahmadou Bamba | Diwan`,
+        description: this.i18n.t('meta.diwanDescription')
+          .replace('{title}', `${names.arabic} (${names.latin})`)
+          .replace('{n}', String(d.data.number))
+          .replace('{count}', String(d.data.poem_count)),
+        path,
+        jsonLd: {
+          '@type': 'Book',
+          '@id': origin + path,
+          url: origin + path,
+          name: names.arabic,
+          alternateName: [names.latin, `Diwan ${d.data.number}`],
+          inLanguage: 'ar',
+          author: { '@type': 'Person', name: 'Cheikh Ahmadou Bamba' },
+          hasPart: d.data.poems.map((poem) => ({
+            '@type': 'CreativeWork',
+            name: poem.title,
+            ...(poem.title_latin ? { alternateName: poem.title_latin } : {}),
+            url: origin + poemPath(d.data.number, poem),
+            position: poem.number,
+          })),
+        },
+      }, this.i18n.language());
     });
+  }
+
+  /** Readable address of a poem of this diwan (core/paths.ts). */
+  protected poemPath(n: number, poem: PoemSummary): string {
+    return poemPath(n, poem);
   }
 
   protected onSearch(event: Event): void {

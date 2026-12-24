@@ -1,0 +1,171 @@
+{
+  "code": "D04K37",
+  "diwan": 4,
+  "number": 37,
+  "source_file": "D04K37_مُحَرَّمٌ مَدَحَ أَحْمَدَ.docx",
+  "incipit": "مَنْ عَبَدَ اللهَ بِحُبِّ أَحْمَدَا",
+  "title": "مُحَرَّمٌ مَدَحَ أَحْمَدَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "cfbbf7f304d67eb5e739629a590f665a7d63f0f44ace4c95925f0598015a8bd6",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُحَرَّمٌ مَدَحَ أَحْمَدَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَنْ عَبَدَ اللهَ بِحُبِّ أَحْمَدَا",
+        "أَنَالَهُ بِشْرًا يَدُومُ سَرْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "حُبُّ رَسُولِ اللهِ يُكْسِبُ هُدَى",
+        "خَالِقِهِ مُحِبَّهُ وَهْوَ الْهُدَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَسُولُنَا خَيْرُ رَسُولٍ يُقْتَدَى",
+        "بِذِكْرِهِ الْحَكِيمِ نِعْمَ الْمُقْتَدَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَسُولُنَا خَدِيمَهُ كَفَى الرَّدَى",
+        "عَلَيْهِ صَلَّى اللهُ حَيْثُ وَرَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مِثَالُهُ فِيمَا مَضَى لَمْ يَرِدَا",
+        "وَأَبَدًا فِيمَا يَقِي لَنْ يَرِدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مَحَا ابْنُ عَبْدِ اللهِ مُنْذُ عُهِدَا",
+        "سُوءًا وَبِالسَّبْقِ لَهُ قَدْ شَهِدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "دُونَ أَبِي الْقَاسِمِ أَصْلٌ وَلَدَا",
+        "لَا كَابْنِ عَبْدِ اللهِ مَنْ تَوَلَّدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "حَازَ النَّبِيُّ وَالرَّسُولُ مَدَدَا",
+        "مِمَّنْ هَدَاهُ وَاللِّسَانَ سَدَّدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "أُثْنِي عَلَى مَنْ لِيَ صَفَّى الْخَلَدَا",
+        "بِفَضْلِ مُغْنٍ لِيَ صَانَ الْبَلَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "حَانَ امْتِدَاحِي مَنْ مَحَا عَنِّي دَدَا",
+        "وَقَادَ لِي عَدَّ الشُّهُورِ عَدَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "مُحَمَّدٌ كَفَى جِهَاتِي الْفَسَدَا",
+        "بِرَبِّهِ كَمَا كَفَانِي الْحَسَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "دِينِيَ حُبُّ مَنْ إِلَيْنَا أَحْمَدَا",
+        "أَرْسَلَ حَامِدًا عَلَيْهِ سَرْمَدَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

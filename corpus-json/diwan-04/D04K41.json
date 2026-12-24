@@ -1,0 +1,137 @@
+{
+  "code": "D04K41",
+  "diwan": 4,
+  "number": 41,
+  "source_file": "D04K41_مُحَرَّمُ صَفَرْ.docx",
+  "incipit": "مَحَا رَسُولُ اللهِ قَصْدَ الشَّرِّ",
+  "title": "مُحَرَّمُ صَفَرْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 8,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "4af124b727d510e844d7006415a39f8d9c933678ebef3297183842d06447c512",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَبَشِّرْ رَسُولَ اللهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ بِهَذِهِ الْأَبْيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُحَرَّمُ صَفَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَحَا رَسُولُ اللهِ قَصْدَ الشَّرِّ",
+        "لِجِهَتِي وَجَادَ لِي بِالْبِرِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "حَمِدْتُ رَبِّيَ عَلَى الْمَبَرِّ",
+        "عَبْدًا خَدِيمًا مَاكِثًا فِي الْبِرِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَضِيتُ عَنْ رَبِّي بِغَيْرِ ضُرِّ",
+        "مَعَ حَلَالٍ طَيِّبٍ مُنْجَرِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَضِيتُ عَمَّنْ لِيَ أَعْلَى أَمْرِي",
+        "وَلِلْجِنَانِ لِيَ صَفَّى عُمْرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَنَنْتَ بِالْأَمْنِ وَخَيْرِ بِشْرِ",
+        "عَلَيَّ رَافِعًا بِغَيْرِ نَشْرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "صَلَاةُ رَبِّيَ عَلَى خَيْرِ الْبَشَرْ",
+        "مَعَ سَلَامٍ مَنْ يَقُودُ لِي الْبُشَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "فَنَاءُ ضَيْقٍ قَدْ نَحَانِيَ ظَهَرْ",
+        "قَبْلُ بِمَنْ لِيَ عِدَى اللهِ قَهَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَدَّ إِلَيَّ اللهُ مِنْ قَبْلُ صَفَرْ",
+        "مَا اخْتِيرَ لِي لَدَيْهِ وَالذَّنْبَ غَفَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَاعْصِمْنِي عِصْمَةً يَغْبِطُنِي فِيهَا كُلُّ مَعْصُومٍ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

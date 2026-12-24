@@ -1,0 +1,152 @@
+# Hosting the platform (decided 23 Dec 2026)
+
+| Part | Where | Plan | Cost / month | Sleeps? |
+|---|---|---|---|---|
+| Website (Angular, server-rendered) | Cloudflare Workers | Free (100,000 requests/day) | $0 | no |
+| API (Django) | Render | Starter (512 MB) | $7 | no |
+| Photo reader (Kraken + PP-OCRv6) | Google Cloud Run | free monthly grant | ≈ $0–2 | yes: first photo after a pause waits ~35 s more |
+| Database (PostgreSQL) | Neon | Free | $0 | wakes in ~1 s |
+
+Why: the reader needs ~1.6 GB of memory but is used rarely, so paying per second of use (Cloud Run)
+costs far less than a 2 GB server running all month (Render $25). The website on Cloudflare
+is free and never sleeps. The API stays on Render so `sync_corpus --to-online` and Neon are unchanged.
+Measurements behind this: `docs/image-search.md`; prices checked on 23 Dec 2026.
+
+Never paste a secret (the token, the Neon URL, a key) in chat, in a file in Git, or in a screenshot.
+
+## Order
+
+1. Reader on Cloud Run (gives the address the API needs).
+2. API on Render (gets the reader's address and the token).
+3. Website on Cloudflare (gets the API's address).
+4. Check everything, then delete the old `diwan-web` service on Render.
+
+## 1. Photo reader on Google Cloud Run
+
+Once:
+1. Create a Google Cloud account and a project (for example `diwan-platform`). A bank card is
+   required for the billing account, even if usage stays within the free grant.
+2. Install the Google Cloud CLI: https://cloud.google.com/sdk/docs/install, then:
+
+```powershell
+gcloud auth login
+gcloud config set project diwan-platform
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+```
+
+3. Copy the two models into `inference/models/` (they are not in Git, see `inference/README.md`):
+   `diwan_blla_combined_best.mlmodel` and `diwan_ppocrv6_combined_best.safetensors`.
+4. Make the shared secret (it goes on Cloud Run and on Render, nowhere else):
+
+```powershell
+$env:INFERENCE_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Deploy (from the repository root; also to update after a model change):
+
+```powershell
+gcloud run deploy diwan-reader --source inference --region europe-west1 --memory 3Gi --cpu 2 --concurrency 1 --min-instances 0 --max-instances 2 --timeout 300 --cpu-boost --allow-unauthenticated --set-env-vars "INFERENCE_TOKEN=$env:INFERENCE_TOKEN"
+```
+
+- `--source inference` builds `inference/Dockerfile` on Google's side. `inference/.gcloudignore` makes
+  sure the models are uploaded (Git ignores them, the image needs them).
+- `--allow-unauthenticated` lets the API reach it; every `/read` still needs the token.
+- `--min-instances 0`: it sleeps when unused (that is what makes it free). It answers again after
+  ~30–60 s (start + loading the models). Before a demo, send one photo a few minutes earlier.
+- `--memory 3Gi`: highest use measured is 1.7 GB (`docs/image-search.md` §11); 2 GiB would leave
+  only ~0.35 GB spare, and a crash loses the photo. Billed only while a photo is read, so the free
+  grant still covers roughly 2,000 photos a month.
+
+The command prints the address, like `https://diwan-reader-xxxxx-ew.a.run.app`. Check it:
+
+```powershell
+curl.exe https://diwan-reader-xxxxx-ew.a.run.app/health
+```
+
+## 2. API on Render
+
+In the Render dashboard, on the API service:
+1. Settings > Instance type: **Starter**.
+2. Settings > Start command:
+   `gunicorn config.wsgi:application --workers 2 --threads 4 --timeout 200`
+   (gunicorn's default 30 s timeout would cut search by photo; threads keep the rest of the API answering).
+3. Environment:
+   - `INFERENCE_URL` = the Cloud Run address (no `/read` at the end)
+   - `INFERENCE_TOKEN` = the same secret as on Cloud Run
+   - `INFERENCE_TIMEOUT` = `180`
+   - `CORS_ALLOWED_ORIGINS` = the website's address from step 3 (add it once you have it). While it
+     is empty, every site may call the API.
+
+The same settings are in `backend/render.yaml` for a Blueprint deploy.
+
+## 3. Website on Cloudflare Workers
+
+The Cloudflare version uses its own server entry, `frontend/src/server.worker.ts`; the Node entry
+`src/server.ts` is unchanged, so `npm run build` still builds the Node version.
+
+Tested locally on 23 Dec 2026 (Node 22.24, `npx wrangler@4 dev`, against the live API): home, diwans,
+diwan 1, poem 008, search, favourites, the not-found page and `/api/...` all answer 200, with the
+poem text in the HTML; hashed JS/CSS get a one-year cache (`frontend/cloudflare/_headers`); a POST
+is forwarded to Django. The Node build gives the same pages (sizes within a few bytes).
+
+Either from the dashboard (rebuilds on every push):
+1. Cloudflare dashboard > Workers & Pages > Create > Import a repository > `diwan-platform`.
+2. Root directory: `frontend`. Build command: `npm run build:cloudflare`.
+   Deploy command: `npx wrangler@4 deploy`.
+
+Or from a PC with Node.js 22:
+
+```powershell
+cd frontend
+npm ci
+npm run deploy:cloudflare
+```
+
+Then:
+1. Note the address Cloudflare gives (`https://diwan-web.<your-subdomain>.workers.dev`).
+2. In `frontend/wrangler.jsonc` > `vars`, set `NG_ALLOWED_HOSTS` to that exact host (and your own
+   domain later), and redeploy.
+3. Put the same address in Render's `CORS_ALLOWED_ORIGINS` (step 2).
+
+Settings (`frontend/wrangler.jsonc` > `vars`):
+- `API_URL`: the Django API used while rendering pages on the server.
+- `NG_ALLOWED_HOSTS`: the addresses Angular agrees to render for.
+The browser itself calls the API at the address set at build time (`angular.json` > `NG_API_BASE_URL`).
+
+## 4. Check, then retire the old website
+
+- Open a few pages on the new address, including a poem page, a diwan page and the search.
+- Look at the page source: the poem text must be in the HTML (server rendering works).
+- Then delete or suspend the old `diwan-web` service on Render (it was free, so this changes no cost).
+  Do it soon: while both sites are up, search engines see the same poems at two addresses.
+
+## 5. Search engines (the site is open to them since 23 Dec 2026)
+
+What the site gives them, built by `frontend/src/app/core/services/seo.service.ts` during server rendering:
+- every poem, diwan and the diwan list has its own address, title, description, canonical address,
+  Open Graph / Twitter preview and schema.org data (poem: CreativeWork + breadcrumbs; diwan: Book
+  with its poems; home: WebSite with the search box);
+- search, favourites and missing pages say `noindex`; a missing page answers 404, and a page whose
+  data the API could not give answers 503 (search engines come back later instead of dropping it);
+- `/robots.txt` and `/sitemap.xml` are made by the website's server (both entries), the sitemap from
+  the API (`/api/v1/sitemap.xml`), so a poem published with `sync_corpus --to-online` is listed at once.
+
+Readable addresses (23 Dec 2026): `/diwans/diwan-01-diwan-al-qouraniyya/008-aouzou-billahi-minach-chaytanir-rajimi-waqad`.
+- The number at the start of each part is what is looked up; the words are the Latin name
+  (poems: the transcription of the name line, `Poem.title_latin`; diwans: `DIWAN_LATIN` in
+  `backend/apps/corpus/names.py`, copied in `frontend/src/app/core/data/corpus-stats.ts` — change both together).
+- Old addresses (`/diwans/diwan-01/008`, links already shared, favourites) answer 301 to the full one,
+  keeping `?bayt=`.
+- Page titles: `<Arabic name> (<Latin name>) – Cheikh Ahmadou Bamba | Diwan`. The description has the
+  opening bayt with and without tashkeel, so searches typed either way match.
+- **Deploy the backend first** (its migration `0005_title_latin` fills the Latin names of every poem and
+  `seed_diwans` those of the diwans), then the website: a website talking to an API without these fields
+  falls back to the short addresses.
+
+After the site is live on its final address:
+1. Google Search Console (https://search.google.com/search-console): add the site, prove you own it
+   (DNS record, or the HTML tag method), then Sitemaps > add `sitemap.xml`.
+2. Bing Webmaster Tools (https://www.bing.com/webmasters): import from Google Search Console.
+3. If you connect your own domain later, add it to `NG_ALLOWED_HOSTS` and to Render's
+   `CORS_ALLOWED_ORIGINS`, and add the new address in Search Console: canonical addresses follow
+   the address the page was opened at.

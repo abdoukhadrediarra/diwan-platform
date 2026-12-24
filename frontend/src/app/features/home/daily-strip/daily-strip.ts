@@ -6,6 +6,7 @@ import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ReadingProgressService } from '../../../core/services/reading-progress.service';
 import { DiwanSummary, PoemSummary } from '../../../core/models/api.model';
+import { poemPath } from '../../../core/paths';
 
 interface DailyPick {
   diwan: DiwanSummary;
@@ -24,6 +25,11 @@ export class DailyStrip implements OnInit {
   protected readonly i18n = inject(LanguageService);
 
   protected readonly dailyPick = signal<DailyPick | null>(null);
+  /** Readable address of the poem of the day (core/paths.ts). */
+  protected readonly pickPath = computed(() => {
+    const pick = this.dailyPick();
+    return pick ? poemPath(pick.diwan.number, pick.poem) : '/diwans';
+  });
 
   protected readonly hijriDate = computed(() => {
     const lang = this.i18n.language();

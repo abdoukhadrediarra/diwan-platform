@@ -1,0 +1,148 @@
+{
+  "code": "D04K24",
+  "diwan": 4,
+  "number": 24,
+  "source_file": "D04K24_دَمْسَشِي هَمْسَشٌ.docx",
+  "incipit": "دُرِأَتِ الْمَكَارِهُ الَّتِي نَحَتْ",
+  "title": "دَمْسَشِي هَمْسَشٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 9,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "0aa966bd75fa01f21fd93b87b42866be03dcd72196cbdc6af05e0086ef69b443",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ خَاتِمَةُ عَامِ دَمْسَشِي ذَهَبَتْ بِمَكَارِهِ الدُّنْيَا وَالآخِرَةِ إِلَى غَيْرِ حَيَاتِي وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "دَمْسَشِي هَمْسَشٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "دُرِأَتِ الْمَكَارِهُ الَّتِي نَحَتْ",
+        "لِغَيْرِ عُمْرِي وَعِدَايَ زُحْزِحَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "مَحَا تَوَجُّهَ الْأَذَىٰ ذرِ",
+        "لِعُمُرِي وَاللهُ مَاحِي الْكَدَرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "سَعَادَتِي بَاقِيَةٌ بِلَا انْتِهَآ",
+        "وَسَفَرِي لِلَّهِ بِالْمَاحِي انْتَهَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "شَهِدَ لِي اللهُ بِأَنِّي مُؤْمِنُ",
+        "وَمُسْلِمٌ وَمُحْسِنٌ وَمُدْمِنُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "يَنْفَادُ مَا لِيَ مَضَرَّاتٌ نَحَتْ",
+        "لِغَيْرِ عُمْرِي وَحَيَاتِي أُصْلِحَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هِمَّتِيَ ارْتَقَتْ إِلَى الْجِنَانِ",
+        "وَكَانَ لِي الْبَاقِي مَعَ امْتِنَانِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَدَّ لِيَ الْبَاقِي الْكَرِيمُ ثَمَنِي",
+        "لِي طَابَ عُمْرِيَ وَطَابَ زَمَنِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "سَقَانِيَ الْمُغْنِي مِيَاهًا غُيِّبَتْ",
+        "وَعِنْدَهُ عِدَايَ طُرًّا خُيِّبَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "شَهِدَ لِي اللهُ بِأَنِّي أَدْخُلُ",
+        "جِنَانَهُ وَأَنَّنِي لَا أَبْخَلُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَوَّلُ عَامِ هَمْسَشٍ مُقَدَّمَاتُ جَنَّتِي إِلَى الْجَنَّةِ الَّتِي وُعِدَ الْمُتَّقُونَ وَاللَّهُ عَلَى مَا نَقُولُ وَكِيلٌ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -16,6 +16,7 @@ from django.db import transaction
 from .arabic import normalize_for_search
 from .exporting import write_poem_json_quietly
 from .models import Diwan, Line, LineTranscription, Poem, Status
+from .names import poem_title_latin
 from .transcription import STYLES, transcribe_hemistichs
 
 
@@ -77,6 +78,7 @@ def _save_poem(data: dict, refresh_transcriptions: bool, database: str) -> Impor
         if details_changed:
             poem.save(using=database)
         notes = refresh_poem_transcriptions(poem) if refresh_transcriptions else ""
+        update_title_latin(poem, database)
         write_poem_json_quietly(poem)       # keep corpus-json/ in step with the database
         return ImportResult(poem.code, "updated" if details_changed else "unchanged", poem.status, notes)
 
@@ -105,8 +107,17 @@ def _save_poem(data: dict, refresh_transcriptions: bool, database: str) -> Impor
         for line in data["lines"]
     )
     notes = write_transcriptions(lines, kept, database)
+    update_title_latin(poem, database)
     write_poem_json_quietly(poem)           # keep corpus-json/ in step with the database
     return ImportResult(poem.code, "created" if created else "updated", poem.status, notes)
+
+
+def update_title_latin(poem, database: str = 'default') -> None:
+    """The name in Latin letters follows the transcription of the name line (used in the address)."""
+    latin = poem_title_latin(poem, database)
+    if latin != poem.title_latin:
+        poem.title_latin = latin
+        poem.save(using=database, update_fields=["title_latin"])
 
 
 def write_transcriptions(lines, kept, database: str = 'default') -> str:

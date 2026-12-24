@@ -56,6 +56,22 @@ def split_acrostic_spans(text: str, spans: list[str]) -> list[dict]:
     return segments or [{"text": text, "hl": False}]
 
 
+# width of the line of abyat on the page (templates/exports/poem.html): A5 (148 mm) minus the
+# 16 mm side margins and the 8 mm bayt number
+ABYAT_WIDTH_MM = 148 - 2 * 16 - 8
+
+
+def wolofal_style(text: str, size_pt: float, hemistichs: int) -> str:
+    """Inline style for a hemistich in Wolofal: a narrower width of the font before a smaller size."""
+    from .wolofal_fit import fit
+
+    family, size = fit(text, size_pt, ABYAT_WIDTH_MM / max(1, hemistichs))
+    style = "" if family == "Wolofal" else f'font-family: "{family}", "Wolofal";'
+    if size < size_pt:
+        style += f" font-size: {size}pt;"
+    return style.strip()
+
+
 def poem_context(poem, script: str = "classic", transcription: bool = False) -> dict:
     style = SCRIPTS.get(script, SCRIPTS["classic"])
     sections, current = [], None
@@ -72,11 +88,13 @@ def poem_context(poem, script: str = "classic", transcription: bool = False) -> 
         if line.kind == "bayt":
             parts = []
             for index, hemistich in enumerate(line.hemistichs):
+                fit_style = (wolofal_style(hemistich, style["text_size"], len(line.hemistichs))
+                             if script == "wolofal" else "")
                 if index == 0 and poem.is_acrostic:
                     initial, rest = split_initial(hemistich)
-                    parts.append({"initial": initial, "rest": rest, "text": hemistich})
+                    parts.append({"initial": initial, "rest": rest, "text": hemistich, "style": fit_style})
                 else:
-                    parts.append({"initial": "", "rest": "", "text": hemistich})
+                    parts.append({"initial": "", "rest": "", "text": hemistich, "style": fit_style})
             current["lines"].append({"is_bayt": True, "bayt_number": line.bayt_number,
                                      "parts": parts, "transcription": latin})
         else:

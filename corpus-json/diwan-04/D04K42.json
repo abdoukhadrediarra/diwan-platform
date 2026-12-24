@@ -1,0 +1,181 @@
+{
+  "code": "D04K42",
+  "diwan": 4,
+  "number": 42,
+  "source_file": "D04K42_مِنْ مُحَرَّمٍ لِغِبِّهِ.docx",
+  "incipit": "مَلَّكْتُ تَوْحِيدِي لَدَى ذَوِي الْجُحُودْ",
+  "title": "مِنْ مُحَرَّمٍ لِغِبِّهِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "37ec815e967ad8f32c36d6d47bf7fe9aceb7fd9c1c6ad27fd95f1612758cef8b",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مِنْ مُحَرَّمٍ لِغِبِّهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَلَّكْتُ تَوْحِيدِي لَدَى ذَوِي الْجُحُودْ",
+        "لِوَاحِدٍ لَيْسَ لَهُمْ عَنْهُ مَحِيدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "نَفَى الْعِدَى لِغَيْرِ ذَاتِيَ الْعَزِيزْ",
+        "وَمَا عَلَيْهِ مَا طَلَبْتُ بِعَزِيزْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَلَّكْتُ أَحْمَدَ لَدَى الْبُحُورِ",
+        "مَا لِي بِهِ قَادَ مُهُورَ الْحُورِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "حَفِظَنِي اللهُ مِنْ أَهْلِ الْغَدْرِ",
+        "عِنْدَ بُحُورِهِ بِأَهْلِ بَدْرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "رَدَدْتُ تَثْلِيثَ عَنِيدٍ قَدْ جَحَدْ",
+        "مُجَاهِدًا بِـقُلْ هُوَ اللَّهُ أَحَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "رَافَقَنِي إِلْهَامُ مَنْ لَمْ يَلِدِ",
+        "وَلَيْسَ مَوْلُودًا فَنَارَ خَلَدِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَلَّكَنِي الْكِتَابَ رَبُّنَا الصَّمَدْ",
+        "الرَّافِعُ السَّمَاءِ مِنْ غَيْرِ عَمَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "لِي بَانَ أَنَّ اللهَ خَيْرُ مُلْتَحَدْ",
+        "وَإِنَّهُ لَيْسَ لَهُ كُفْؤًا أَحَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "غَنِيتُ بِاللهِ عَنِ الْأَرْبَابِ",
+        "وَبِمُحَمَّدٍ عَنِ الْأَسْبَابِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "بَرِئْتُ مِنْ كُفْرٍ وَمِنْ فُسُوقِ",
+        "وَكُلِّ شِرْكٍ فَاسْتَنَارَ سُوقِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "بَارَكَ لِي النَّافِعُ فِي حَيَاتِي",
+        "مُذْ قَادَنِي إِلَيْهِ بِالْآيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "هَرَبَ إِبْلِيسُ وَكُلُّ ذِي جُحُودْ",
+        "لِغَيْرِ ذَاتِيَ وَمَا لَهُمْ مَحِيدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَيْ الْعَامِ وَجَعَلَ هَذِهِ الْقَصِيدَةَ وَشَقِيقَتَهَا عَلَى سَاقَيِ الْعَرْشِ وَالْكُرْسِيِّ بِلَا مَحْوٍ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ يَا مَنْ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ وَبَشَّرَ بِهِمَا جَمِيعَ حِزْبِهِ الْمُفْلِحِينَ مُدَّةَ بَقَاءِ الدُّنْيَا وَبَعْدَ فَنَائِهَا آمِينْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

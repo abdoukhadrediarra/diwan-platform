@@ -1,0 +1,163 @@
+{
+  "code": "D04K17",
+  "diwan": 4,
+  "number": 17,
+  "source_file": "D04K17_بُشْرَانَا جَمْسَشُنَا.docx",
+  "incipit": "بَقَاءُ ذِي الْجَلَالِ وَالإِكْرَامِ",
+  "title": "بُشْرَانَا جَمْسَشُنَا",
+  "title_source": "bold",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "4ffa94ee8b8c5f8141c59903953597f71a73bcef81462de0ee576fc404fe44f0",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ صَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا بُشْرَانَا جَمْسَشُنَا كَتَبَ اللهُ تَبَارَكَ وَتَعَالَى أَنَّ هَاتَيْنِ الْقَصِيدَتَيْنِ كُتِبَتَا عَلَى سَاقَيِ الْعَرْشِ وَالْكُرْسِيِّ وَاللهُ يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ وَاللهُ ذُو الْفَضْلِ الْعَظِيمِ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": [
+        "بُشْرَانَا جَمْسَشُنَا"
+      ]
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "بَقَاءُ ذِي الْجَلَالِ وَالإِكْرَامِ",
+        "صَفَّى حَيَاتِي مُخْلِدًا إِكْرَامِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "شَكَرَ كُلِّي اللهَ شُكْرًا يَرْقَى",
+        "لِلْعَرْشِ وَالْكُرْسِيِّ نِعْمَ الْمَرْقَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَافَقَنِي الأَمِينُ وَالأَمِينُ",
+        "وَلِلْجِنَانِ قَادَنِي التَّأْمِينُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "أَبْقَى إِلَهِي اللهُ مَا لِي أَبْقَى",
+        "مِنَ الْمُنَى وَلِيَ قَادَ سَبْقَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "نَفَعَنِي نَفْعًا يُدِيمُ قُرْبِي",
+        "وَقَادَ لِي فَوْقَ الْمُنَى فِي تُرْبِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "إِذَا كَتَبْتُ أَوْ قَرَأْتُ قَادَا",
+        "لِيَ الْبَدِيعُ فَضْلَهُ فَانْقَادَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "جَزَاءُ ذِي الْعَرْشِ الْعَظِيمِ وَجَزَآ",
+        "خَيْرِ الْوَرَى لِي قَادَ وَعْدًا نَجَزَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "مَلَّكَنِي الْجَمِيلُ عَامَ جَمْسَشِ",
+        "مَا وَعَدَ الْجَلِيلُ عَامَ حَيْسَشِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "سَقَانِيَ الْمُغْنِي سَقَاءً قَدْ مَحَا",
+        "عَنِّيَ مَا لَمْ يَرْضَهُ لِي فَامَّحَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "شَهِدْتُ بَيْنِيَ وَبَيْنَ اللهِ",
+        "سِرًّا يَزِيدُنِيَ حُبَّ اللهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "نَاجَانِيَ اللهُ بِمَا لَمْ يَكُنِ",
+        "وَلَا يَكُونُ أَبَدًا لِمُمْكِنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "إِكْرَامُ ذِي الْجَلَالِ وَالإِكْرَامِ",
+        "صَانَ جَنَابِي مُبْقِيًا إِكْرَامِي"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

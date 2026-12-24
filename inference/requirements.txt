@@ -1,0 +1,8 @@
+# Diwan reading service. torch is installed first, CPU-only (see Dockerfile), to keep the image small.
+kraken==7.3
+fastapi>=0.115
+uvicorn>=0.30
+opencv-python-headless>=4.10
+shapely>=2.0
+numpy
+pillow

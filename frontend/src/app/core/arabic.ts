@@ -10,6 +10,15 @@ export function normalizeArabic(text: string): string {
     .trim();
 }
 
+/** Only the vowel marks (tashkeel) removed, letters kept as written: "الْقُرْآنَ" -> "القرآن".
+ *  This is how most people type Arabic in a search engine. */
+export function stripTashkeel(text: string): string {
+  return text
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const NON_JOINING = 'اأإآٱدذرزوؤةء';
 
 /**

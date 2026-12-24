@@ -1,0 +1,106 @@
+{
+  "code": "D04K04",
+  "diwan": 4,
+  "number": 4,
+  "source_file": "D04K04_عَامَ بَكْسَشٍ.docx",
+  "incipit": "عَلَّمَنِي مَنْ لِي مُنَايَ وَهَبَا",
+  "title": "عَامَ بَكْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 7,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "dc2e368ca4ef7764511327030cc2e088cf9831daa42807eb5e84adc731d7b049",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَامَ بَكْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "عَلَّمَنِي مَنْ لِي مُنَايَ وَهَبَا",
+        "وَلِسِوَايَ بِاللَّعِينِ ذَهَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "أَشْكُرُ رَبِّيَ الَّذِي لِي جَلَبَا",
+        "خَيْرًا كَثِيرًا وَكَفَانِي سَلَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ مَنْ حَبَا",
+        "بِجَاهِهِ بِمَا يَسُرُّ فِي الْحِبَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "بَجَّلَنِي امْتِدَاحُهُ وَسَلَبَا",
+        "إِلَيَّ نَفْعًا دَائِمًا فَانْسَلَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "كِتَابُ مَنْ خَلَقَ أُمًّا وَأَبَا",
+        "مَعِي وَخَيْرُ الْخَلْقِ ضُرِّيَ أَبَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "سَهَا الَّذِي أَبْدَى الْقِلَى وَتَعِبَا",
+        "وَلَا يُفَارِقُ دَوَامًا تَعَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شَهِدْتُ أَنَّ اللهَ رَبِّي وَهَبَا",
+        "لِيَ الْكِتَابَ وَبِضُرِّي ذَهَبَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

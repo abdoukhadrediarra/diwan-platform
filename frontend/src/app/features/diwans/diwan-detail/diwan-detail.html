@@ -3,7 +3,7 @@
   @if (d.notFound) {
     <app-not-found [heading]="i18n.t('error.diwanNotFound')" [text]="i18n.t('error.diwanNotFound')" />
   } @else {
-    <app-not-found [heading]="i18n.t('error.diwanTitle')" [text]="i18n.t('error.server')" />
+    <app-not-found [heading]="i18n.t('error.diwanTitle')" [text]="i18n.t('error.server')" [status]="503" />
   }
 } @else {
   <section class="section diwan-page" [attr.aria-busy]="d.state === 'loading'">
@@ -88,7 +88,7 @@
           <ol class="poem-list">
             @for (p of poems(); track p.code) {
               <li>
-                <a class="poem-card" [routerLink]="['/diwans', d.data.slug, p.slug]">
+                <a class="poem-card" [routerLink]="poemPath(d.data.number, p)">
                   <span class="poem-card-head">
                     <span class="poem-num">{{ p.number }}</span>
                     <span class="head-right">

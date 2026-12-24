@@ -1,0 +1,23 @@
+// The website on Cloudflare Workers (free plan). Build first: npm run build:cloudflare
+// Deploy: npx wrangler@4 deploy   (or connect the GitHub repo in the Cloudflare dashboard, root: frontend)
+{
+  "name": "diwan-web",
+  "main": "dist/diwan-web/server/server.mjs",
+  "compatibility_date": "2026-12-01",
+  // process.env (read by app.config.server.ts) is filled from "vars" below
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist/diwan-web/browser",
+    "binding": "ASSETS",
+    // "/" and the pages are rendered by Angular, not served as files
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "API_URL": "https://diwan-platform.onrender.com/api/v1",
+    // replace with the exact address Cloudflare gives (diwan-web.<your-subdomain>.workers.dev),
+    // and add your own domain once it is connected, comma-separated
+    "NG_ALLOWED_HOSTS": "*.workers.dev"
+  },
+  "observability": { "enabled": true }
+}

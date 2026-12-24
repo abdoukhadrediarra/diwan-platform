@@ -179,8 +179,9 @@ double fontSizeScaleForLevel(int level) {
 /// The two ways a poem can be shown.
 enum ArabicScript {
   classic('Classique', 'عربي', arabicFont, 1.0, 1.0),
-  // the Wolofal font is drawn larger and has a narrow space, so its size and spacing are adjusted
-  wolofal('Wolofal', 'ولفل', wolofalFont, 1.28, 0.9);
+  // the Wolofal font is drawn larger and has a narrow space, so its size and spacing are adjusted;
+  // v8 lines are 1.40 em tall, so a smaller height factor still keeps lines from touching
+  wolofal('Wolofal', 'ولفل', wolofalFont, 1.28, 0.82);
 
   const ArabicScript(this.label, this.sample, this.family, this.sizeFactor, this.heightFactor);
 

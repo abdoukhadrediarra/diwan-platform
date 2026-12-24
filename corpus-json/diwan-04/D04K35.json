@@ -1,0 +1,104 @@
+{
+  "code": "D04K35",
+  "diwan": 4,
+  "number": 35,
+  "source_file": "D04K35_مُحَرَّمٌ.docx",
+  "incipit": "مَنْ لَا يَرَى أَحْمَدَنَا خَيْرَ الْوَرَى",
+  "title": "مُحَرَّمٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 5,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "0df2272315bc93a1e34b63c2f8de223aef05ba61e941a5ff404c4d7d0cbe57b4",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَخِرْ لِي وَكُنْ لِي وَصُنْ لِي يَا فَاعِلُ يَا مُخْتَارُ آمِينْ وَتَقَبَّلْ مِنِّي مَا أَحْيَيْتُ بِهِ رَئِيسَ الْأَشْهُرِ الْحُرُمِ الَّذِي هُوَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُحَرَّمٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَنْ لَا يَرَى أَحْمَدَنَا خَيْرَ الْوَرَى",
+        "فَذُو شَقَاءٍ قَلْبُهُ مَا نُوِّرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "حَامِدُنَا نَظِيرُهُ لَيْسَ يُرَى",
+        "عَوْضُ وَقَطُّ فِي الْبَرَايَا لَمْ يُرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَحْمَتُنَا الْمُهْدَاةُ فَاقَ الْبَشَرَا",
+        "وَالْجِنَّ وَالْمَلَكَ جَآ مُبَشِّرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَبِحَ ذُو تِجَارَةٍ قَدْ تَجَرَا",
+        "بِحُبِّ شَافِعٍ أَدَامَ الْفَجَرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَنْ ظَنَّ أَنَّهُ رَأَى أَوْ سَيَرَى",
+        "نَظِيرَ أَحْمَدَ فَقَدْ تَحَيَّرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ أَنْتَ الْأَبَدِيُّ الْقَدِيمُ وَهَذِهِ سَنَةٌ جَدِيدَةٌ أَسْأَلُكَ فِيهَا الْعِصْمَةَ مِنَ الشَّيْطَانِ وَمِنْ أَوْلِيَائِهِ وَمِنْ جَمِيعِ مَكَائِدِهِ وَأَسْأَلُكَ الْعَوْنَ عَلَى فِعْلِ كُلِّ مَا اخْتَرْتَهُ وَعَلَى تَرْكِ كُلِّ مَا اخْتَرْتَ تَرْكَهُ وَأَسْأَلُكَ فِيهَا الْاِشْتِغَالَ بِمَا يُقَرِّبُنِي إِلَيْكَ يَا كَرِيمُ وَصَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -6,7 +6,11 @@
   <style>
     @font-face { font-family: "Amiri"; src: url("{{ fonts }}/Amiri-Regular.ttf"); }
     @font-face { font-family: "Amiri"; font-weight: 700; src: url("{{ fonts }}/Amiri-Bold.ttf"); }
-    @font-face { font-family: "Wolofal"; src: url("{{ fonts }}/wolofal-regular.ttf"); }
+    @font-face { font-family: "Wolofal"; src: url("{{ fonts }}/wolofal-128.ttf"); }
+    @font-face { font-family: "Wolofal 144"; src: url("{{ fonts }}/wolofal-144.ttf"); }
+    @font-face { font-family: "Wolofal 160"; src: url("{{ fonts }}/wolofal-160.ttf"); }
+    @font-face { font-family: "Wolofal 176"; src: url("{{ fonts }}/wolofal-176.ttf"); }
+    @font-face { font-family: "Wolofal 192"; src: url("{{ fonts }}/wolofal-192.ttf"); }
 
     @page {
       size: A5; margin: 18mm 16mm 16mm;
@@ -55,7 +59,7 @@
           <div class="bayt" id="bayt-{{ line.bayt_number }}">
             <div class="number">{{ line.bayt_number }}</div>
             <div class="hemistichs">
-              {% for part in line.parts %}<span>{% if forloop.first and part.initial %}<span class="initial">{{ part.initial }}</span>{{ part.rest }}{% else %}{{ part.text }}{% endif %}</span>{% endfor %}
+              {% for part in line.parts %}<span{% if part.style %} style='{{ part.style }}'{% endif %}>{% if forloop.first and part.initial %}<span class="initial">{{ part.initial }}</span>{{ part.rest }}{% else %}{{ part.text }}{% endif %}</span>{% endfor %}
             </div>
           </div>
           {% if line.transcription %}<div class="transcription">{{ line.transcription }}</div>{% endif %}

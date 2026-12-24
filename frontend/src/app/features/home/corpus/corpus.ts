@@ -7,6 +7,7 @@ import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { Loadable, loadable } from '../../../core/api';
 import { CorpusOverview } from '../../../core/models/api.model';
 import { LanguageService } from '../../../core/services/language.service';
+import { diwanUrlSlug } from '../../../core/paths';
 
 @Component({
   selector: 'app-corpus',
@@ -29,7 +30,7 @@ export class Corpus {
       : null;
   });
 
-  protected slug(n: number): string { return `diwan-${String(n).padStart(2, '0')}`; }
+  protected slug(n: number): string { return diwanUrlSlug(n); }   // readable address (core/paths.ts)
 
   /** Bar length relative to the largest diwan, so differences stay visible. */
   protected barWidth(abyat: number): string {

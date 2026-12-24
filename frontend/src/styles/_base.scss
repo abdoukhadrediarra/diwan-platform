@@ -113,13 +113,15 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-// The Wolofal font, developed for this project: the Wolof way of writing Arabic script.
-@font-face {
-  font-family: "Wolofal";
-  src: url("/fonts/wolofal-regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
+// The Wolofal font (v8), developed for this project: the Wolof way of writing Arabic script.
+// One family per width of the same design: 128 is the normal one, 144…192 are progressively more
+// condensed (same height, same stroke). A long line switches to the next width BEFORE shrinking,
+// so every line keeps the same letter size (see fitHemistichs in poem-page.ts).
+@font-face { font-family: "Wolofal";     src: url("/fonts/wolofal-128.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Wolofal 144"; src: url("/fonts/wolofal-144.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Wolofal 160"; src: url("/fonts/wolofal-160.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Wolofal 176"; src: url("/fonts/wolofal-176.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Wolofal 192"; src: url("/fonts/wolofal-192.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 // Arabic text anywhere on the site
 .ar { font-family: var(--arabic); direction: rtl; unicode-bidi: isolate; font-feature-settings: "calt", "liga"; }
@@ -129,8 +131,12 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .script-wolofal .ar {
   font-family: "Wolofal", var(--arabic);
   font-size: 1.28em;
-  line-height: 1.7;
+  line-height: 1.5;          // v8 draws taller marks and tails: 1.4 is the minimum before lines touch
   word-spacing: .18em;
+  letter-spacing: 0;          // never: it would break the cursive joins and the kashida
+  font-kerning: normal;
+  font-feature-settings: "ccmp", "calt", "liga", "kern", "mark", "mkmk";  // short endings, ے rule, mark and gap placement
+  text-rendering: optimizeLegibility;
 }
 
 // vertical rhythm of the page sections

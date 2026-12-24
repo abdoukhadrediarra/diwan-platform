@@ -1,11 +1,11 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 import { FavoritesService, FavoritePoem } from '../../core/services/favorites.service';
 import { DiwanApi } from '../../core/services/diwan-api.service';
 import { OfflineCacheService } from '../../core/services/offline-cache.service';
 import { LanguageService } from '../../core/services/language.service';
+import { SeoService } from '../../core/services/seo.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { normalizeArabic } from '../../core/arabic';
 import { Breadcrumb } from '../../shared/breadcrumb/breadcrumb';
@@ -49,9 +49,14 @@ export class FavoritesPage {
   });
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(SeoService);
     effect(() => {
-      title.setTitle(`${this.lang.t('fav.title')} | Diwan`);
+      seo.set({
+        title: `${this.lang.t('fav.title')} | Diwan`,
+        description: this.lang.t('meta.description'),
+        path: '/favoris',
+        index: false,
+      }, this.lang.language());
     });
   }
 

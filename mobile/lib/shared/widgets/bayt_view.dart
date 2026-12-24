@@ -25,6 +25,27 @@ class BaytView extends StatelessWidget {
   final VoidCallback? onLongPress;
 
   static const double _numberWidth = 32;
+  static const double _gap = 28;          // between hemistichs side by side
+
+  /// Same design, progressively narrower (pubspec.yaml): a long hemistich takes a narrower width
+  /// before its letters get smaller, so every line keeps the same letter size.
+  static const List<String> wolofalWidths = ['Wolofal', 'Wolofal144', 'Wolofal160', 'Wolofal176', 'Wolofal192'];
+
+  /// First family (normal → most condensed) in which [text] fits [maxWidth]; null if none does.
+  static String? fitWolofalFamily(String text, TextStyle style, double maxWidth, TextScaler scaler) {
+    for (final family in wolofalWidths) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style.copyWith(fontFamily: family)),
+        textDirection: TextDirection.rtl,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      if (width <= maxWidth) return family;
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,12 +64,19 @@ class BaytView extends StatelessWidget {
         height: 1.45,
       );
       final parts = line.localTranscription;
+      // room for one hemistich: the line minus the padding, the bayt number and the gaps
+      final n = line.hemistichs.isEmpty ? 1 : line.hemistichs.length;
+      final lineWidth = constraints.maxWidth - 8 - _numberWidth - 8;
+      final hemistichWidth = wide ? (lineWidth - _gap * (n - 1)) / n : lineWidth;
+      final scaler = MediaQuery.textScalerOf(context);
 
       final hemistichCells = <Widget>[
         for (var i = 0; i < line.hemistichs.length; i++)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Wolofal: the first width that fits is used; FittedBox only shrinks what even the
+              // narrowest width cannot fit (and the classical style, as before)
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerRight,
@@ -59,6 +87,10 @@ class BaytView extends StatelessWidget {
                   align: TextAlign.right,
                   script: script,
                   palette: palette,
+                  family: script == ArabicScript.wolofal
+                      ? (fitWolofalFamily(line.hemistichs[i], _style(fontSize, script, palette), hemistichWidth, scaler) ??
+                          wolofalWidths.last)
+                      : null,
                 ),
               ),
               if (showTranscription && i < parts.length && parts[i].isNotEmpty)
@@ -83,7 +115,7 @@ class BaytView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var i = 0; i < hemistichCells.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 28),
+                  if (i > 0) const SizedBox(width: _gap),
                   Expanded(child: hemistichCells[i]),
                 ],
               ],
@@ -157,6 +189,9 @@ class BaytView extends StatelessWidget {
     });
   }
 
+  TextStyle _style(double size, ArabicScript script, DiwanPalette palette) =>
+      arabicStyle(size: size, height: 2.0, script: script, color: palette.ink);
+
   Widget _hemistich(
     String text, {
     required bool first,
@@ -164,8 +199,10 @@ class BaytView extends StatelessWidget {
     required TextAlign align,
     required ArabicScript script,
     required DiwanPalette palette,
+    String? family,
   }) {
-    final style = arabicStyle(size: size, height: 2.0, script: script, color: palette.ink);
+    var style = _style(size, script, palette);
+    if (family != null) style = style.copyWith(fontFamily: family);
     if (!(first && highlightInitial)) {
       return Text(
         text,

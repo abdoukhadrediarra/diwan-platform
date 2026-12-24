@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# the old line finder (replaced on 23 Dec by diwan_blla_combined_best.mlmodel)
+models/diwan_blla_clean_best.mlmodel
+# the old reading model (replaced on 24 Dec by diwan_ppocrv6_combined_best.safetensors)
+models/diwan_ppocrv6_best.safetensors

@@ -1,0 +1,170 @@
+{
+  "code": "D04K70",
+  "diwan": 4,
+  "number": 70,
+  "source_file": "D04K70_لِيَ رَبِيعُ الْأَوَّلِ.docx",
+  "incipit": "لَمْ يَنْحُنِي بِحِفْظِ رَبِّي سُوءُ",
+  "title": "لِيَ رَبِيعُ الْأَوَّلِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 91,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 11,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "befa241b52fcbb88b03d9448cadddd1d47d156c6c865483f551347da73055240",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَخَرَقَ الْعَادَةَ بِقَوْلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "لِيَ رَبِيعُ الْأَوَّلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي بِحِفْظِ رَبِّي سُوءُ",
+        "وَلِسِوَى ذَاتِي انْتَحَى مُسِيءُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "يَنْقَادُ لِي الصَّفَاءُ وَالْأَمَانُ",
+        "مِمَّنْ هُوَ الرَّحِيمُ وَالرَّحْمَانُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَفَعَنِي يُمْنُ رَبِيعِ الْأَوَّلِ",
+        "وَرَمَضَانَ شَهْرِ رَبِّنَا الْوَلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "بَرَكَتَا الشَّهْرَيْنِ قَادَتَا لِيَا",
+        "مَا سَرَّنِي وَنَفَتَا أَقْتَالِيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "يَسُرُّ أَحْمَدَ ابْنَ عَبْدِ اللهِ",
+        "خَطِّيَ مُذْ جَاهَدَ كُلَّ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "عَلِمَتِ الْأَعْدَاءُ فِي الْبُحُورِ",
+        "كَوْنِيَ مَعْصُومًا مِنَ الْمَدْحُورِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِذَا كَتَبْتُ ابْتَسَمَ الْمُخْتَارُ",
+        "كَمَا لِإِبْلِيسَ بِهِ اسْتِتَارُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "أَزْكَى سَلَامَيْ مَنْ نَفَى الشَّيْطَانَا",
+        "عَلَى الَّذِي يُطِيبُ لِي الْأَوْطَانَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وُجُوهُ جُنْدِ ذِي الْجَلَالِ الْغَالِبِينْ",
+        "نَحَتْ عِدَايَ وَعِدَايَ يُغْلَبُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "وَجْهُ النَّبِيِّ الْمُنْتَقَى الْمُجَمَّلِ",
+        "وَاجَهَنِي وَلِيَ قَادَ أَمَلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لَمْ يَنْحُ نَحْوِيَ الْأَذَى وَالسُّوءُ",
+        "وَلَيْسَ يَنْحُو جِهَتِي الْمُسِيءُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَجَعَلَ هَاتَيْنِ الْقَصِيدَتَيْنِ آيَتَيْنِ مِنْهُ تَبَارَكَ وَتَعَالَى وَمُعْجِزَتَيْنِ مِنْهُ تَبَارَكَ وَتَعَالَى مُشْتَرَتَيْنِ إِلَى يَوْمِ قَوْلِي لَهُمَا بِلَا اسْتِتَارٍ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينْ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

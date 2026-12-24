@@ -1,0 +1,171 @@
+{
+  "code": "D04K72",
+  "diwan": 4,
+  "number": 72,
+  "source_file": "D04K72_رَبِيعُ الْأَوَّلِ ذَا.docx",
+  "incipit": "رُمْنَا شُكُورَ مَنْ إِلَيْنَا وَجَّهَا",
+  "title": "رَبِيعُ الْأَوَّلِ ذَا",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "1411305ab0daeb402b7c24410d1626feda26492f6a6096bb1df2d543ac8c80af",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ صَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعُ الْأَوَّلِ ذَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رُمْنَا شُكُورَ مَنْ إِلَيْنَا وَجَّهَا",
+        "أَحْمَدَنَا الْمُخْتَارَ ذَا فَاتَّجَهَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَارَكَ فِيكَ يَا رَبِيعَ الْأَوَّلِ",
+        "بَاقٍ لِغَيْرِي دَعَّ ذَا تَقَوُّلُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَا خَيْرَ شَهْرٍ جَآ بِخَيْرِ مُرْسَلِ",
+        "أَذْهَبَ قَطْعًا مَرَضِي وَكَسَلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عَلَّمَنِي بِأَنَّ ذَا الْعَرْشِ قَدِيرْ",
+        "وَأَنَّ أَحْمَدَ بِأَمْدَاحِي جَدِيرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "أَعْطَانِيَ الْمُعْطِي الْمُنَى وَمَا يَفُوقْ",
+        "سُؤْلِيَ فِيكَ أَيْ خَلِيفَتِي الرَّفِيقْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لَكَ عَلَيَّ يَا رَبِيعُ حَقُّ",
+        "دُونَكَ مَا أَنْتَ بِهِ أَحَقُّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَحْمَدُ رَبَّ الْعَالَمِينَ سَرْمَدَا",
+        "عَلَى رَئِيسِ الْعَالَمِينَ أَحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "وَاجَهْتُكَ الدَّهْرَ بِمَا يَسُرُّ",
+        "يَا ذَاهِبًا قَبْلُ بِمَا يَضُرُّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَاجَهَنِي الدَّهْرَ بِمَا يَغْبِطُنِي",
+        "فِيهِ سِوَايَ يَا ضِيَاءَ عَطَنِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "لَقَّنَنِي الْمُوحِي لِأَنْبِيَائِهِ",
+        "بِمَا بِهِ أَخُوضُ فِي ضِيَائِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "ذَلِكَ فَضْلُ اللَّهِ نِعْمَ اللهُ",
+        "قَطْعًا وَلَا إِلَهَ إِلَّا اللهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "أَحْمَدُ يَشْكُرُ بَدِيعًا وَجَّهَا",
+        "أَحْمَدَ ذَا لَهُ بِهِ فَاتَّجَهَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

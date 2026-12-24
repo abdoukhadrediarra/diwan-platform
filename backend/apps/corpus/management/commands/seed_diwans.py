@@ -10,6 +10,7 @@ from django.core.management.base import BaseCommand
 
 from apps.corpus.arabic import normalize_for_search
 from apps.corpus.models import Diwan, Status
+from apps.corpus.names import DIWAN_LATIN
 
 # number, title, abyat, hemistichs, words (counted on diwan_corpus_complet.docx)
 DIWANS = [
@@ -34,6 +35,7 @@ class Command(BaseCommand):
                     "slug": f"diwan-{number:02d}",
                     "title": title,
                     "title_plain": normalize_for_search(title),
+                    "title_latin": DIWAN_LATIN[number],
                     "corpus_abyat": abyat,
                     "corpus_hemistichs": hemistichs,
                     "corpus_words": words,

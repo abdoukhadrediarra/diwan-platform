@@ -109,7 +109,18 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer", "rest_framework.renderers.BrowsableAPIRenderer"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],   # the API is read-only
     "UNICODE_JSON": True,
+    # search by photo costs CPU on the reading service: a visitor may send this many photos
+    "DEFAULT_THROTTLE_RATES": {"image_search": os.environ.get("IMAGE_SEARCH_RATE", "20/hour")},
 }
+
+# --- search by photo (docs/image-search.md) -----------------------------------------------------
+# the reading service: Kraken + PP-OCRv6, hosted apart from this API. Empty = search by photo is off.
+INFERENCE_URL = os.environ.get("INFERENCE_URL", "")
+INFERENCE_TOKEN = os.environ.get("INFERENCE_TOKEN", "")
+SITE_URL = os.environ.get("SITE_URL", "")   # the website's address, for /api/v1/sitemap.xml when not given ?base=
+INFERENCE_TIMEOUT = float(os.environ.get("INFERENCE_TIMEOUT", "120"))     # seconds (a page takes 10-60 s on CPU)
+IMAGE_SEARCH_MAX_MB = float(os.environ.get("IMAGE_SEARCH_MAX_MB", "8"))
+IMAGE_SEARCH_MAX_SIDE = int(os.environ.get("IMAGE_SEARCH_MAX_SIDE", "2500"))  # px, long side sent for reading
 
 CORPUS_AUTO_PUBLISH = os.environ.get("CORPUS_AUTO_PUBLISH", "1") == "1"
 
@@ -122,7 +133,7 @@ CORPUS_JSON_DIR = Path(os.environ.get("CORPUS_JSON_DIR", BASE_DIR.parent / "corp
 # the API is read-only, so any site may read it; the admin stays protected by its login
 CORS_ALLOW_ALL_ORIGINS = DEBUG or not os.environ.get("CORS_ALLOWED_ORIGINS")
 CORS_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
-CORS_ALLOW_METHODS = ["GET", "HEAD", "OPTIONS"]
+CORS_ALLOW_METHODS = ["GET", "HEAD", "OPTIONS", "POST"]   # POST: only search by photo
 
 # addresses allowed to post the admin forms (the site's own https address)
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]

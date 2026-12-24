@@ -1,13 +1,13 @@
 import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { Loadable, loadable } from '../../../core/api';
 import { PoemDetail, PoemLine, Section } from '../../../core/models/api.model';
-import { splitInitial } from '../../../core/arabic';
+import { splitInitial, stripTashkeel } from '../../../core/arabic';
+import { apiDiwanSlug, apiPoemSlug, diwanNames, diwanPath, poemPath } from '../../../core/paths';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 import { NotFound } from '../../../shared/not-found/not-found';
 import { ScriptToggle } from '../../../shared/script-toggle/script-toggle';
@@ -18,10 +18,14 @@ import { ReadingProgressService } from '../../../core/services/reading-progress.
 import { PdfExportService } from '../../../core/services/pdf-export.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ReaderSettingsService } from '../../../core/services/reader-settings.service';
+import { SeoService } from '../../../core/services/seo.service';
 
 interface ViewLine extends PoemLine {
   initial?: { initial: string; joiner: string; rest: string };
 }
+
+/** Same design, progressively narrower: used to fit a long hemistich without making its letters smaller. */
+const WOLOFAL_LADDER = ['Wolofal 144', 'Wolofal 160', 'Wolofal 176', 'Wolofal 192'];
 
 @Component({
   selector: 'app-poem-page',
@@ -56,6 +60,7 @@ export class PoemPage {
   private scrollThrottleTimer: ReturnType<typeof setTimeout> | null = null;
   private initialProgressTimer: ReturnType<typeof setTimeout> | null = null;
   private fitTimer: ReturnType<typeof setTimeout> | null = null;
+  private wolofalLadderReady = false;
   private resizeObserver: ResizeObserver | null = null;
   private observedPoemEl: HTMLElement | null = null;
   private readonly onWindowScroll = (): void => {
@@ -71,7 +76,7 @@ export class PoemPage {
 
   protected readonly poem = toSignal(
     this.route.paramMap.pipe(
-      switchMap((p) => loadable(this.api.poem(p.get('diwan') ?? '', p.get('poem') ?? ''))),
+      switchMap((p) => loadable(this.api.poem(apiDiwanSlug(p.get('diwan')), apiPoemSlug(p.get('poem'))))),
     ),
     { initialValue: { state: 'loading' } as Loadable<PoemDetail> },
   );
@@ -97,6 +102,16 @@ export class PoemPage {
     return groups;
   });
 
+  /** Readable addresses (core/paths.ts). */
+  protected poemPath(link: { slug: string; url_slug?: string; title_latin?: string }): string {
+    const p = this.poem();
+    return p.state === 'ready' ? poemPath(p.data.diwan.number, link) : '';
+  }
+
+  protected diwanPath(n: number): string {
+    return diwanPath(n);
+  }
+
   protected readonly sectionKeys: Record<Section, string> = {
     muqaddima: 'section.muqaddima',
     title: 'section.title',
@@ -105,11 +120,68 @@ export class PoemPage {
   };
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(SeoService);
     effect(() => {
       const p = this.poem();
       if (p.state !== 'ready') return;
-      title.setTitle(`${p.data.title} | Diwan ${p.data.diwan.number} | Diwan`);
+      const path = this.poemPath(p.data);
+      const dPath = diwanPath(p.data.diwan.number);
+      seo.useAddress(path);
+      const origin = seo.origin();
+      const diwan = diwanNames(p.data.diwan.number);
+      const latin = p.data.title_latin ? ` (${p.data.title_latin})` : '';
+      // the opening bayt, vocalised and without tashkeel, so searches typed either way match
+      const opening = p.data.lines.find((l) => l.kind === 'bayt')?.hemistichs.join(' ') ?? p.data.incipit;
+      const openingPlain = stripTashkeel(opening);
+      const description = [
+        this.i18n.t('meta.poemDescription')
+          .replace('{title}', p.data.title + latin)
+          .replace('{n}', `${p.data.diwan.number}, ${diwan.arabic}`)
+          .replace('{count}', String(p.data.bayt_count)),
+        opening,
+        openingPlain !== opening ? openingPlain : '',
+      ].filter(Boolean).join(' — ');
+      const firstAbyat = p.data.lines.filter((l) => l.kind === 'bayt').slice(0, 3)
+        .map((l) => l.hemistichs.join(' ')).join('\n');
+      seo.set({
+        title: `${p.data.title}${latin} – Cheikh Ahmadou Bamba | Diwan`,
+        description,
+        path,
+        type: 'article',
+        jsonLd: {
+          '@graph': [
+            {
+              '@type': 'CreativeWork',
+              '@id': origin + path,
+              url: origin + path,
+              name: p.data.title,
+              alternateName: [p.data.title_latin, stripTashkeel(p.data.title)].filter(Boolean),
+              genre: 'Poetry',
+              inLanguage: 'ar',
+              author: { '@type': 'Person', name: 'Cheikh Ahmadou Bamba' },
+              position: p.data.number,
+              description,
+              text: firstAbyat || opening,
+              isPartOf: {
+                '@type': 'Book',
+                name: diwan.arabic,
+                alternateName: diwan.latin,
+                url: origin + dPath,
+                author: { '@type': 'Person', name: 'Cheikh Ahmadou Bamba' },
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Diwan', item: origin + '/' },
+                { '@type': 'ListItem', position: 2, name: this.i18n.t('diwans.title'), item: origin + '/diwans' },
+                { '@type': 'ListItem', position: 3, name: diwan.arabic, item: origin + dPath },
+                { '@type': 'ListItem', position: 4, name: p.data.title, item: origin + path },
+              ],
+            },
+          ],
+        },
+      }, this.i18n.language());
 
       const rawBayt = this.queryParams().get('bayt');
       const targetBayt = rawBayt ? parseInt(rawBayt, 10) : NaN;
@@ -229,21 +301,68 @@ export class PoemPage {
     if (typeof ResizeObserver !== 'undefined' && this.observedPoemEl !== poemEl) {
       this.resizeObserver?.disconnect();
       this.observedPoemEl = poemEl;
-      this.resizeObserver = new ResizeObserver(() => this.fitHemistichs());
+      let lastWidth = -1;
+      this.resizeObserver = new ResizeObserver((entries) => {
+        // classical style: exactly as before
+        if (!document.body.classList.contains('script-wolofal')) {
+          this.fitHemistichs();
+          return;
+        }
+        // Wolofal: only a change of width needs a new fit; the fit itself changes the height (stacking),
+        // so it runs after the observer's callback, never inside it (no ResizeObserver loop)
+        const width = Math.round(entries[0]?.contentRect.width ?? 0);
+        if (width === lastWidth) return;
+        lastWidth = width;
+        this.scheduleFitHemistichs();
+      });
       this.resizeObserver.observe(poemEl);
     }
 
-    const hemistichs = poemEl.querySelectorAll<HTMLElement>('.h');
-    for (const el of Array.from(hemistichs)) {
-      el.style.fontSize = '';
-    }
-    for (const el of Array.from(hemistichs)) {
-      if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
-        const computedPx = parseFloat(window.getComputedStyle(el).fontSize);
-        if (!Number.isFinite(computedPx) || computedPx <= 0) continue;
-        const scaledPx = Math.max(11, Math.floor(computedPx * (el.clientWidth / el.scrollWidth) * 0.98 * 10) / 10);
-        el.style.fontSize = `${scaledPx}px`;
+    const hemistichs = Array.from(poemEl.querySelectorAll<HTMLElement>('.h'));
+    const reset = () => {
+      for (const el of hemistichs) {
+        el.style.fontSize = '';
+        el.style.fontFamily = '';
       }
+    };
+    poemEl.classList.remove('wolofal-stacked');
+    reset();
+    const wolofal = document.body.classList.contains('script-wolofal');
+    const overflows = (el: HTMLElement) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth;
+    // Wolofal: keep the letter size and move to a narrower width of the same font (144 → 192) first.
+    const stillTooWide = () => hemistichs.filter((el) => {
+      if (!overflows(el)) return false;
+      if (!wolofal) return true;
+      for (const family of WOLOFAL_LADDER) {
+        el.style.fontFamily = `"${family}", "Wolofal", var(--arabic)`;
+        if (!overflows(el)) return false;
+      }
+      return true;
+    });
+
+    let tooWide = stillTooWide();
+    if (wolofal && tooWide.length > 0) {
+      // the narrower widths must be downloaded before they can be measured: fit again once they are
+      if (!this.wolofalLadderReady && document.fonts?.load) {
+        this.wolofalLadderReady = true;
+        void Promise.all(WOLOFAL_LADDER.map((f) => document.fonts.load(`1em "${f}"`)))
+          .then(() => this.scheduleFitHemistichs())
+          .catch(() => undefined);
+      }
+      // 768-1100 px: the two hemistichs side by side do not fit even in the narrowest width,
+      // so the whole poem goes one hemistich per line (as under 768 px) before any letter shrinks
+      if (window.matchMedia?.('(min-width: 768px) and (max-width: 1100px)').matches) {
+        poemEl.classList.add('wolofal-stacked');
+        reset();
+        tooWide = stillTooWide();
+      }
+    }
+    for (const el of tooWide) {
+      // Still too wide (or classical style): shrink as before.
+      const computedPx = parseFloat(window.getComputedStyle(el).fontSize);
+      if (!Number.isFinite(computedPx) || computedPx <= 0) continue;
+      const scaledPx = Math.max(11, Math.floor(computedPx * (el.clientWidth / el.scrollWidth) * 0.98 * 10) / 10);
+      el.style.fontSize = `${scaledPx}px`;
     }
   }
 

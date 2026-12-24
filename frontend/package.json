@@ -5,10 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:cloudflare": "ng build --configuration production,cloudflare",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:diwan-web": "node dist/diwan-web/server/server.mjs",
-    "start:api": "ng serve --proxy-config proxy.conf.deployed.json"
+    "start:api": "ng serve --proxy-config proxy.conf.deployed.json",
+    "deploy:cloudflare": "npm run build:cloudflare && npx wrangler@4 deploy"
   },
   "private": true,
   "packageManager": "npm@10.9.7",

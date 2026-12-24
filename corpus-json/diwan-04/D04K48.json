@@ -1,0 +1,181 @@
+{
+  "code": "D04K48",
+  "diwan": 4,
+  "number": 48,
+  "source_file": "D04K48_نُورَ مُحَرَّمٍ وَصَفَرٍ.docx",
+  "incipit": "نَبِيُّنَا أَحْمَدُ عِزُّ الْعَرَبِ",
+  "title": "نُورَ مُحَرَّمٍ وَصَفَرٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "981e957c7b82ae25e14afb604280d4c4fe97595cc6e00fb14e25633aa69c6413",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ كَمَا جَعَلْتَهُ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ نُورَ كُلِّ شَهْرٍ وَسَنَةٍ وَيَوْمٍ وَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "نُورَ مُحَرَّمٍ وَصَفَرٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "نَبِيُّنَا أَحْمَدُ عِزُّ الْعَرَبِ",
+        "وَعِزَّةُ الْعَجَمِ بَابُ الْقُرَبِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وُدُّ نَبِيِّنَا الْمُقِيمِ السُّنَّهْ",
+        "يَقُودُ مَنْ أَحَبَّهُ لِلْجَنَّهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَسُولُنَا مُحَمَّدٌ نُورُ الْوَرَى",
+        "عِنْدَ الَّذِي قَادَ إِلَيْهِ السُّوَرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "مَحَا النِّفَاقَ وَالْفُسُوقَ وَالْمَلَلْ",
+        "مِنْ دِينِهِ نَسَخَ جُمْلَةَ الْمِلَلْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "حَبِيبُنَا أَحْمَدُ نُورُ الْأَوَّلِينْ",
+        "وَالْآخِرِينَ بِاتِّفَاقِ الْأَكْمَلِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "رَجَاءُ مَنْ يَتَّبِعُ الرَّسُولَا",
+        "رَجَاءُ مُرْتَجٍ يَنَالُ السُّؤْلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "رِفْعَةُ مَنْ قَدَّمَهُ الْمُخْتَارُ",
+        "عِزَّةُ مَنْ يَأْتِيهِ مَا يَخْتَارُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "مَنْ ظَنَّ أَنَّ الْمُنْتَقَى لَمْ يَفُقِ",
+        "كُلَّ الْوَرَى فَهُوَ لَمْ يُوَفَّقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَاللهِ لَمْ يَأْتِ وَلَيْسَ يَأْتِي",
+        "فِي الْخَلْقِ مِثْلُ الْبَرِّ ذِي الْآيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "صَفَاءُ مَنْ يَهْوَى النَّبِيَّ أُبِّدَا",
+        "عِنْدَ الَّذِي بِشَرْعِهِ قَدْ عُبِدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "فَلَاحُ مَنْ خَدَمَهُ مُسَرْمَدُ",
+        "عِنْدَ الْإِلَهِ وَأَذَاهُ مُخْمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "رُمْتُ رِضًى لِصَحْبِ عِزِّ الْعَرَبِ",
+        "وَعِزَّةِ الْعَجَمِ مِنْ ذِي الْقُرَبِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَتَقَبَّلْ هَذِهِ الْأَبْيَاتِ مِنْ قَائِلِهَا بِلَا أَذًى وَلَا آفَةٍ وَلَا كَدَرٍ وَبَشِّرْهُ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ بِهَذِهِ الْأَبْيَاتِ فِي كُلِّ سَنَةٍ وَشَهْرٍ تَبْشِيرًا أَكُونُ بِهِ مِنَ الَّذِينَ آمَنُوا لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

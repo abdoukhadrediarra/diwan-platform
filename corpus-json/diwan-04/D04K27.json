@@ -1,0 +1,129 @@
+{
+  "code": "D04K27",
+  "diwan": 4,
+  "number": 27,
+  "source_file": "D04K27_مُنَايَ هَمْسَشٌ.docx",
+  "incipit": "مَدَّ لِيَ الْإِيمَانَ وَالْإِسْلَامَا",
+  "title": "مُنَايَ هَمْسَشٌ",
+  "title_source": "bold",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 8,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "714878612e4ed2cdf156d43857b072233e61d48093b47d9985cdea580971243d",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "مِنْ أَنْبَاءِ الْغَيْبِ بِلَا شَكٍّ وَلَا تَرَدُّدٍ وَلَا رَيْبٍ مُنَايَ هَمْسَشٌ"
+      ],
+      "acrostic_spans": [
+        "مُنَايَ هَمْسَشٌ"
+      ]
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَدَّ لِيَ الْإِيمَانَ وَالْإِسْلَامَا",
+        "مَنْ قَادَ لِي الْإِحْسَانَ لَنْ أُلَامَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "نَفَعَنِي الْوَاجِبُ وَالْمَنْدُوبُ",
+        "وَانْقَادَ لِي إِلَى الْوَرَى تَأْدِيبُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "أَكْرَمَنِي الْعِلْمُ مَعَ الْأَعْمَالِ",
+        "الصَّالِحَاتِ صَحَّ لِي كَمَالِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "يَنْقَادُ لِي الْأَدَبُ وَالْمُرُوءَهْ",
+        "وَأَحْسَنُ الْأَخْلَاقِ تِي الْخَبِيئَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "هَدَمَ رَبِّيَ بِنَاءَ ضُرِّي",
+        "وَجَادَ لِي مِنْهُ بِخَيْرِ سِرِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مَلَكْتُهُ صَدَقَةً وَثَمَنَا",
+        "هَدِيَّةً لِيَ وَحُزْتُ الْأَمَنَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "سَالَمَنِي كُلُّ عَدُوٍّ فَانْقَلَبْ",
+        "لِغَيْرِ ضُرِّي صَاغِرًا قَدِ انْسَلَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "شَاهَدْتُ إِيمَانِيَ وَالْإِسْلَامَا",
+        "شَاهَدْتُ إِحْسَانِيَ لَنْ أُلَامَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

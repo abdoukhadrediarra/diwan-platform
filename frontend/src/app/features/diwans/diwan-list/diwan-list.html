@@ -10,7 +10,7 @@
     <ol class="diwan-index">
       @for (d of diwans(); track d.number) {
         <li>
-          <a class="diwan-row" [routerLink]="['/diwans', d.slug]">
+          <a class="diwan-row" [routerLink]="['/diwans', d.urlSlug]">
             <span class="num" aria-hidden="true">{{ d.number }}</span>
             <span class="names">
               <span class="ar title" lang="ar">{{ d.title }}</span>

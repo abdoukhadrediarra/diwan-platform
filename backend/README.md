@@ -114,6 +114,8 @@ shared copy. Hand-corrected transcriptions are included in the export and restor
 | `/api/v1/diwans/`                     | the 7 diwans with their counts            |
 | `/api/v1/diwans/diwan-01/`            | a diwan and its published khassaïdes      |
 | `/api/v1/diwans/diwan-01/poems/008/`  | a khassida: lines, transcriptions, previous/next |
+| `POST /api/v1/search/image/`          | search by photo: each line of the photo with its bayt (see `docs/image-search.md`; needs `INFERENCE_URL`) |
+| `GET /api/v1/sitemap.xml?base=https://<site>` | every page for search engines (home, diwans, each published poem, with its last change); the website serves it as `/sitemap.xml`. Without `base`, uses `SITE_URL` |
 
 ## Putting the API online (free hosting)
 

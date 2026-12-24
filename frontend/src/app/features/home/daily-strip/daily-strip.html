@@ -44,7 +44,7 @@
             </p>
             <div class="daily-actions">
               <a class="btn btn-outline-secondary daily-btn-outline"
-                 [routerLink]="['/diwans', pick.diwan.slug, pick.poem.slug]">
+                 [routerLink]="pickPath()">
                 {{ i18n.t('daily.readNow') }} →
               </a>
             </div>

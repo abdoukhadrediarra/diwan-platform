@@ -1,0 +1,73 @@
+{
+  "code": "D04K11",
+  "diwan": 4,
+  "number": 11,
+  "source_file": "D04K11_بَلْسَشٍ.docx",
+  "incipit": "بَانَ جِوَارِيَ إِمَامَ الشَّاكِرِينْ",
+  "title": "بَلْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 4,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "8939fbeb8edf2776c34ad3b5be03456c12cfb5a1eefcbbb63a8f3f2c1930bdad",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "بَلْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "بَانَ جِوَارِيَ إِمَامَ الشَّاكِرِينْ",
+        "وَلِسِوَايَ ذُبَّ عَيْنُ الْخَاسِرِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "لَمْ يَخْفَ كَوْنِيَ الْخَدِيمَ لِلنَّبِي",
+        "سَيِّدِ كُلِّ أَقْرَبٍ وَأَجْنَبِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "سَلَامُ رَبِّيَ عَنِ الصَّلَاةِ",
+        "عَلَى الَّذِي بِهِ نَفَى قُلَاتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "شَكَرْتُ رَبِّيَ شُكُورَ الشَّاكِرِينْ",
+        "وَصَانَنِي عَنِ الأَعَادِي الْخَاسِرِينْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

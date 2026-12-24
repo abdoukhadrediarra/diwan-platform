@@ -1,0 +1,171 @@
+{
+  "code": "D04K65",
+  "diwan": 4,
+  "number": 65,
+  "source_file": "D04K65_رَبِيعُ الْأَوَّلِ لِي.docx",
+  "incipit": "رَفَعْتُ أَقْلَامِي سِنِينَ خَادِمَا",
+  "title": "رَبِيعُ الْأَوَّلِ لِي",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "92a7e3a432d3ee470a9239aae1f9b91418c8bff826ed9043f988fb53d4c00841",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعُ الْأَوَّلِ لِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رَفَعْتُ أَقْلَامِي سِنِينَ خَادِمَا",
+        "لِلْمُنْتَقَى الَّذِي كَفَانِي صَادِمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَارَكَ لِي فِي عُمُرِي اللهُ الْكَرِيمْ",
+        "بَرَكَةً أُجُورُهَا لَيْسَتْ تَرِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَسَّرَ لِي الْعَسِيرُ مَنْ لَا يَعْجُزُ",
+        "عَنْ مُمْكِنٍ مَا وَعِدَايَ عَجَزُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عَلَّمَنِي الْعَلِيمُ تَعْلِيمًا جَذَبْ",
+        "لِي الْعِلْمَ دُونَ دَوَرَانٍ فَانْجَذَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "أَكْرَمَنِي الْأَكْرَمُ إِكْرَامًا يَفُوقْ",
+        "نِعْمَ خَلِيفَتِي وَجَارِيَ الرَّفِيقْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لَهُ خِطَابِي وَقَضَى لِي الْحَاجَا",
+        "وَلَنْ أُنَازِعَ وَلَنْ أُحَاجَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَذْهَبْتَ كُلَّ مَا يَسُوءُ أَوْ يَضُرْ",
+        "لِغَيْرِ ذَاتِي مَا نَحَانِي مَنْ يَضُرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "وَاجَهَنِي بِالْبِشْرِ كُلُّ مُسْلِمِ",
+        "وَلِسِوَايَ فَرَّ مَنْ لَمْ يُسْلِمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَاجَهَنِي جَمَالُ بَاقٍ لَا يَزَالْ",
+        "وَضَرَرِي بِمَحْوِهِ عَنِّي زَالْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "لَهُ خِطَابِي وَلَهُ رِضَائِي",
+        "وَالْحَمْدُ وَالشُّكْرُ عَلَى الْقَضَاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لِوَجْهِكَ الْكَرِيمِ هَبْ لِيَ الْكِتَابْ",
+        "بِلَا عِدًى وَلَا أَذًى وَلَا عِتَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَشْكُرُكَ الدَّهْرَ مُرَادِي خَادِمَا",
+        "لِلْمُصْطَفَى الَّذِي كَفَانِي الصَّادِمَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}
