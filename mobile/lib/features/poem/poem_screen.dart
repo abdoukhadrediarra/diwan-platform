@@ -8,6 +8,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../core/api_client.dart';
+import '../../core/arabic.dart';
+import '../../core/bayt_bookmarks.dart';
 import '../../core/favorites.dart';
 import '../../core/format.dart';
 import '../../core/offline_cache.dart';
@@ -15,12 +17,15 @@ import '../../core/pdf_saver.dart';
 import '../../core/reading_progress.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
+import '../../core/wirds.dart';
 import '../../data/models/favorite.dart';
 import '../../data/models/poem.dart';
 import '../../shared/widgets/arabic_text.dart';
+import '../../shared/widgets/bayt_card_sheet.dart';
 import '../../shared/widgets/bayt_view.dart';
 import '../../shared/widgets/message_view.dart';
 import '../../shared/widgets/script_toggle.dart';
+import '../../shared/widgets/skeleton.dart';
 
 /// One khassida: its name, opening text, abyat, closing text, transcription, PDF export,
 /// theme/font-size controls, favorites, and neighbours.
@@ -55,6 +60,9 @@ class _PoemScreenState extends State<PoemScreen> {
   int _lastSavedBayt = 0;
   DateTime? _lastProgressWrite;
   int? _bookmarkedBayt;
+  double _scrollRatio = 0;
+  HifzMode _hifzMode = HifzMode.off;
+  final Map<int, Set<int>> _revealedMap = {};
   bool _reciting = false;
   bool _autoScrolling = false;
   double _reciteSpeed = 1.0;
@@ -106,12 +114,14 @@ class _PoemScreenState extends State<PoemScreen> {
     if (poem == null || poem.summary.baytCount <= 0 || !_scrollController.hasClients) return;
     final pos = _scrollController.position;
     if (pos.maxScrollExtent <= 0) return;
+    final nextRatio = (pos.pixels / pos.maxScrollExtent).clamp(0.0, 1.0);
+    if ((nextRatio - _scrollRatio).abs() >= 0.015 && mounted) {
+      setState(() => _scrollRatio = nextRatio);
+    }
     final isAtBottom = pos.pixels >= pos.maxScrollExtent - 24;
     final estBayt = isAtBottom
         ? poem.summary.baytCount
-        : ((pos.pixels / pos.maxScrollExtent).clamp(0.0, 1.0) * poem.summary.baytCount)
-            .round()
-            .clamp(1, poem.summary.baytCount);
+        : (nextRatio * poem.summary.baytCount).round().clamp(1, poem.summary.baytCount);
     if (estBayt == _lastSavedBayt) return;
     final now = DateTime.now();
     if (!isAtBottom && _lastProgressWrite != null && now.difference(_lastProgressWrite!).inMilliseconds < 250) {
@@ -156,6 +166,7 @@ class _PoemScreenState extends State<PoemScreen> {
   }
 
   void _toggleRecitation() {
+    HapticFeedback.selectionClick();
     if (_reciting) {
       _stopRecitation();
     } else {
@@ -191,7 +202,223 @@ class _PoemScreenState extends State<PoemScreen> {
   }
 
   void _setReciteSpeed(double speed) {
+    HapticFeedback.selectionClick();
     setState(() => _reciteSpeed = speed);
+  }
+
+  void _toggleHifz(int linePos, int hemistichIndex) {
+    setState(() {
+      final set = _revealedMap.putIfAbsent(linePos, () => <int>{});
+      if (!set.add(hemistichIndex)) set.remove(hemistichIndex);
+    });
+  }
+
+  void _setHifzMode(HifzMode mode) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _hifzMode = mode;
+      _revealedMap.clear();
+    });
+  }
+
+  void _revealAllHifz(PoemDetail poem) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      for (final line in poem.lines) {
+        if (!line.isBayt) continue;
+        _revealedMap[line.position] = {for (var i = 0; i < line.hemistichs.length; i++) i};
+      }
+    });
+  }
+
+  void _jumpToBaytNumber(PoemDetail poem, int baytNum) {
+    final idx = poem.lines.indexWhere((l) => l.baytNumber == baytNum);
+    if (idx < 0 || !_scrollController.hasClients) return;
+    setState(() => _bookmarkedBayt = baytNum);
+    final pos = _scrollController.position;
+    final approxOffset = (260.0 + idx * 92.0).clamp(0.0, pos.maxScrollExtent);
+    _scrollController.animateTo(approxOffset, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+  }
+
+  void _showJumpSheet(PoemDetail poem) {
+    final strings = SettingsScope.of(context).strings;
+    final palette = DiwanPalette.of(context);
+    final controller = TextEditingController();
+    final acrosticItems = <(String, int)>[];
+    if (poem.summary.isAcrostic) {
+      for (final line in poem.lines) {
+        if (!line.isBayt || line.baytNumber == null || line.hemistichs.isEmpty) continue;
+        if (acrosticItems.length >= 24) break;
+        acrosticItems.add((splitInitial(line.hemistichs.first).initial, line.baytNumber!));
+      }
+    }
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                strings.t('jump.title'),
+                style: TextStyle(fontFamily: arabicFont, fontSize: 22, fontWeight: FontWeight.w700, color: palette.ink),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: controller,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        hintText: '${strings.t('jump.placeholder')} (1 – ${poem.summary.baytCount})',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () {
+                      final n = int.tryParse(controller.text.trim());
+                      Navigator.of(sheetContext).pop();
+                      if (n != null && n >= 1) _jumpToBaytNumber(poem, n);
+                    },
+                    child: Text(strings.t('jump.go')),
+                  ),
+                ],
+              ),
+              if (acrosticItems.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(strings.t('jump.acrosticSummary'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final item in acrosticItems)
+                      ActionChip(
+                        label: Text(item.$1, style: const TextStyle(fontFamily: arabicFont, fontSize: 18)),
+                        onPressed: () {
+                          Navigator.of(sheetContext).pop();
+                          _jumpToBaytNumber(poem, item.$2);
+                        },
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showWirdPickerSheet(PoemDetail poem) {
+    final strings = SettingsScope.of(context).strings;
+    final palette = DiwanPalette.of(context);
+    final wirds = WirdScope.of(context);
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                strings.t('wird.addToWird'),
+                style: TextStyle(fontFamily: arabicFont, fontSize: 22, fontWeight: FontWeight.w700, color: palette.ink),
+              ),
+              const SizedBox(height: 8),
+              for (final list in wirds.lists)
+                ListTile(
+                  leading: Icon(
+                    wirds.isInList(list.id, poem.summary.code) ? Icons.check_circle : Icons.playlist_add,
+                    color: palette.emerald,
+                  ),
+                  title: Text(list.name),
+                  onTap: () async {
+                    HapticFeedback.selectionClick();
+                    if (wirds.isInList(list.id, poem.summary.code)) {
+                      await wirds.removePoem(list.id, poem.summary.code);
+                    } else {
+                      await wirds.addPoem(
+                        list.id,
+                        WirdItem(
+                          code: poem.summary.code,
+                          diwanSlug: poem.diwanSlug,
+                          diwanNumber: poem.diwanNumber,
+                          poemSlug: poem.summary.slug,
+                          poemNumber: poem.summary.number,
+                          title: poem.summary.title,
+                          baytCount: poem.summary.baytCount,
+                        ),
+                      );
+                    }
+                    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showBaytNoteDialog(PoemDetail poem, PoemLine line) async {
+    final strings = SettingsScope.of(context).strings;
+    final bookmarks = BaytBookmarksScope.of(context);
+    final baytNum = line.baytNumber ?? 1;
+    final existing = bookmarks.get(poem.summary.code, baytNum);
+    final controller = TextEditingController(text: existing?.note ?? '');
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(strings.t('bayt.actionsTitle', {'n': '$baytNum'})),
+        content: TextField(
+          controller: controller,
+          maxLines: 3,
+          decoration: InputDecoration(hintText: strings.t('bayt.notePlaceholder')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(strings.t('action.cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(strings.t('action.confirm')),
+          ),
+        ],
+      ),
+    );
+    if (saved != true) return;
+    HapticFeedback.selectionClick();
+    await bookmarks.save(BaytBookmark(
+      id: BaytBookmark.makeId(poem.summary.code, baytNum),
+      code: poem.summary.code,
+      diwanSlug: poem.diwanSlug,
+      diwanNumber: poem.diwanNumber,
+      poemSlug: poem.summary.slug,
+      poemNumber: poem.summary.number,
+      poemTitle: poem.summary.title,
+      baytNumber: baytNum,
+      hemistichs: line.hemistichs,
+      transcription: line.localTranscription,
+      note: controller.text.trim(),
+      updatedAt: 0,
+    ));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(strings.t('bayt.savedInNotes'))),
+    );
   }
 
   void _startScrollTimer() {
@@ -278,11 +505,28 @@ class _PoemScreenState extends State<PoemScreen> {
                   await Share.share(formatted, subject: poem.summary.title);
                 },
               ),
-              if (line.baytNumber != null)
+              ListTile(
+                leading: Icon(Icons.image_outlined, color: palette.gold),
+                title: Text(strings.t('card.create')),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  showBaytCardSheet(context, poem, line);
+                },
+              ),
+              if (line.baytNumber != null) ...[
+                ListTile(
+                  leading: Icon(Icons.note_add_outlined, color: palette.emerald),
+                  title: Text(strings.t('bayt.saveNote')),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _showBaytNoteDialog(poem, line);
+                  },
+                ),
                 ListTile(
                   leading: Icon(Icons.bookmark_add_outlined, color: palette.gold),
                   title: Text(strings.t('bayt.bookmarkHere')),
                   onTap: () {
+                    HapticFeedback.selectionClick();
                     Navigator.of(sheetContext).pop();
                     setState(() => _bookmarkedBayt = baytNum);
                     _saveProgress(poem, baytNum);
@@ -291,6 +535,7 @@ class _PoemScreenState extends State<PoemScreen> {
                     );
                   },
                 ),
+              ],
             ],
           ),
         ),
@@ -507,24 +752,37 @@ class _PoemScreenState extends State<PoemScreen> {
                 ),
                 if (!_reciting) ...[
                   IconButton(
+                    tooltip: strings.t('jump.title'),
+                    icon: const Icon(Icons.format_list_numbered),
+                    onPressed: () => _showJumpSheet(poem),
+                  ),
+                  IconButton(
+                    tooltip: strings.t('hifz.label'),
+                    icon: Icon(
+                      _hifzMode == HifzMode.off ? Icons.visibility_outlined : Icons.visibility_off,
+                      color: _hifzMode == HifzMode.off ? null : palette.gold,
+                    ),
+                    onPressed: () => _setHifzMode(
+                      _hifzMode == HifzMode.off
+                          ? HifzMode.hideSecond
+                          : (_hifzMode == HifzMode.hideSecond ? HifzMode.hideAll : HifzMode.off),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: strings.t('wird.addToWird'),
+                    icon: const Icon(Icons.playlist_add),
+                    onPressed: () => _showWirdPickerSheet(poem),
+                  ),
+                  IconButton(
                     tooltip: strings.t(isFav ? 'reader.removeFromFavorites' : 'reader.addToFavorites'),
                     icon: Icon(
                       isFav ? Icons.favorite : Icons.favorite_border,
                       color: isFav ? palette.rubric : null,
                     ),
-                    onPressed: () => _toggleFavorite(poem),
-                  ),
-                  IconButton(
-                    tooltip: strings.t('reader.downloadTitle'),
-                    icon: _exportingPdf
-                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(Icons.picture_as_pdf_outlined),
-                    onPressed: _exportingPdf ? null : () => _downloadAndSharePdf(poem),
-                  ),
-                  IconButton(
-                    tooltip: strings.t('reader.shareText'),
-                    icon: const Icon(Icons.share_outlined),
-                    onPressed: () => _shareText(poem),
+                    onPressed: () {
+                      HapticFeedback.selectionClick();
+                      _toggleFavorite(poem);
+                    },
                   ),
                 ],
               ],
@@ -534,6 +792,17 @@ class _PoemScreenState extends State<PoemScreen> {
                 onPressed: _openReaderSettingsSheet,
               ),
             ],
+            bottom: poem != null
+                ? PreferredSize(
+                    preferredSize: const Size.fromHeight(3),
+                    child: LinearProgressIndicator(
+                      value: _scrollRatio,
+                      minHeight: 3,
+                      backgroundColor: palette.rule.withValues(alpha: 0.4),
+                      valueColor: AlwaysStoppedAnimation<Color>(palette.gold),
+                    ),
+                  )
+                : null,
           ),
           body: _body(snapshot, settings),
           bottomNavigationBar: _reciting
@@ -556,7 +825,7 @@ class _PoemScreenState extends State<PoemScreen> {
     final palette = DiwanPalette.of(context);
 
     if (snapshot.connectionState != ConnectionState.done) {
-      return const Center(child: CircularProgressIndicator());
+      return const PoemSkeleton();
     }
     if (snapshot.hasError) {
       return MessageView.forError(
@@ -574,76 +843,125 @@ class _PoemScreenState extends State<PoemScreen> {
     _maybeScrollToInitialBayt(poem);
 
     // item 0: header; then one item per line; last item: previous / next
-    return ListView.builder(
-      controller: _scrollController,
-      padding: EdgeInsets.fromLTRB(12, 8, 12, _reciting ? 88 : 28),
-      itemCount: lines.length + 2,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return _PoemHeader(
-            poem: poem,
-            fromCache: result.fromCache,
-            isFavorite: FavoritesScope.of(context).isFavorite(poem.summary.code),
-            isPinnedOffline: CacheScope.of(context).isPoemPinned(poem.diwanSlug, poem.summary.slug),
-            savingOffline: _savingOffline,
-            exportingPdf: _exportingPdf,
-            reciting: _reciting,
-            onToggleFavorite: () => _toggleFavorite(poem),
-            onToggleOffline: () => _toggleOfflinePin(poem),
-            onDownloadPdf: () => _downloadAndSharePdf(poem),
-            onShareText: () => _shareText(poem),
-            onToggleRecitation: _toggleRecitation,
-          );
-        }
-        if (index == lines.length + 1) return _Neighbours(poem: poem, onOpen: _open);
-
-        final line = lines[index - 1];
-        final previous = index > 1 ? lines[index - 2] : null;
-        final newSection = previous == null || previous.section != line.section;
-        final highlightNum = _bookmarkedBayt ?? widget.initialBaytNumber;
-        final isTarget = highlightNum != null && line.baytNumber == highlightNum;
-
-        return _Sheet(
-          first: index == 1,
-          last: index == lines.length,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (newSection) ...[
-                if (previous != null) const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider()),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    strings.t('section.${line.section}').toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.1,
-                      color: palette.gold,
-                    ),
+    return Column(
+      children: [
+        if (_hifzMode != HifzMode.off)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: palette.stone,
+              border: Border(bottom: BorderSide(color: palette.rule)),
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ChoiceChip(
+                    label: Text(strings.t('hifz.hideSecond')),
+                    selected: _hifzMode == HifzMode.hideSecond,
+                    showCheckmark: false,
+                    onSelected: (_) => _setHifzMode(HifzMode.hideSecond),
                   ),
-                ),
-              ],
-              if (line.isBayt)
-                BaytView(
-                  key: (widget.initialBaytNumber != null && line.baytNumber == widget.initialBaytNumber) ? _targetKey : null,
-                  line: line,
-                  highlightInitial: poem.summary.isAcrostic,
-                  showTranscription: settings.showTranscription,
-                  highlighted: isTarget,
-                  onLongPress: () => _showBaytActions(poem, line),
-                )
-              else
-                _ProseLine(
-                  line: line,
-                  acrostic: poem.summary.isAcrostic,
-                  showTranscription: settings.showTranscription,
-                ),
-            ],
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    label: Text(strings.t('hifz.hideAll')),
+                    selected: _hifzMode == HifzMode.hideAll,
+                    showCheckmark: false,
+                    onSelected: (_) => _setHifzMode(HifzMode.hideAll),
+                  ),
+                  const SizedBox(width: 6),
+                  ActionChip(
+                    label: Text(strings.t('hifz.revealAll')),
+                    onPressed: () => _revealAllHifz(poem),
+                  ),
+                  const SizedBox(width: 6),
+                  ActionChip(
+                    label: Text(strings.t('hifz.off')),
+                    onPressed: () => _setHifzMode(HifzMode.off),
+                  ),
+                ],
+              ),
+            ),
           ),
-        );
-      },
+        Expanded(
+          child: ListView.builder(
+            controller: _scrollController,
+            padding: EdgeInsets.fromLTRB(12, 8, 12, _reciting ? 88 : 28),
+            itemCount: lines.length + 2,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return _PoemHeader(
+                  poem: poem,
+                  fromCache: result.fromCache,
+                  isFavorite: FavoritesScope.of(context).isFavorite(poem.summary.code),
+                  isPinnedOffline: CacheScope.of(context).isPoemPinned(poem.diwanSlug, poem.summary.slug),
+                  savingOffline: _savingOffline,
+                  exportingPdf: _exportingPdf,
+                  reciting: _reciting,
+                  onToggleFavorite: () => _toggleFavorite(poem),
+                  onToggleOffline: () => _toggleOfflinePin(poem),
+                  onDownloadPdf: () => _downloadAndSharePdf(poem),
+                  onShareText: () => _shareText(poem),
+                  onToggleRecitation: _toggleRecitation,
+                );
+              }
+              if (index == lines.length + 1) return _Neighbours(poem: poem, onOpen: _open);
+
+              final line = lines[index - 1];
+              final previous = index > 1 ? lines[index - 2] : null;
+              final newSection = previous == null || previous.section != line.section;
+              final highlightNum = _bookmarkedBayt ?? widget.initialBaytNumber;
+              final isTarget = highlightNum != null && line.baytNumber == highlightNum;
+
+              return _Sheet(
+                first: index == 1,
+                last: index == lines.length,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (newSection) ...[
+                      if (previous != null) const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Text(
+                          '❖ ${strings.t('section.${line.section}').toUpperCase()} ❖',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.2,
+                            color: palette.gold,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (line.isBayt)
+                      BaytView(
+                        key: (widget.initialBaytNumber != null && line.baytNumber == widget.initialBaytNumber) ? _targetKey : null,
+                        line: line,
+                        highlightInitial: poem.summary.isAcrostic,
+                        showTranscription: settings.showTranscription,
+                        highlighted: isTarget,
+                        noted: line.baytNumber != null &&
+                            BaytBookmarksScope.of(context).isSaved(poem.summary.code, line.baytNumber!),
+                        hifzMode: _hifzMode,
+                        revealedHemistichs: _revealedMap[line.position] ?? const {},
+                        onToggleReveal: (i) => _toggleHifz(line.position, i),
+                        onLongPress: () => _showBaytActions(poem, line),
+                      )
+                    else
+                      _ProseLine(
+                        line: line,
+                        acrostic: poem.summary.isAcrostic,
+                        showTranscription: settings.showTranscription,
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -803,24 +1121,26 @@ class _PoemHeader extends StatelessWidget {
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+                  Wrap(
+                    spacing: 4,
+                    runSpacing: 4,
+                    alignment: WrapAlignment.center,
                     children: [
                       for (final t in ReaderTheme.values)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          child: ChoiceChip(
-                            label: Text(strings.t(_themeKey(t))),
-                            selected: settings.readerTheme == t,
-                            showCheckmark: false,
-                            selectedColor: palette.emerald,
-                            labelStyle: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: settings.readerTheme == t ? palette.onEmerald : palette.ink,
-                            ),
-                            onSelected: (_) => settings.setReaderTheme(t),
+                        ChoiceChip(
+                          label: Text(strings.t(_themeKey(t))),
+                          selected: settings.readerTheme == t,
+                          showCheckmark: false,
+                          selectedColor: palette.emerald,
+                          labelStyle: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: settings.readerTheme == t ? palette.onEmerald : palette.ink,
                           ),
+                          onSelected: (_) {
+                            HapticFeedback.selectionClick();
+                            settings.setReaderTheme(t);
+                          },
                         ),
                     ],
                   ),
@@ -1017,6 +1337,26 @@ class _ReaderOptionsSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
+            Text(strings.t('reader.spacingLabel'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final s in LineSpacing.values)
+                  ChoiceChip(
+                    label: Text(strings.t(_spacingKey(s))),
+                    selected: settings.lineSpacing == s,
+                    showCheckmark: false,
+                    selectedColor: palette.emerald,
+                    labelStyle: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: settings.lineSpacing == s ? palette.onEmerald : palette.ink,
+                    ),
+                    onSelected: (_) => settings.setLineSpacing(s),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
             Text(strings.t('script.label'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
             const SizedBox(height: 8),
             const ScriptToggle(),
@@ -1042,6 +1382,19 @@ String _themeKey(ReaderTheme theme) {
       return 'reader.themeSepia';
     case ReaderTheme.dark:
       return 'reader.themeDark';
+    case ReaderTheme.amoled:
+      return 'reader.themeAmoled';
+  }
+}
+
+String _spacingKey(LineSpacing spacing) {
+  switch (spacing) {
+    case LineSpacing.compact:
+      return 'reader.spacingCompact';
+    case LineSpacing.normal:
+      return 'reader.spacingNormal';
+    case LineSpacing.relaxed:
+      return 'reader.spacingRelaxed';
   }
 }
 
@@ -1065,7 +1418,7 @@ class _ProseLine extends StatelessWidget {
       size: (isTitle ? 26 : (isHeader ? 20 : 22)) * scale,
       weight: isTitle || isHeader ? FontWeight.w700 : FontWeight.w400,
       color: (isTitle || isHeader) && acrostic ? palette.rubric : palette.ink,
-      height: 2.0,
+      height: settings.lineSpacing.height,
       script: settings.script,
     );
 

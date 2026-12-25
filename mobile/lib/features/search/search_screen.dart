@@ -5,6 +5,7 @@ import '../../core/favorites.dart';
 import '../../core/format.dart';
 import '../../core/i18n.dart';
 import '../../core/offline_cache.dart';
+import '../../core/search_history.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../data/corpus_static.dart';
@@ -59,6 +60,8 @@ class _SearchScreenState extends State<SearchScreen> {
       _fromOfflineCache = false;
       _error = null;
     });
+
+    SearchHistoryScope.of(context).add(q);
 
     try {
       final apiUrl = SettingsScope.of(context).apiBaseUrl;
@@ -203,6 +206,34 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
             ],
           ),
+          if (SearchHistoryScope.of(context).items.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Text(
+                  strings.t('search.history'),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: palette.muted),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: () => SearchHistoryScope.of(context).clear(),
+                  child: Text(strings.t('search.clearHistory')),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final term in SearchHistoryScope.of(context).items)
+                  ActionChip(
+                    avatar: const Icon(Icons.history, size: 15),
+                    label: Text(term),
+                    onPressed: () => _execute(term),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 16),
           if (_loading)
             const Padding(

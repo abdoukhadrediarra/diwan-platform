@@ -65,13 +65,20 @@ class OfflineCache extends ChangeNotifier {
   int approximateBytes() {
     var total = _fileStore?.approximateBytes() ?? 0;
     for (final key in _prefs.getKeys()) {
+      if (key == _kPoemIndex || key == _kPinnedIndex) continue;
       if (key == _kCorpus ||
           key == _kDiwans ||
           key.startsWith(_kDiwanPrefix) ||
           key.startsWith(_kPoemPrefix)) {
-        final raw = _prefs.getString(key);
-        if (raw != null) {
-          total += utf8.encode(raw).length;
+        final value = _prefs.get(key);
+        if (value is String) {
+          total += utf8.encode(value).length;
+        } else if (value is List) {
+          for (final item in value) {
+            if (item is String) {
+              total += utf8.encode(item).length;
+            }
+          }
         }
       }
     }
@@ -137,7 +144,8 @@ class OfflineCache extends ChangeNotifier {
   String? _readPoemRaw(String key) {
     final fromFile = _fileStore?.readString(key);
     if (fromFile != null) return fromFile;
-    return _prefs.getString(key);
+    final value = _prefs.get(key);
+    return value is String ? value : null;
   }
 
   Future<void> _deletePoemRaw(String key) async {

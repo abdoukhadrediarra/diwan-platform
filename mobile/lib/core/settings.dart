@@ -5,7 +5,7 @@ import 'config.dart';
 import 'i18n.dart';
 import 'theme.dart';
 
-/// Settings kept on the phone: API address, script, transcription, language, reader theme, font size.
+/// Settings kept on the phone: API address, script, transcription, language, reader theme, font size, line spacing.
 class AppSettings extends ChangeNotifier {
   AppSettings._(
     this._prefs,
@@ -15,6 +15,7 @@ class AppSettings extends ChangeNotifier {
     this._language,
     this._readerTheme,
     this._fontSizeLevel,
+    this._lineSpacing,
   );
 
   static const _kApiUrl = 'api_base_url';
@@ -23,6 +24,7 @@ class AppSettings extends ChangeNotifier {
   static const _kLanguage = 'app_language';
   static const _kReaderTheme = 'reader_theme';
   static const _kFontSizeLevel = 'font_size_level';
+  static const _kLineSpacing = 'line_spacing';
 
   final SharedPreferences _prefs;
   String _apiBaseUrl;
@@ -31,6 +33,7 @@ class AppSettings extends ChangeNotifier {
   AppLanguage _language;
   ReaderTheme _readerTheme;
   int _fontSizeLevel;
+  LineSpacing _lineSpacing;
 
   static Future<AppSettings> load([SharedPreferences? prefs]) async {
     final store = prefs ?? await SharedPreferences.getInstance();
@@ -38,6 +41,7 @@ class AppSettings extends ChangeNotifier {
     final savedLang = store.getString(_kLanguage);
     final savedTheme = store.getString(_kReaderTheme);
     final savedFont = (store.getInt(_kFontSizeLevel) ?? 3).clamp(1, 5);
+    final savedSpacing = store.getString(_kLineSpacing);
     return AppSettings._(
       store,
       store.getString(_kApiUrl) ?? ApiConfig.defaultBaseUrl,
@@ -46,6 +50,7 @@ class AppSettings extends ChangeNotifier {
       AppLanguage.fromCode(savedLang),
       ReaderTheme.values.firstWhere((t) => t.name == savedTheme, orElse: () => ReaderTheme.light),
       savedFont,
+      LineSpacing.values.firstWhere((s) => s.name == savedSpacing, orElse: () => LineSpacing.normal),
     );
   }
 
@@ -58,6 +63,7 @@ class AppSettings extends ChangeNotifier {
   ReaderTheme get readerTheme => _readerTheme;
   int get fontSizeLevel => _fontSizeLevel;
   double get fontSizeScale => fontSizeScaleForLevel(_fontSizeLevel);
+  LineSpacing get lineSpacing => _lineSpacing;
 
   Future<void> setScript(ArabicScript value) async {
     _script = value;
@@ -77,6 +83,13 @@ class AppSettings extends ChangeNotifier {
     _readerTheme = value;
     notifyListeners();
     await _prefs.setString(_kReaderTheme, value.name);
+  }
+
+  Future<void> setLineSpacing(LineSpacing value) async {
+    if (_lineSpacing == value) return;
+    _lineSpacing = value;
+    notifyListeners();
+    await _prefs.setString(_kLineSpacing, value.name);
   }
 
   Future<void> setFontSizeLevel(int level) async {
@@ -108,6 +121,27 @@ class AppSettings extends ChangeNotifier {
     _showTranscription = value;
     notifyListeners();
     await _prefs.setBool(_kTranscription, value);
+  }
+
+  Map<String, dynamic> exportSettings() => {
+        'theme': _readerTheme.name,
+        'fontSizeLevel': _fontSizeLevel,
+        'lineSpacing': _lineSpacing.name,
+      };
+
+  Future<void> importSettings(Map<String, dynamic> data) async {
+    final themeName = data['theme']?.toString();
+    if (themeName != null) {
+      final matched = ReaderTheme.values.where((t) => t.name == themeName);
+      if (matched.isNotEmpty) await setReaderTheme(matched.first);
+    }
+    final lvl = data['fontSizeLevel'];
+    if (lvl is num) await setFontSizeLevel(lvl.round());
+    final spacingName = data['lineSpacing']?.toString();
+    if (spacingName != null) {
+      final matched = LineSpacing.values.where((s) => s.name == spacingName);
+      if (matched.isNotEmpty) await setLineSpacing(matched.first);
+    }
   }
 }
 

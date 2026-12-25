@@ -6,6 +6,7 @@
 <app-not-found [heading]="i18n.t('error.poemTitle')" [text]="i18n.t('error.server')" [status]="503" />
 }
 } @else if (p.state === 'ready') {
+<div class="reading-progress-bar" [style.width.%]="scrollPercent()" aria-hidden="true"></div>
 <article class="poem" [class.with-transcription]="showTranscription()" [class.is-acrostic]="p.data.is_acrostic" [class.is-reciting]="isReciting()">
   <div class="container">
     <app-breadcrumb [items]="[
@@ -52,6 +53,10 @@
           <span aria-hidden="true">{{ isFavorite() ? '♥' : '♡' }}</span>
           {{ isFavorite() ? i18n.t('reader.removeFromFavorites') : i18n.t('reader.addToFavorites') }}
         </button>
+        <button type="button" class="btn btn-outline-secondary toggle" (click)="showWirdPicker.set(!showWirdPicker())"
+          [attr.aria-pressed]="showWirdPicker()">
+          + {{ i18n.t('wird.addToWird') }}
+        </button>
         <button type="button" class="btn btn-outline-secondary toggle" (click)="toggleOfflinePin()"
           [attr.aria-pressed]="isPinnedOffline()">
           {{ i18n.t(isPinnedOffline() ? 'offline.savedPoem' : 'offline.savePoem') }}
@@ -74,6 +79,16 @@
           [attr.aria-label]="i18n.t('reader.printTitle')" (click)="printPoem()">
           <span aria-hidden="true">🖨️</span> {{ i18n.t('reader.print') }}
         </button>
+        @if (showWirdPicker()) {
+          <div class="wird-dropdown">
+            @for (wl of wirds.lists(); track wl.id) {
+              <button type="button" class="filter-pill" [class.active]="wirds.isInList(wl.id, p.data.code)"
+                (click)="togglePoemInWird(wl.id)">
+                {{ wirds.isInList(wl.id, p.data.code) ? '✓ ' : '+ ' }}{{ wl.name }}
+              </button>
+            }
+          </div>
+        }
       </div>
 
       <div class="reader-toolbar">
@@ -91,6 +106,37 @@
             (click)="reader.setTheme('dark')">
             🌙 {{ i18n.t('reader.themeDark') }}
           </button>
+          <button type="button" class="theme-btn" [class.active]="reader.theme() === 'amoled'"
+            (click)="reader.setTheme('amoled')">
+            ⬛ {{ i18n.t('reader.themeAmoled') }}
+          </button>
+        </div>
+
+        <div class="reader-group">
+          <span class="reader-label">{{ i18n.t('reader.spacingLabel') }}</span>
+          <button type="button" class="font-btn" [class.active]="reader.lineSpacing() === 'compact'"
+            (click)="reader.setLineSpacing('compact')">{{ i18n.t('reader.spacingCompact') }}</button>
+          <button type="button" class="font-btn" [class.active]="reader.lineSpacing() === 'normal'"
+            (click)="reader.setLineSpacing('normal')">{{ i18n.t('reader.spacingNormal') }}</button>
+          <button type="button" class="font-btn" [class.active]="reader.lineSpacing() === 'relaxed'"
+            (click)="reader.setLineSpacing('relaxed')">{{ i18n.t('reader.spacingRelaxed') }}</button>
+        </div>
+
+        <div class="reader-group">
+          <span class="reader-label">{{ i18n.t('hifz.label') }}</span>
+          <button type="button" class="font-btn" [class.active]="hifzMode() === 'off'" (click)="setHifzMode('off')">
+            {{ i18n.t('hifz.off') }}
+          </button>
+          <button type="button" class="font-btn" [class.active]="hifzMode() === 'second'" (click)="setHifzMode('second')">
+            ½
+          </button>
+          <button type="button" class="font-btn" [class.active]="hifzMode() === 'all'" (click)="setHifzMode('all')">
+            {{ i18n.t('hifz.hideAll') }}
+          </button>
+          @if (hifzMode() !== 'off') {
+            <button type="button" class="font-btn" (click)="revealAllHifz()">{{ i18n.t('hifz.revealAll') }}</button>
+            <button type="button" class="font-btn" (click)="hideAllHifz()">{{ i18n.t('hifz.hideAll') }}</button>
+          }
         </div>
 
         <div class="reader-group" [attr.aria-label]="i18n.t('reader.fontSizeAria')">
@@ -108,9 +154,30 @@
       </div>
     </section>
 
+    <div class="jump-panel">
+      <form class="jump-form" (submit)="$event.preventDefault(); jumpToBayt()">
+        <span class="reader-label m-0">{{ i18n.t('jump.title') }}</span>
+        <input class="form-control jump-input" type="number" min="1" [max]="p.data.bayt_count"
+          [placeholder]="i18n.t('jump.placeholder')" [value]="jumpInput()"
+          (input)="jumpInput.set($any($event.target).value)">
+        <button type="submit" class="btn btn-sm btn-outline-secondary">{{ i18n.t('jump.go') }}</button>
+      </form>
+      @if (acrosticAnchors().length > 0) {
+        <div class="acrostic-chips" [attr.aria-label]="i18n.t('jump.acrosticSummary')">
+          <span class="reader-label m-0">{{ i18n.t('jump.acrosticSummary') }} :</span>
+          @for (a of acrosticAnchors(); track a.baytNumber) {
+            <button type="button" class="acrostic-chip" (click)="jumpToBayt(a.baytNumber)" [title]="'Bayt ' + a.baytNumber">
+              {{ a.letter }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
     <div class="poem-text" id="poem-text">
       @for (group of sections(); track $index) {
       <section class="block" [class]="'block ' + group.section" [attr.aria-label]="i18n.t(sectionKeys[group.section])">
+        <div class="section-ornament" aria-hidden="true">❖ {{ i18n.t(sectionKeys[group.section]) }} ❖</div>
         @for (line of group.lines; track line.position) {
         @if (line.kind === 'bayt') {
         <div class="bayt" [id]="'bayt-' + line.bayt_number" [class.is-highlighted]="highlightedBayt() === line.bayt_number">
@@ -125,7 +192,16 @@
                 [attr.aria-label]="i18n.t('bayt.share')" (click)="shareBayt(line)">
                 ↗
               </button>
+              <button type="button" class="bayt-act" [title]="i18n.t('card.create')"
+                [attr.aria-label]="i18n.t('card.create')" (click)="cardLine.set(line)">
+                🖼
+              </button>
               @if (line.bayt_number) {
+                <button type="button" class="bayt-act" [class.is-saved]="isBaytNoted(line)"
+                  [title]="i18n.t('bayt.saveNote')" [attr.aria-label]="i18n.t('bayt.saveNote')"
+                  (click)="openNoteEditor(line)">
+                  {{ isBaytNoted(line) ? '🔖' : '✎' }}
+                </button>
                 <button type="button" class="bayt-act" [class.is-saved]="highlightedBayt() === line.bayt_number"
                   [title]="i18n.t('bayt.bookmarkHere')" [attr.aria-label]="i18n.t('bayt.bookmarkHere')"
                   (click)="bookmarkBayt(line)">
@@ -137,7 +213,10 @@
           <div class="hemistichs" [class.four]="line.hemistichs.length === 4">
             @for (h of line.hemistichs; track $index; let first = $first) {
             <div class="hemistich-cell">
-              <p class="h ar" lang="ar" dir="rtl">
+              <p class="h ar" lang="ar" dir="rtl"
+                 [class.is-hidden-hifz]="isHemistichHidden(line, $index)"
+                 [title]="isHemistichHidden(line, $index) ? i18n.t('hifz.tapToReveal') : ''"
+                 (click)="toggleRevealHemistich(line, $index)">
                 @if (first && line.initial) {
                 <span class="initial">{{ line.initial.initial + line.initial.joiner }}</span>{{ line.initial.joiner +
                 line.initial.rest }}
@@ -151,6 +230,20 @@
             </div>
             }
           </div>
+          @if (line.bayt_number && editingNoteBayt() === line.bayt_number) {
+            <div class="bayt-note-editor">
+              <textarea class="form-control" rows="2" [placeholder]="i18n.t('bayt.notePlaceholder')"
+                [value]="noteDraft()" (input)="noteDraft.set($any($event.target).value)"></textarea>
+              <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="editingNoteBayt.set(null)">
+                  {{ i18n.t('card.close') }}
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="saveBaytNote(line)">
+                  {{ i18n.t('bayt.saveNote') }}
+                </button>
+              </div>
+            </div>
+          }
         </div>
         } @else {
         <p class="prose ar" lang="ar" dir="rtl" [class.name]="line.kind === 'title'" [class.header]="line.kind === 'header'">{{
@@ -198,9 +291,18 @@
       </button>
     </div>
   }
+  @if (cardLine(); as activeLine) {
+    <app-bayt-card-modal [poem]="p.data" [line]="activeLine" (closed)="cardLine.set(null)" />
+  }
 </article>
 } @else {
 <div class="container section">
-  <p class="text-secondary">{{ i18n.t('state.loading') }}</p>
+  <div class="skeleton skeleton-line" style="width: 45%; height: 2.5rem; margin: 1.5rem auto;"></div>
+  <div class="poem-text" style="max-width: 64rem; margin: 2rem auto;">
+    <div class="skeleton skeleton-line"></div>
+    <div class="skeleton skeleton-line"></div>
+    <div class="skeleton skeleton-line"></div>
+    <div class="skeleton skeleton-line" style="width: 75%;"></div>
+  </div>
 </div>
 }

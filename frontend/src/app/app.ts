@@ -21,5 +21,12 @@ export class App {
   constructor() {
     // keep section titles visible below the sticky header when following #cheikh, #projet, #corpus
     inject(ViewportScroller).setOffset([0, 72]);
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+          // Service Worker unavailable (e.g. dev mode or unsupported context).
+        });
+      });
+    }
   }
 }

@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/api_client.dart';
+import '../../core/backup.dart';
+import '../../core/bayt_bookmarks.dart';
 import '../../core/config.dart';
+import '../../core/favorites.dart';
 import '../../core/i18n.dart';
 import '../../core/offline_cache.dart';
+import '../../core/reading_progress.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
+import '../../core/wirds.dart';
 import '../../data/corpus_static.dart';
 import '../../shared/widgets/script_toggle.dart';
 
@@ -91,6 +98,69 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(strings.t('settings.cacheCleared'))),
+    );
+  }
+
+  Future<void> _exportBackup() async {
+    final settings = SettingsScope.of(context);
+    final strings = settings.strings;
+    final json = exportBackupJson(
+      favorites: FavoritesScope.of(context),
+      baytBookmarks: BaytBookmarksScope.of(context),
+      wirds: WirdScope.of(context),
+      progress: ReadingProgressScope.of(context),
+      settings: settings,
+    );
+    await Clipboard.setData(ClipboardData(text: json));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(strings.t('backup.exported'))),
+    );
+    await Share.share(json, subject: 'diwan-sauvegarde.json');
+  }
+
+  Future<void> _importBackupDialog() async {
+    final settings = SettingsScope.of(context);
+    final strings = settings.strings;
+    final favs = FavoritesScope.of(context);
+    final bookmarks = BaytBookmarksScope.of(context);
+    final wirds = WirdScope.of(context);
+    final progress = ReadingProgressScope.of(context);
+    final input = TextEditingController();
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(strings.t('backup.import')),
+        content: TextField(
+          controller: input,
+          maxLines: 6,
+          decoration: InputDecoration(hintText: strings.t('backup.importHint')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(strings.t('action.cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(strings.t('action.confirm')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || input.text.trim().isEmpty) return;
+    final success = await importBackupJson(
+      raw: input.text,
+      favorites: favs,
+      baytBookmarks: bookmarks,
+      wirds: wirds,
+      progress: progress,
+      settings: settings,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(strings.t(success ? 'backup.imported' : 'backup.invalid'))),
     );
   }
 
@@ -194,6 +264,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           const SizedBox(height: 12),
+          Text(strings.t('reader.spacingLabel'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final s in LineSpacing.values)
+                ChoiceChip(
+                  label: Text(strings.t(_spacingKey(s))),
+                  selected: settings.lineSpacing == s,
+                  showCheckmark: false,
+                  selectedColor: palette.emerald,
+                  labelStyle: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: settings.lineSpacing == s ? palette.onEmerald : palette.ink,
+                  ),
+                  onSelected: (_) => settings.setLineSpacing(s),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
           Text(strings.t('script.label'), style: TextStyle(fontWeight: FontWeight.w600, color: palette.muted)),
           const SizedBox(height: 8),
           const Align(alignment: AlignmentDirectional.centerStart, child: ScriptToggle()),
@@ -265,6 +355,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(),
           const SizedBox(height: 20),
 
+          // Backup & transfer
+          Text(
+            strings.t('backup.title'),
+            style: TextStyle(fontFamily: arabicFont, fontSize: 24, fontWeight: FontWeight.w700, color: palette.ink),
+          ),
+          const SizedBox(height: 6),
+          Text(strings.t('backup.desc'), style: TextStyle(color: palette.muted, height: 1.45)),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: _exportBackup,
+                icon: const Icon(Icons.upload_file_outlined),
+                label: Text(strings.t('backup.export')),
+              ),
+              OutlinedButton.icon(
+                onPressed: _importBackupDialog,
+                icon: const Icon(Icons.download_outlined),
+                label: Text(strings.t('backup.import')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const Divider(),
+          const SizedBox(height: 20),
+
           // Server address
           Text(
             strings.t('settings.serverTitle'),
@@ -324,6 +442,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return 'reader.themeSepia';
       case ReaderTheme.dark:
         return 'reader.themeDark';
+      case ReaderTheme.amoled:
+        return 'reader.themeAmoled';
+    }
+  }
+
+  String _spacingKey(LineSpacing spacing) {
+    switch (spacing) {
+      case LineSpacing.compact:
+        return 'reader.spacingCompact';
+      case LineSpacing.normal:
+        return 'reader.spacingNormal';
+      case LineSpacing.relaxed:
+        return 'reader.spacingRelaxed';
     }
   }
 }

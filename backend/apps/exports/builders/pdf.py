@@ -14,6 +14,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.template.loader import render_to_string
+from django.templatetags.static import static
 
 NON_JOINING = "\u0627\u0623\u0625\u0622\u0671\u062F\u0630\u0631\u0632\u0648\u0624\u0629\u0621"
 INITIAL = re.compile("^([\u0621-\u064A][\u064B-\u065F\u0670]*)([\\s\\S]*)$")
@@ -65,7 +66,10 @@ def wolofal_style(text: str, size_pt: float, hemistichs: int) -> str:
     """Inline style for a hemistich in Wolofal: a narrower width of the font before a smaller size."""
     from .wolofal_fit import fit
 
-    family, size = fit(text, size_pt, ABYAT_WIDTH_MM / max(1, hemistichs))
+    try:
+        family, size = fit(text, size_pt, ABYAT_WIDTH_MM / max(1, hemistichs))
+    except ImportError:
+        return ""
     style = "" if family == "Wolofal" else f'font-family: "{family}", "Wolofal";'
     if size < size_pt:
         style += f" font-size: {size}pt;"
@@ -121,6 +125,14 @@ def build_poem_pdf(poem, script: str = "classic", transcription: bool = False) -
 
     html = render_to_string("exports/poem.html", poem_context(poem, script, transcription))
     return HTML(string=html, base_url=str(settings.BASE_DIR)).write_pdf()
+
+
+def build_poem_printable_html(poem, script: str = "classic", transcription: bool = False) -> str:
+    """Printable HTML fallback served to browsers when WeasyPrint is unavailable."""
+    ctx = poem_context(poem, script, transcription)
+    ctx["fonts"] = static("exports/fonts").rstrip("/")
+    ctx["browser_print"] = True
+    return render_to_string("exports/poem.html", ctx)
 
 
 def poem_filename(poem, script: str = "classic", transcription: bool = False) -> str:

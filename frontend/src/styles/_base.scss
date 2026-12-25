@@ -10,6 +10,7 @@
   --arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
   --serif: "Amiri", Georgia, "Times New Roman", serif;
   --bayt-font-size: 1.9rem;
+  --bayt-line-height: 2.1;
 }
 
 [data-theme="sepia"] {
@@ -80,6 +81,52 @@
   .poem-card, .table {
     color: var(--ink) !important;
   }
+}
+
+[data-theme="amoled"] {
+  --paper: #000000;
+  --ink: #edf1ee;
+  --muted: #8b9a92;
+  --emerald: #2ec292;
+  --emerald-dark: #45d8a8;
+  --gold: #e0bb4d;
+  --stone: #0b110e;
+  --rule: #1d2b24;
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+
+  body, .site-header {
+    background: rgba(0, 0, 0, .96) !important;
+  }
+  .diwans-panel, .poem-text, .poem-overview, .lang-dropdown, .figure-card, .daily-card, .offline-bar, .jump-panel, .wird-card, .note-card {
+    background: #080d0b !important;
+    border-color: #1d2b24 !important;
+    color: var(--ink) !important;
+  }
+  .figure-card, .daily-card-today {
+    border-top-color: var(--gold) !important;
+  }
+  .daily-card-resume {
+    border-top-color: var(--emerald) !important;
+  }
+  .lang-option { color: #edf1ee !important; }
+  .lang-option:hover { background: #101915 !important; }
+  .lang-btn, .btn-outline-secondary, .toggle, .download-action, .print-action, .favorite-action, .filter-pill, .theme-btn, .font-btn {
+    background: #0a100d !important;
+    border-color: #203129 !important;
+    color: #edf1ee !important;
+  }
+  .filter-pill.active, .theme-btn.active {
+    background: var(--emerald) !important;
+    border-color: var(--emerald) !important;
+    color: #04120c !important;
+  }
+  .form-control, input.search {
+    background: #080d0b !important;
+    border-color: #203129 !important;
+    color: #edf1ee !important;
+  }
+  .poem-card, .table { color: var(--ink) !important; }
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -232,6 +279,282 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   border-left: 3px solid var(--gold);
   color: var(--ink);
   font-size: .92rem;
+}
+
+/* Premium reader & Manuscrit de Touba enhancements */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  height: 3px;
+  z-index: 1600;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+  transition: width .12s linear;
+  pointer-events: none;
+}
+
+.poem-text .hemistichs {
+  line-height: var(--bayt-line-height, 2.1);
+}
+
+.poem-text .bayt-number {
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid rgba(163, 128, 58, .55);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: .78rem;
+  background: rgba(163, 128, 58, .05);
+}
+
+.section-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-bottom: 1rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    max-width: 6rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(163, 128, 58, .55), transparent);
+  }
+}
+
+/* Hifz memorization blur */
+.h.is-hidden-hifz {
+  filter: blur(9px);
+  opacity: .28;
+  cursor: pointer;
+  user-select: none;
+  transition: filter .2s ease, opacity .2s ease;
+
+  &:hover {
+    filter: blur(5px);
+    opacity: .45;
+  }
+}
+
+/* Jump panel & acrostic summary */
+.jump-panel {
+  max-width: 64rem;
+  margin: 0 auto 1.25rem;
+  padding: .75rem 1.1rem;
+  background: #f8fbf8;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1.1rem;
+}
+
+.jump-form {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.jump-input {
+  width: 4.5rem;
+  padding: .3rem .5rem;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.acrostic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+}
+
+.acrostic-chip {
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 .45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 128, 58, .45);
+  background: transparent;
+  color: var(--emerald);
+  font-family: var(--arabic);
+  font-size: .95rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #fff;
+  }
+}
+
+/* Inline note editor */
+.bayt-note-editor {
+  grid-column: 1 / -1;
+  direction: ltr;
+  margin: .35rem 0 .9rem;
+  padding: .65rem .8rem;
+  border-radius: .5rem;
+  border: 1px solid rgba(163, 128, 58, .45);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+/* Filter pills */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-pill {
+  padding: .32rem .8rem;
+  font-size: .86rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s ease;
+
+  &:hover { border-color: var(--emerald); color: var(--emerald); }
+  &.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+}
+
+/* Favorites tabs & wird/note cards */
+.fav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .75rem;
+}
+
+.fav-tab {
+  padding: .45rem 1.05rem;
+  font-size: .95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+
+  &.active {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #fff;
+  }
+}
+
+.wird-card, .note-card {
+  padding: 1.15rem 1.25rem;
+  background: #f8fbf8;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+  margin-bottom: 1rem;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  background: rgba(163, 128, 58, .14);
+  color: var(--gold);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+/* Loading skeletons */
+@keyframes diwan-shimmer {
+  0% { opacity: .45; }
+  50% { opacity: .9; }
+  100% { opacity: .45; }
+}
+
+.skeleton {
+  background: var(--stone);
+  border-radius: .45rem;
+  animation: diwan-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+
+.skeleton-card {
+  height: 10rem;
+  border-radius: .5rem;
+}
+
+.skeleton-line {
+  height: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Calligraphic share card modal */
+.bayt-card-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(0, 0, 0, .62);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.bayt-card-modal {
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: .85rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.bayt-card-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+  border: 1px solid var(--rule);
+}
+
+.wird-dropdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .65rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--rule);
+  width: 100%;
 }
 
 // When the interface is in Arabic the whole page reads right to left; a few pieces keep their
