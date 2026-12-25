@@ -3,28 +3,29 @@
 | Part | Where | Plan | Cost / month | Sleeps? |
 |---|---|---|---|---|
 | Website (Angular, server-rendered) | Cloudflare Workers | Free (100,000 requests/day) | $0 | no |
-| API (Django) | Render | Starter (512 MB) | $7 | no |
+| API (Django) | Azure Container Apps | Azure for Students credit, 1 copy always on (0.5 vCPU, 1 GiB) | ≈ $5–10, from the credit | no |
 | Photo reader (Kraken + PP-OCRv6) | Azure Container Apps | Azure for Students credit | ≈ $5 (the image registry), from the credit | yes: first photo after a pause waits longer |
 | Database (PostgreSQL) | Neon | Free | $0 | wakes in ~1 s |
 
 Why: the reader needs ~1.6 GB of memory but is used rarely, so paying per second of use
 costs far less than a 2 GB server running all month (Render $25). The website on Cloudflare
-is free and never sleeps. The API stays on Render so `sync_corpus --to-online` and Neon are unchanged.
+is free and never sleeps. The database stays on Neon, so `sync_corpus --to-online` is unchanged.
 Measurements behind this: `docs/image-search.md`; prices checked on 23 Dec 2026.
 
 The reader was first planned on Google Cloud Run. Google needs a bank card for billing (prepaid
 cards are refused), so it runs on Azure for Students instead (25 Dec 2026): $100 credit, no card,
-valid until 25 Dec 2027. Render's Starter plan also needs a card; if that blocks, the API can move
-to Azure on the same credit.
+valid until 25 Dec 2027. The API moved there too the same day: Render's free plan sleeps after
+15 minutes (the website then waits 30-60 s for its first page) and Starter needs a card. Check the
+real cost after a few days in the Azure portal > Cost Management; 0.25 vCPU / 0.5 GiB halves it.
 
 Never paste a secret (the token, the Neon URL, a key) in chat, in a file in Git, or in a screenshot.
 
 ## Order
 
 1. Reader on Azure Container Apps (gives the address the API needs). Done 25 Dec 2026.
-2. API on Render (gets the reader's address and the token).
+2. API on Azure Container Apps (gets the reader's address and the token). Done 25 Dec 2026.
 3. Website on Cloudflare (gets the API's address).
-4. Check everything, then delete the old `diwan-web` service on Render.
+4. Check everything, then delete the old `diwan-web` and API services on Render.
 
 ## 1. Photo reader on Azure Container Apps
 
@@ -115,21 +116,55 @@ Checked on 25 Dec 2026 with `inference/check_reader.py --url`: the same scores a
 (14 scans: 97.2% line match, 80.4% words; 4 photo-like pages: 97.5% / 80.5%), all 9 service checks
 pass, 34 s per page on average.
 
-## 2. API on Render
+## 2. API on Azure Container Apps
 
-In the Render dashboard, on the API service:
-1. Settings > Instance type: **Starter**.
-2. Settings > Start command:
-   `gunicorn config.wsgi:application --workers 2 --threads 4 --timeout 200`
-   (gunicorn's default 30 s timeout would cut search by photo; threads keep the rest of the API answering).
-3. Environment:
-   - `INFERENCE_URL` = the reader's address, `https://...azurecontainerapps.io` (no `/read` at the end)
-   - `INFERENCE_TOKEN` = the same secret as on the reader
-   - `INFERENCE_TIMEOUT` = `180`
-   - `CORS_ALLOWED_ORIGINS` = the website's address from step 3 (add it once you have it). While it
-     is empty, every site may call the API.
+App `diwan-api` in the same group, registry and environment as the reader: 0.5 vCPU, 1 GiB,
+**1 to 2 copies** (one always on, so it never sleeps), port 8000, public HTTPS.
+The image is `backend/Dockerfile`; on each start `backend/start.sh` runs the database steps of
+`build.sh` (migrate, seed_diwans, ensure_superuser), then gunicorn with a 200 s timeout
+(gunicorn's default 30 s would cut search by photo).
 
-The same settings are in `backend/render.yaml` for a Blueprint deploy.
+| Setting | Value |
+|---|---|
+| `DJANGO_DEBUG` | `0` |
+| `DJANGO_SECRET_KEY` | secret `django-secret-key` (random, made at creation) |
+| `DJANGO_ALLOWED_HOSTS` | the app's address, `diwan-api.<env>.germanywestcentral.azurecontainerapps.io` |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://` + the same address |
+| `DATABASE_URL` | secret `database-url` (the Neon address) |
+| `INFERENCE_URL` | the reader's address |
+| `INFERENCE_TOKEN` | secret `inference-token`, the same value as on the reader |
+| `INFERENCE_TIMEOUT` | `180` |
+| `CORPUS_AUTO_EXPORT` | `0` (no repository on the server) |
+| `CORS_ALLOWED_ORIGINS` | the website's address from step 3, once known. While empty, every site may call the API. |
+
+Build, push, update (from `backend/`):
+
+```powershell
+docker build --platform linux/amd64 -t diwanreader7917.azurecr.io/diwan-api:v2 .
+az acr login -n diwanreader7917
+docker push diwanreader7917.azurecr.io/diwan-api:v2
+az containerapp update -g diwan-rg -n diwan-api --image diwanreader7917.azurecr.io/diwan-api:v2
+```
+
+Use a new tag each time (v2, v3...) so the update really starts the new image.
+
+Setting the database address: `az` is a batch file, so an `&` in the address cuts it (Neon's
+`&channel_binding=require` was dropped this way; `sslmode=require` still encrypts). Copy the address,
+then in PowerShell (it reads the clipboard, never prints the address):
+
+```powershell
+$db=(Get-Clipboard -Raw).Trim(); az containerapp secret set -g diwan-rg -n diwan-api --secrets "database-url=$db" -o none; az containerapp update -g diwan-rg -n diwan-api --set-env-vars DATABASE_URL=secretref:database-url -o none; Set-Clipboard " "; Remove-Variable db
+```
+
+Other settings later (for example `CORS_ALLOWED_ORIGINS`):
+`az containerapp update -g diwan-rg -n diwan-api --set-env-vars CORS_ALLOWED_ORIGINS=https://...`
+
+Checked on 25 Dec 2026: same figures as Render (7 diwans, 661 poems, 16,443 published abyat); admin
+styled; sitemap; search by photo through the API 30-42 s (the very first request after the app started
+was cut once, then 3 out of 3 worked); memory at most 294 MB; the Cloudflare build run locally against
+it renders every page with the poem text.
+
+`backend/render.yaml` still describes the Render setup, in case the API goes back there.
 
 ## 3. Website on Cloudflare Workers
 
@@ -158,7 +193,7 @@ Then:
 1. Note the address Cloudflare gives (`https://diwan-web.<your-subdomain>.workers.dev`).
 2. In `frontend/wrangler.jsonc` > `vars`, set `NG_ALLOWED_HOSTS` to that exact host (and your own
    domain later), and redeploy.
-3. Put the same address in Render's `CORS_ALLOWED_ORIGINS` (step 2).
+3. Put the same address in the API's `CORS_ALLOWED_ORIGINS` (step 2).
 
 Settings (`frontend/wrangler.jsonc` > `vars`):
 - `API_URL`: the Django API used while rendering pages on the server.
@@ -199,6 +234,6 @@ After the site is live on its final address:
 1. Google Search Console (https://search.google.com/search-console): add the site, prove you own it
    (DNS record, or the HTML tag method), then Sitemaps > add `sitemap.xml`.
 2. Bing Webmaster Tools (https://www.bing.com/webmasters): import from Google Search Console.
-3. If you connect your own domain later, add it to `NG_ALLOWED_HOSTS` and to Render's
+3. If you connect your own domain later, add it to `NG_ALLOWED_HOSTS` and to the API's
    `CORS_ALLOWED_ORIGINS`, and add the new address in Search Console: canonical addresses follow
    the address the page was opened at.

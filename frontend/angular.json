@@ -80,7 +80,7 @@
               ],
               "outputHashing": "all",
               "define": {
-                "NG_API_BASE_URL": "\"https://diwan-platform.onrender.com/api/v1\""
+                "NG_API_BASE_URL": "\"https://diwan-api.politeplant-b0a7c0b2.germanywestcentral.azurecontainerapps.io/api/v1\""
               }
             },
             "development": {

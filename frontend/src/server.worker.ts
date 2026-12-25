@@ -8,7 +8,7 @@
  *   the rest   rendered by Angular on the server.
  *
  * Settings (wrangler.jsonc > vars, or the Cloudflare dashboard):
- *   API_URL            https://diwan-platform.onrender.com/api/v1
+ *   API_URL            https://diwan-api.politeplant-b0a7c0b2.germanywestcentral.azurecontainerapps.io/api/v1
  *   NG_ALLOWED_HOSTS   the site's addresses, comma-separated, e.g. "diwan-web.<account>.workers.dev"
  */
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
@@ -35,7 +35,7 @@ function angularApp(env: Env): AngularAppEngine {
 const FORWARDED_HEADERS = ['accept', 'accept-language', 'content-type', 'authorization', 'user-agent'];
 
 async function forwardToApi(request: Request, env: Env): Promise<Response> {
-  const backendBase = (env.API_URL || 'https://diwan-platform.onrender.com/api/v1').replace(/\/api\/v1\/?$/, '');
+  const backendBase = (env.API_URL || 'https://diwan-api.politeplant-b0a7c0b2.germanywestcentral.azurecontainerapps.io/api/v1').replace(/\/api\/v1\/?$/, '');
   const url = new URL(request.url);
   const headers = new Headers();
   for (const name of FORWARDED_HEADERS) {
@@ -60,7 +60,7 @@ function robotsTxt(origin: string): Response {
 
 /** Made by the API from the database, so a newly published poem is in it at once. */
 async function sitemapXml(origin: string, env: Env): Promise<Response> {
-  const api = (env.API_URL || 'https://diwan-platform.onrender.com/api/v1').replace(/\/$/, '');
+  const api = (env.API_URL || 'https://diwan-api.politeplant-b0a7c0b2.germanywestcentral.azurecontainerapps.io/api/v1').replace(/\/$/, '');
   const response = await fetch(`${api}/sitemap.xml?base=${encodeURIComponent(origin)}`);
   return new Response(response.body, {
     status: response.status,
