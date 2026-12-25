@@ -6,14 +6,19 @@
       <div class="head-content">
         <p class="favorites-kicker">{{ 'fav.kicker' | t }}</p>
         <h1 class="favorites-title">{{ 'fav.title' | t }}</h1>
-        <p class="favorites-desc">
-          {{ 'fav.desc' | t }}
-        </p>
+        <p class="favorites-desc">{{ 'fav.desc' | t }}</p>
       </div>
 
-      @if (favoritesService.count() > 0) {
-        @let favDl = offline.downloadingFavorites();
-        <div class="favorites-toolbar">
+      <div class="favorites-toolbar flex-wrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="exportBackup()">
+          ↓ {{ 'backup.export' | t }}
+        </button>
+        <label class="btn btn-sm btn-outline-secondary mb-0" style="cursor: pointer;">
+          ↑ {{ 'backup.import' | t }}
+          <input type="file" accept="application/json" hidden (change)="importBackup($event)">
+        </label>
+        @if (favoritesService.count() > 0 && tab() === 'poems') {
+          @let favDl = offline.downloadingFavorites();
           @if (pinnedFavCount() < favoritesService.count()) {
             <button type="button" class="btn btn-sm btn-primary" [disabled]="favDl !== null" (click)="downloadFavoritesOffline()">
               @if (favDl) {
@@ -31,74 +36,153 @@
           <button type="button" class="btn btn-sm btn-outline-danger" (click)="clearAll()">
             {{ 'fav.clear' | t }}
           </button>
-        </div>
-      }
+        }
+      </div>
     </header>
 
-    @if (favoritesService.count() === 0) {
-      <div class="empty-favorites">
-        <div class="empty-icon" aria-hidden="true">♡</div>
-        <h2 class="empty-title">{{ 'fav.emptyTitle' | t }}</h2>
-        <p class="empty-text">
-          {{ 'fav.emptyText' | t }}
-        </p>
-        <div class="empty-action">
-          <a routerLink="/diwans" class="btn btn-primary">{{ 'fav.browse' | t }}</a>
+    @if (statusMessage()) {
+      <p class="offline-notice" role="status">{{ statusMessage() }}</p>
+    }
+
+    <div class="fav-tabs" role="tablist">
+      <button type="button" class="fav-tab" role="tab" [class.active]="tab() === 'poems'" (click)="tab.set('poems')">
+        {{ 'wird.poemsTab' | t }} ({{ favoritesService.count() }})
+      </button>
+      <button type="button" class="fav-tab" role="tab" [class.active]="tab() === 'notes'" (click)="tab.set('notes')">
+        {{ 'wird.notesTab' | t }} ({{ baytBookmarks.count() }})
+      </button>
+      <button type="button" class="fav-tab" role="tab" [class.active]="tab() === 'wirds'" (click)="tab.set('wirds')">
+        {{ 'wird.tab' | t }} ({{ wirds.lists().length }})
+      </button>
+    </div>
+
+    @if (tab() === 'poems') {
+      @if (favoritesService.count() === 0) {
+        <div class="empty-favorites">
+          <div class="empty-icon" aria-hidden="true">♡</div>
+          <h2 class="empty-title">{{ 'fav.emptyTitle' | t }}</h2>
+          <p class="empty-text">{{ 'fav.emptyText' | t }}</p>
+          <div class="empty-action">
+            <a routerLink="/diwans" class="btn btn-primary">{{ 'fav.browse' | t }}</a>
+          </div>
         </div>
-      </div>
-    } @else {
-      <div class="list-tools">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="fav-search" class="form-control search" type="search"
-                 [value]="query()"
-                 [placeholder]="'fav.searchPlaceholder' | t"
-                 (input)="onSearch($event)" autocomplete="off">
-          @if (query()) {
-            <button type="button" class="search-clear" (click)="clearSearch()" aria-label="Effacer">×</button>
+      } @else {
+        <div class="list-tools">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="fav-search" class="form-control search" type="search"
+                   [value]="query()"
+                   [placeholder]="'fav.searchPlaceholder' | t"
+                   (input)="onSearch($event)" autocomplete="off">
+            @if (query()) {
+              <button type="button" class="search-clear" (click)="clearSearch()" aria-label="Effacer">×</button>
+            }
+          </div>
+          <p class="result-count" aria-live="polite">
+            {{ filteredFavorites().length | number }} {{ 'fav.of' | t }} {{ favoritesService.count() | number }}
+            {{ favoritesService.count() > 1 ? ('detail.poemsCount' | t) : ('detail.singlePoem' | t) }}
+          </p>
+        </div>
+
+        <ol class="poem-list">
+          @for (p of filteredFavorites(); track p.code) {
+            <li>
+              <a class="poem-card" [routerLink]="['/diwans', p.diwanSlug, p.slug]">
+                <span class="poem-card-head">
+                  <span class="poem-num">{{ 'corpus.diwan' | t }} {{ p.diwanNumber }} · #{{ p.number }}</span>
+                  <span class="head-right">
+                    <span class="poem-meta">{{ p.baytCount | number }} {{ 'corpus.abyat' | t }}</span>
+                    <button type="button" class="card-remove-btn"
+                            [title]="'fav.remove' | t"
+                            [attr.aria-label]="'fav.remove' | t"
+                            (click)="remove($event, p.code)">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </span>
+                </span>
+                <span class="ar poem-name" lang="ar">{{ p.title }}</span>
+                <span class="poem-tags">
+                  @if (offline.isPoemCached(p.diwanSlug, p.slug)) {
+                    <span class="offline-badge">✓ {{ 'offline.savePoem' | t }}</span>
+                  }
+                  <span class="tag">{{ 'detail.poemTag' | t }}</span>
+                  @if (p.isAcrostic) { <span class="tag">{{ 'detail.acrosticTag' | t }}</span> }
+                  <span class="tag tag-code">{{ p.code }}</span>
+                </span>
+                <span class="card-arrow" aria-hidden="true">{{ 'detail.read' | t }}</span>
+              </a>
+            </li>
+          } @empty {
+            <li class="no-match">{{ 'fav.noMatch' | t }}</li>
           }
+        </ol>
+      }
+    } @else if (tab() === 'notes') {
+      @if (baytBookmarks.count() === 0) {
+        <div class="empty-favorites">
+          <div class="empty-icon" aria-hidden="true">🔖</div>
+          <p class="empty-text mb-0">{{ 'wird.noNotes' | t }}</p>
         </div>
-        <p class="result-count" aria-live="polite">
-          {{ filteredFavorites().length | number }} {{ 'fav.of' | t }} {{ favoritesService.count() | number }}
-          {{ favoritesService.count() > 1 ? ('detail.poemsCount' | t) : ('detail.singlePoem' | t) }}
-        </p>
+      } @else {
+        @for (b of baytBookmarks.bookmarks(); track b.id) {
+          <article class="note-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <a [routerLink]="['/diwans', b.diwanSlug, b.poemSlug]" [queryParams]="{ bayt: b.baytNumber }" class="fw-bold text-decoration-none">
+                {{ 'corpus.diwan' | t }} {{ b.diwanNumber }} · #{{ b.poemNumber }} · Bayt {{ b.baytNumber }}
+              </a>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="baytBookmarks.remove(b.id)">×</button>
+            </div>
+            <p class="ar fs-4 mb-1" lang="ar">{{ b.hemistichs.join('  ·  ') }}</p>
+            @if (b.transcription.length > 0) {
+              <p class="text-muted small mb-2">{{ b.transcription.join(' | ') }}</p>
+            }
+            <textarea class="form-control" rows="2" [placeholder]="'bayt.notePlaceholder' | t"
+              [value]="b.note" (change)="baytBookmarks.updateNote(b.id, $any($event.target).value)"></textarea>
+          </article>
+        }
+      }
+    } @else {
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <span class="streak-badge">🔥 {{ ('wird.streak' | t).replace('{count}', '' + wirds.streak()) }}</span>
+        <form class="d-flex gap-2 flex-grow-1" style="max-width: 28rem;" (submit)="$event.preventDefault(); createWird()">
+          <input class="form-control" type="text" [placeholder]="'wird.newListPlaceholder' | t"
+            [value]="newWirdName()" (input)="newWirdName.set($any($event.target).value)">
+          <button type="submit" class="btn btn-primary">{{ 'wird.create' | t }}</button>
+        </form>
       </div>
 
-      <ol class="poem-list">
-        @for (p of filteredFavorites(); track p.code) {
-          <li>
-            <a class="poem-card" [routerLink]="['/diwans', p.diwanSlug, p.slug]">
-              <span class="poem-card-head">
-                <span class="poem-num">{{ 'corpus.diwan' | t }} {{ p.diwanNumber }} · #{{ p.number }}</span>
-                <span class="head-right">
-                  <span class="poem-meta">{{ p.baytCount | number }} {{ 'corpus.abyat' | t }}</span>
-                  <button type="button" class="card-remove-btn"
-                          [title]="'fav.remove' | t"
-                          [attr.aria-label]="'fav.remove' | t"
-                          (click)="remove($event, p.code)">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </span>
-              </span>
-              <span class="ar poem-name" lang="ar">{{ p.title }}</span>
-              <span class="poem-tags">
-                @if (offline.isPoemCached(p.diwanSlug, p.slug)) {
-                  <span class="offline-badge">✓ {{ 'offline.savePoem' | t }}</span>
-                }
-                <span class="tag">{{ 'detail.poemTag' | t }}</span>
-                @if (p.isAcrostic) { <span class="tag">{{ 'detail.acrosticTag' | t }}</span> }
-                <span class="tag tag-code">{{ p.code }}</span>
-              </span>
-              <span class="card-arrow" aria-hidden="true">{{ 'detail.read' | t }}</span>
-            </a>
-          </li>
-        } @empty {
-          <li class="no-match">{{ 'fav.noMatch' | t }}</li>
-        }
-      </ol>
+      @for (list of wirds.lists(); track list.id) {
+        <section class="wird-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 m-0">{{ list.name }} <span class="text-muted small">({{ list.items.length }})</span></h2>
+            <button type="button" class="btn btn-sm btn-outline-danger" (click)="wirds.deleteList(list.id)">
+              {{ 'wird.deleteList' | t }}
+            </button>
+          </div>
+          @if (list.items.length === 0) {
+            <p class="text-muted small mb-0">{{ 'wird.empty' | t }}</p>
+          } @else {
+            <div class="d-flex flex-column gap-2">
+              @for (item of list.items; track item.code) {
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 border-top">
+                  <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                    <input type="checkbox" [checked]="wirds.isCompletedToday(list.id, item.code)"
+                      (change)="wirds.toggleCompletedToday(list.id, item.code)">
+                    <a [routerLink]="['/diwans', item.diwanSlug, item.poemSlug]" class="ar text-decoration-none fs-5" lang="ar">
+                      {{ item.title }}
+                    </a>
+                    <span class="text-muted small">{{ 'corpus.diwan' | t }} {{ item.diwanNumber }} · #{{ item.poemNumber }}</span>
+                  </label>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" (click)="wirds.removePoem(list.id, item.code)">×</button>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
     }
   </div>
 </section>

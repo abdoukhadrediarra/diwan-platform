@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/arabic.dart';
+import '../../core/i18n.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../data/models/poem.dart';
 
-/// One bayt: its number, its hemistichs (side by side on wide screens, one under the other on phones),
-/// the first letter in red when the poem's name is an acrostic, and each hemistich's transcription
-/// directly beneath its Arabic text when enabled.
+/// One bayt: gold circular medallion number, single-line responsive hemistichs,
+/// optional Hifz memorization veil, bookmark indicator, and paired Latin transcriptions.
 class BaytView extends StatelessWidget {
   const BaytView({
     super.key,
@@ -15,6 +16,10 @@ class BaytView extends StatelessWidget {
     required this.highlightInitial,
     required this.showTranscription,
     this.highlighted = false,
+    this.noted = false,
+    this.hifzMode = HifzMode.off,
+    this.revealedHemistichs = const {},
+    this.onToggleReveal,
     this.onLongPress,
   });
 
@@ -22,9 +27,19 @@ class BaytView extends StatelessWidget {
   final bool highlightInitial;
   final bool showTranscription;
   final bool highlighted;
+  final bool noted;
+  final HifzMode hifzMode;
+  final Set<int> revealedHemistichs;
+  final ValueChanged<int>? onToggleReveal;
   final VoidCallback? onLongPress;
 
-  static const double _numberWidth = 32;
+  static const double _numberWidth = 34;
+
+  bool _isHidden(int index) {
+    if (hifzMode == HifzMode.off) return false;
+    if (hifzMode == HifzMode.hideSecond && index == 0) return false;
+    return !revealedHemistichs.contains(index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +47,7 @@ class BaytView extends StatelessWidget {
     final palette = DiwanPalette.of(context);
     final script = settings.script;
     final scale = settings.fontSizeScale;
+    final lineHeight = settings.lineSpacing.height;
 
     return LayoutBuilder(builder: (context, constraints) {
       final wide = constraints.maxWidth >= 560;
@@ -49,19 +65,17 @@ class BaytView extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerRight,
-                child: _hemistich(
-                  line.hemistichs[i],
-                  first: i == 0,
-                  size: fontSize,
-                  align: TextAlign.right,
-                  script: script,
-                  palette: palette,
-                ),
+              _buildHemistichSlot(
+                i,
+                line.hemistichs[i],
+                first: i == 0,
+                size: fontSize,
+                lineHeight: lineHeight,
+                script: script,
+                palette: palette,
+                strings: settings.strings,
               ),
-              if (showTranscription && i < parts.length && parts[i].isNotEmpty)
+              if (showTranscription && i < parts.length && parts[i].isNotEmpty && !_isHidden(i))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Directionality(
@@ -110,21 +124,43 @@ class BaytView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              textDirection: TextDirection.rtl, // the number sits on the right, where the Arabic line starts
+              textDirection: TextDirection.rtl,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
                   width: _numberWidth,
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(
-                      '${line.baytNumber ?? ''}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: highlighted ? palette.gold : palette.muted,
-                        fontWeight: highlighted ? FontWeight.w700 : FontWeight.w400,
-                      ),
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: palette.gold.withValues(alpha: highlighted ? 0.18 : 0.06),
+                            border: Border.all(
+                              color: palette.gold.withValues(alpha: highlighted ? 0.9 : 0.5),
+                              width: 1,
+                            ),
+                          ),
+                          child: Text(
+                            '${line.baytNumber ?? ''}',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: palette.gold,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        if (noted)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Icon(Icons.bookmark, size: 13, color: palette.gold),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -157,15 +193,78 @@ class BaytView extends StatelessWidget {
     });
   }
 
+  Widget _buildHemistichSlot(
+    int index,
+    String text, {
+    required bool first,
+    required double size,
+    required double lineHeight,
+    required ArabicScript script,
+    required DiwanPalette palette,
+    required AppStrings strings,
+  }) {
+    final hidden = _isHidden(index);
+    final child = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerRight,
+      child: _hemistich(
+        text,
+        first: first,
+        size: size,
+        lineHeight: lineHeight,
+        align: TextAlign.right,
+        script: script,
+        palette: palette,
+      ),
+    );
+
+    if (hifzMode == HifzMode.off) return child;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onToggleReveal?.call(index);
+      },
+      child: hidden
+          ? Container(
+              margin: const EdgeInsets.symmetric(vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: palette.stone,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: palette.rule),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.visibility_outlined, size: 15, color: palette.muted),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      strings.t('hifz.tapToReveal'),
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: palette.muted, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : child,
+    );
+  }
+
   Widget _hemistich(
     String text, {
     required bool first,
     required double size,
+    required double lineHeight,
     required TextAlign align,
     required ArabicScript script,
     required DiwanPalette palette,
   }) {
-    final style = arabicStyle(size: size, height: 2.0, script: script, color: palette.ink);
+    final style = arabicStyle(size: size, height: lineHeight, script: script, color: palette.ink);
     if (!(first && highlightInitial)) {
       return Text(
         text,

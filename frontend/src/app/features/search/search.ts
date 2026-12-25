@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { SearchResponse, SearchResultItem, SearchService } from '../../core/services/search.service';
 import { OfflineCacheService } from '../../core/services/offline-cache.service';
+import { SearchHistoryService } from '../../core/services/search-history.service';
 import { LanguageService } from '../../core/services/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { Breadcrumb } from '../../shared/breadcrumb/breadcrumb';
@@ -20,6 +21,7 @@ export class SearchPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly offline = inject(OfflineCacheService);
+  protected readonly history = inject(SearchHistoryService);
   protected readonly lang = inject(LanguageService);
 
   readonly query = signal('');
@@ -98,6 +100,7 @@ export class SearchPage implements OnInit {
 
   private executeSearch(q: string, scope: 'all' | 'titles' | 'verses', diwan: string): void {
     if (q.trim().length < 2) return;
+    this.history.add(q);
     this.loading.set(true);
 
     this.searchService.search(q, scope, diwan).subscribe({

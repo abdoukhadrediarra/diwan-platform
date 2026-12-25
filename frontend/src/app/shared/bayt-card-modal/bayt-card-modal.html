@@ -1,0 +1,36 @@
+<div class="bayt-card-backdrop" (click)="closed.emit()">
+  <div class="bayt-card-modal" role="dialog" aria-modal="true" [attr.aria-label]="i18n.t('card.title')" (click)="$event.stopPropagation()">
+    <div class="d-flex align-items-center justify-content-between">
+      <h2 class="h5 m-0">{{ i18n.t('card.title') }}</h2>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="closed.emit()">✕</button>
+    </div>
+
+    <canvas #cardCanvas width="1080" height="1080" class="bayt-card-canvas"></canvas>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="filter-pill" [class.active]="cardTheme() === 'emerald'" (click)="setTheme('emerald')">
+        {{ i18n.t('card.themeEmerald') }}
+      </button>
+      <button type="button" class="filter-pill" [class.active]="cardTheme() === 'parchment'" (click)="setTheme('parchment')">
+        {{ i18n.t('card.themeParchment') }}
+      </button>
+      <button type="button" class="filter-pill" [class.active]="cardTheme() === 'amoled'" (click)="setTheme('amoled')">
+        {{ i18n.t('card.themeAmoled') }}
+      </button>
+    </div>
+
+    <label class="d-flex align-items-center gap-2 small">
+      <input type="checkbox" [checked]="includeTranscription()" (change)="toggleTranscription()">
+      <span>{{ i18n.t('card.includeTranscription') }}</span>
+    </label>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-end">
+      <button type="button" class="btn btn-outline-secondary" (click)="downloadPng()">
+        ↓ {{ i18n.t('card.download') }}
+      </button>
+      <button type="button" class="btn btn-primary" (click)="sharePng()">
+        ↗ {{ i18n.t('card.share') }}
+      </button>
+    </div>
+  </div>
+</div>

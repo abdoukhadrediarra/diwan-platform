@@ -8,14 +8,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:diwan_app/app.dart';
 import 'package:diwan_app/core/arabic.dart';
+import 'package:diwan_app/core/backup.dart';
+import 'package:diwan_app/core/bayt_bookmarks.dart';
 import 'package:diwan_app/core/favorites.dart';
 import 'package:diwan_app/core/format.dart';
 import 'package:diwan_app/core/hijri.dart';
 import 'package:diwan_app/core/i18n.dart';
 import 'package:diwan_app/core/offline_cache.dart';
 import 'package:diwan_app/core/reading_progress.dart';
+import 'package:diwan_app/core/search_history.dart';
 import 'package:diwan_app/core/settings.dart';
 import 'package:diwan_app/core/theme.dart';
+import 'package:diwan_app/core/wirds.dart';
 import 'package:diwan_app/data/models/favorite.dart';
 import 'package:diwan_app/data/models/poem.dart';
 import 'package:diwan_app/data/models/search.dart';
@@ -191,6 +195,7 @@ void main() {
     await cache.removeDiwanOffline('diwan-01');
     expect(cache.cachedCountForDiwan('diwan-01'), 0);
     expect(cache.pinnedPoemCount, 0);
+    expect(cache.approximateBytes(), greaterThan(0));
   });
 
   test('OfflineCache.searchOffline matches Arabic without tashkeel, codes, and Latin transcriptions', () async {
@@ -477,6 +482,174 @@ void main() {
 
     await tester.longPress(find.text('3'));
     expect(pressed, isTrue);
+  });
+
+  test('AppSettings persists AMOLED theme and LineSpacing', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = await AppSettings.load(prefs);
+
+    await settings.setReaderTheme(ReaderTheme.amoled);
+    await settings.setLineSpacing(LineSpacing.relaxed);
+
+    final reloaded = await AppSettings.load(prefs);
+    expect(reloaded.readerTheme, ReaderTheme.amoled);
+    expect(reloaded.lineSpacing, LineSpacing.relaxed);
+  });
+
+  test('BaytBookmarksStore saves, updates notes, and removes bayts', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final store = BaytBookmarksStore.fromPrefs(prefs);
+
+    await store.save(const BaytBookmark(
+      id: 'D01K08:3',
+      code: 'D01K08',
+      diwanSlug: 'diwan-01',
+      diwanNumber: 1,
+      poemSlug: '008',
+      poemNumber: 8,
+      poemTitle: 'Title',
+      baytNumber: 3,
+      hemistichs: ['سَبَّحْتُ لِلَّهِ', 'بِغَيْرِ كُفْرِ'],
+      transcription: ['sabbahtou', 'bighayri'],
+      note: 'Initial',
+      updatedAt: 100,
+    ));
+    expect(store.isSaved('D01K08', 3), isTrue);
+
+    await store.updateNote('D01K08:3', 'Modifiée');
+    expect(store.get('D01K08', 3)?.note, 'Modifiée');
+
+    await store.remove('D01K08:3');
+    expect(store.count, 0);
+  });
+
+  test('WirdStore creates lists, tracks daily completion and streak', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final store = WirdStore.fromPrefs(prefs);
+
+    final listId = await store.createList('Soir');
+    expect(listId, isNotNull);
+    await store.addPoem(
+      listId!,
+      const WirdItem(
+        code: 'D01K08',
+        diwanSlug: 'diwan-01',
+        diwanNumber: 1,
+        poemSlug: '008',
+        poemNumber: 8,
+        title: 'Title',
+        baytCount: 12,
+      ),
+    );
+    expect(store.isInList(listId, 'D01K08'), isTrue);
+
+    await store.toggleCompletedToday(listId, 'D01K08');
+    expect(store.isCompletedToday(listId, 'D01K08'), isTrue);
+    expect(store.streak, 1);
+  });
+
+  test('SearchHistoryStore deduplicates, limits to 8, and clears', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final store = SearchHistoryStore.fromPrefs(prefs);
+
+    for (var i = 0; i < 10; i++) {
+      await store.add('term$i');
+    }
+    expect(store.items.length, SearchHistoryStore.maxItems);
+    expect(store.items.first, 'term9');
+
+    await store.add('TERM9');
+    expect(store.items.length, SearchHistoryStore.maxItems);
+    expect(store.items.first, 'TERM9');
+
+    await store.clear();
+    expect(store.items, isEmpty);
+  });
+
+  test('Backup JSON exports and restores across all local stores', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = await AppSettings.load(prefs);
+    final favs = FavoritesStore.fromPrefs(prefs);
+    final bookmarks = BaytBookmarksStore.fromPrefs(prefs);
+    final wirds = WirdStore.fromPrefs(prefs);
+    final progress = ReadingProgressStore.fromPrefs(prefs);
+
+    await settings.setReaderTheme(ReaderTheme.amoled);
+    await settings.setLineSpacing(LineSpacing.compact);
+    await favs.toggle(const FavoritePoem(
+      code: 'D01K08',
+      number: 8,
+      slug: '008',
+      title: 'Title',
+      diwanSlug: 'diwan-01',
+      diwanNumber: 1,
+      baytCount: 12,
+      isAcrostic: false,
+      addedAt: 1,
+    ));
+    final json = exportBackupJson(
+      favorites: favs,
+      baytBookmarks: bookmarks,
+      wirds: wirds,
+      progress: progress,
+      settings: settings,
+    );
+
+    SharedPreferences.setMockInitialValues({});
+    final prefs2 = await SharedPreferences.getInstance();
+    final settings2 = await AppSettings.load(prefs2);
+    final favs2 = FavoritesStore.fromPrefs(prefs2);
+    final bookmarks2 = BaytBookmarksStore.fromPrefs(prefs2);
+    final wirds2 = WirdStore.fromPrefs(prefs2);
+    final progress2 = ReadingProgressStore.fromPrefs(prefs2);
+
+    final ok = await importBackupJson(
+      raw: json,
+      favorites: favs2,
+      baytBookmarks: bookmarks2,
+      wirds: wirds2,
+      progress: progress2,
+      settings: settings2,
+    );
+    expect(ok, isTrue);
+    expect(favs2.isFavorite('D01K08'), isTrue);
+    expect(settings2.readerTheme, ReaderTheme.amoled);
+    expect(settings2.lineSpacing, LineSpacing.compact);
+  });
+
+  testWidgets('BaytView hides 2nd hemistich in HifzMode.hideSecond without overflow', (tester) async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = await AppSettings.load(prefs);
+    const line = PoemLine(
+      position: 1,
+      section: 'matn',
+      kind: 'bayt',
+      baytNumber: 1,
+      hemistichs: ['سَبَّحْتُ لِلَّهِ', 'بِغَيْرِ كُفْرِ'],
+      transcription: {},
+    );
+
+    await tester.pumpWidget(
+      SettingsScope(
+        settings: settings,
+        child: MaterialApp(
+          theme: buildDiwanTheme(ReaderTheme.amoled),
+          home: const Scaffold(
+            body: SizedBox(
+              width: 340,
+              child: BaytView(
+                line: line,
+                highlightInitial: false,
+                showTranscription: false,
+                hifzMode: HifzMode.hideSecond,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('Toucher pour révéler'), findsOneWidget);
   });
 }
 

@@ -17,6 +17,7 @@ import '../../shared/widgets/arabic_text.dart';
 import '../../shared/widgets/language_menu.dart';
 import '../../shared/widgets/message_view.dart';
 import '../../shared/widgets/number_badge.dart';
+import '../../shared/widgets/skeleton.dart';
 import '../poem/poem_screen.dart';
 
 /// One diwan and its published khassaïdes, with search by name/number and 50-per-page pagination.
@@ -38,6 +39,7 @@ class _DiwanScreenState extends State<DiwanScreen> {
   Future<CachedResult<DiwanDetail>>? _diwan;
   String? _apiUrl;
   String _query = '';
+  String _filterMode = 'all';
   int _currentPage = 1;
   bool _downloading = false;
   int _downloadDone = 0;
@@ -107,17 +109,32 @@ class _DiwanScreenState extends State<DiwanScreen> {
     );
   }
 
-  List<PoemSummary> _filter(List<PoemSummary> poems) {
+  List<PoemSummary> _filter(List<PoemSummary> poems, String diwanSlug, OfflineCache cache) {
     final raw = _query.trim();
-    if (raw.isEmpty) return poems;
     final q = normalizeArabic(raw);
     final lower = raw.toLowerCase();
-    return poems
-        .where((p) =>
-            normalizeArabic(p.title).contains(q) ||
-            '${p.number}' == raw ||
-            p.code.toLowerCase().contains(lower))
-        .toList();
+    return poems.where((p) {
+      if (raw.isNotEmpty &&
+          !normalizeArabic(p.title).contains(q) &&
+          '${p.number}' != raw &&
+          !p.code.toLowerCase().contains(lower)) {
+        return false;
+      }
+      switch (_filterMode) {
+        case 'acrostic':
+          return p.isAcrostic;
+        case 'short':
+          return p.baytCount <= 30;
+        case 'medium':
+          return p.baytCount > 30 && p.baytCount <= 100;
+        case 'long':
+          return p.baytCount > 100;
+        case 'offline':
+          return cache.isPoemCached(diwanSlug, p.slug);
+        default:
+          return true;
+      }
+    }).toList();
   }
 
   void _goToPage(int page) {
@@ -147,7 +164,7 @@ class _DiwanScreenState extends State<DiwanScreen> {
         future: _diwan,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return const DiwanListSkeleton();
           }
           if (snapshot.hasError) {
             return MessageView.forError(
@@ -160,7 +177,7 @@ class _DiwanScreenState extends State<DiwanScreen> {
 
           final result = snapshot.requireData;
           final diwan = result.data;
-          final filtered = _filter(diwan.poems);
+          final filtered = _filter(diwan.poems, diwan.summary.slug, cache);
           final totalPages = math.max(1, (filtered.length / _pageSize).ceil());
           final safePage = _currentPage.clamp(1, totalPages);
           final startIndex = (safePage - 1) * _pageSize;
@@ -298,6 +315,40 @@ class _DiwanScreenState extends State<DiwanScreen> {
               _query = value;
               _currentPage = 1;
             }),
+          ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final mode in const [
+                  ('all', 'filter.all'),
+                  ('acrostic', 'filter.acrostic'),
+                  ('short', 'filter.short'),
+                  ('medium', 'filter.medium'),
+                  ('long', 'filter.long'),
+                  ('offline', 'filter.offline'),
+                ])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 6),
+                    child: ChoiceChip(
+                      label: Text(strings.t(mode.$2)),
+                      selected: _filterMode == mode.$1,
+                      showCheckmark: false,
+                      selectedColor: palette.emerald,
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: _filterMode == mode.$1 ? palette.onEmerald : palette.ink,
+                      ),
+                      onSelected: (_) => setState(() {
+                        _filterMode = mode.$1;
+                        _currentPage = 1;
+                      }),
+                    ),
+                  ),
+              ],
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),

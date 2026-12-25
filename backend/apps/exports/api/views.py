@@ -17,7 +17,7 @@ from django.views.decorators.http import require_GET
 from django.db.models import Prefetch
 
 from apps.corpus.models import Line, LineTranscription, Poem, Status
-from ..builders.pdf import SCRIPTS, build_poem_pdf, poem_filename
+from ..builders.pdf import SCRIPTS, build_poem_pdf, build_poem_printable_html, poem_filename
 
 
 @require_GET
@@ -32,9 +32,17 @@ def poem_pdf(request, diwan, poem):
         raise Http404(f"Unknown script: {script}")
     transcription = request.GET.get("transcription") in ("1", "true", "yes")
 
+    if request.GET.get("format") == "html":
+        html = build_poem_printable_html(poem_object, script, transcription)
+        return HttpResponse(html, content_type="text/html; charset=utf-8")
+
     try:
         pdf = build_poem_pdf(poem_object, script, transcription)
-    except ImportError:
+    except (ImportError, OSError):
+        accept = request.headers.get("Accept", "")
+        if "text/html" in accept or "application/pdf" not in accept:
+            html = build_poem_printable_html(poem_object, script, transcription)
+            return HttpResponse(html, content_type="text/html; charset=utf-8")
         return HttpResponse("WeasyPrint is not installed on this server.", status=503, content_type="text/plain")
 
     name = poem_filename(poem_object, script, transcription)

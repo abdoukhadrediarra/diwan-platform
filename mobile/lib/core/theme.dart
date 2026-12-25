@@ -14,8 +14,21 @@ class DiwanColors {
   static const rubric = Color(0xFF9B2C2C); // red ink for acrostic letters
 }
 
-/// Reader themes matching the web platform (Light, Sepia, Dark).
-enum ReaderTheme { light, sepia, dark }
+/// Reader themes matching the web platform (Light, Sepia, Dark, AMOLED).
+enum ReaderTheme { light, sepia, dark, amoled }
+
+/// Line height presets for Arabic verses.
+enum LineSpacing {
+  compact(1.75),
+  normal(2.0),
+  relaxed(2.45);
+
+  const LineSpacing(this.height);
+  final double height;
+}
+
+/// Memorization mode for hiding hemistichs during Hifz practice.
+enum HifzMode { off, hideSecond, hideAll }
 
 /// Semantic colour palette attached to [ThemeData] via [ThemeExtension].
 class DiwanPalette extends ThemeExtension<DiwanPalette> {
@@ -97,6 +110,22 @@ class DiwanPalette extends ThemeExtension<DiwanPalette> {
     onEmerald: Color(0xFF0B1914),
   );
 
+  static const amoled = DiwanPalette(
+    paper: Color(0xFF000000),
+    sheet: Color(0xFF080D0B),
+    ink: Color(0xFFEDF1EE),
+    muted: Color(0xFF8B9A92),
+    emerald: Color(0xFF2EC292),
+    emeraldDark: Color(0xFF45D8A8),
+    gold: Color(0xFFE0BB4D),
+    stone: Color(0xFF0B110E),
+    rule: Color(0xFF1D2B24),
+    rubric: Color(0xFFF47272),
+    transcription: Color(0xFFA5B5AD),
+    inputFill: Color(0xFF0A100D),
+    onEmerald: Color(0xFF04120C),
+  );
+
   static DiwanPalette forTheme(ReaderTheme theme) {
     switch (theme) {
       case ReaderTheme.light:
@@ -105,6 +134,8 @@ class DiwanPalette extends ThemeExtension<DiwanPalette> {
         return sepia;
       case ReaderTheme.dark:
         return dark;
+      case ReaderTheme.amoled:
+        return amoled;
     }
   }
 
@@ -196,7 +227,7 @@ enum ArabicScript {
 
 ThemeData buildDiwanTheme([ReaderTheme readerTheme = ReaderTheme.light]) {
   final palette = DiwanPalette.forTheme(readerTheme);
-  final isDark = readerTheme == ReaderTheme.dark;
+  final isDark = readerTheme == ReaderTheme.dark || readerTheme == ReaderTheme.amoled;
 
   final scheme = ColorScheme.fromSeed(
     seedColor: palette.emerald,

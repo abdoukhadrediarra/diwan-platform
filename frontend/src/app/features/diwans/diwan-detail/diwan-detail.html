@@ -85,6 +85,27 @@
             </p>
           </div>
 
+          <div class="filter-pills">
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'all'" (click)="setFilter('all')">
+              {{ i18n.t('filter.all') }}
+            </button>
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'acrostic'" (click)="setFilter('acrostic')">
+              {{ i18n.t('filter.acrostic') }}
+            </button>
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'short'" (click)="setFilter('short')">
+              {{ i18n.t('filter.short') }}
+            </button>
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'medium'" (click)="setFilter('medium')">
+              {{ i18n.t('filter.medium') }}
+            </button>
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'long'" (click)="setFilter('long')">
+              {{ i18n.t('filter.long') }}
+            </button>
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === 'offline'" (click)="setFilter('offline')">
+              {{ i18n.t('filter.offline') }}
+            </button>
+          </div>
+
           <ol class="poem-list">
             @for (p of poems(); track p.code) {
               <li>
@@ -146,7 +167,15 @@
           }
         }
       } @else {
-        <p class="loading">{{ i18n.t('state.loading') }}</p>
+        <div class="skeleton skeleton-line" style="width: 45%; height: 2.4rem; margin: 1.5rem 0;"></div>
+        <div class="skeleton-grid mt-4">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
       }
     </div>
   </section>

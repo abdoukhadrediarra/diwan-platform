@@ -32,6 +32,7 @@ export class DiwanDetailPage {
   );
 
   protected readonly query = signal('');
+  protected readonly activeFilter = signal<'all' | 'acrostic' | 'short' | 'medium' | 'long' | 'offline'>('all');
   protected readonly currentPage = signal(1);
   protected readonly pageSize = 50;
 
@@ -39,8 +40,22 @@ export class DiwanDetailPage {
     const d = this.diwan();
     if (d.state !== 'ready') return [];
     const q = normalizeArabic(this.query());
-    return q ? d.data.poems.filter((p) => normalizeArabic(p.title).includes(q) || String(p.number) === q) : d.data.poems;
+    const f = this.activeFilter();
+    return d.data.poems.filter((p) => {
+      if (q && !normalizeArabic(p.title).includes(q) && String(p.number) !== q) return false;
+      if (f === 'acrostic') return p.is_acrostic;
+      if (f === 'short') return p.bayt_count <= 30;
+      if (f === 'medium') return p.bayt_count > 30 && p.bayt_count <= 100;
+      if (f === 'long') return p.bayt_count > 100;
+      if (f === 'offline') return this.offline.isPoemCached(d.data.slug, p.slug);
+      return true;
+    });
   });
+
+  protected setFilter(filter: 'all' | 'acrostic' | 'short' | 'medium' | 'long' | 'offline'): void {
+    this.activeFilter.set(filter);
+    this.currentPage.set(1);
+  }
 
   protected readonly totalPages = computed(() => {
     return Math.max(1, Math.ceil(this.filteredPoems().length / this.pageSize));

@@ -1,6 +1,6 @@
 import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
@@ -11,13 +11,16 @@ import { splitInitial } from '../../../core/arabic';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 import { NotFound } from '../../../shared/not-found/not-found';
 import { ScriptToggle } from '../../../shared/script-toggle/script-toggle';
+import { BaytCardModal } from '../../../shared/bayt-card-modal/bayt-card-modal';
+import { BaytBookmarksService } from '../../../core/services/bayt-bookmarks.service';
+import { WirdService } from '../../../core/services/wird.service';
 import { FavoritesService } from '../../../core/services/favorites.service';
 import { OfflineCacheService } from '../../../core/services/offline-cache.service';
 import { ReadingService } from '../../../core/services/reading.service';
 import { ReadingProgressService } from '../../../core/services/reading-progress.service';
 import { PdfExportService } from '../../../core/services/pdf-export.service';
 import { LanguageService } from '../../../core/services/language.service';
-import { ReaderSettingsService } from '../../../core/services/reader-settings.service';
+import { LineSpacing, ReaderSettingsService } from '../../../core/services/reader-settings.service';
 
 interface ViewLine extends PoemLine {
   initial?: { initial: string; joiner: string; rest: string };
@@ -25,7 +28,7 @@ interface ViewLine extends PoemLine {
 
 @Component({
   selector: 'app-poem-page',
-  imports: [DecimalPipe, RouterLink, Breadcrumb, NotFound, ScriptToggle],
+  imports: [DecimalPipe, RouterLink, Breadcrumb, NotFound, ScriptToggle, BaytCardModal],
   templateUrl: './poem-page.html',
   styleUrl: './poem-page.scss',
 })
@@ -33,21 +36,33 @@ export class PoemPage {
   private readonly api = inject(DiwanApi);
   private readonly pdfExport = inject(PdfExportService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly progress = inject(ReadingProgressService);
   protected readonly reading = inject(ReadingService);
   protected readonly favorites = inject(FavoritesService);
+  protected readonly baytBookmarks = inject(BaytBookmarksService);
+  protected readonly wirds = inject(WirdService);
   protected readonly offline = inject(OfflineCacheService);
   protected readonly i18n = inject(LanguageService);
   protected readonly reader = inject(ReaderSettingsService);
   protected readonly isExportingPdf = signal(false);
 
+  protected readonly spacingOptions: LineSpacing[] = ['compact', 'normal', 'relaxed'];
   protected readonly reciteSpeeds = [0.5, 1, 1.5, 2];
   protected readonly isReciting = signal(false);
   protected readonly isAutoScrolling = signal(false);
   protected readonly reciteSpeed = signal(1);
   protected readonly highlightedBayt = signal<number | null>(null);
   protected readonly copiedBayt = signal<number | null>(null);
+  protected readonly scrollPercent = signal(0);
+  protected readonly hifzMode = signal<'off' | 'second' | 'all'>('off');
+  protected readonly revealedKeys = signal<Set<string>>(new Set());
+  protected readonly cardLine = signal<PoemLine | null>(null);
+  protected readonly editingNoteBayt = signal<number | null>(null);
+  protected readonly noteDraft = signal('');
+  protected readonly showWirdPicker = signal(false);
+  protected readonly jumpInput = signal('');
 
   private rafId: number | null = null;
   private wakeLock: { release?: () => Promise<void> } | null = null;
@@ -59,6 +74,7 @@ export class PoemPage {
   private resizeObserver: ResizeObserver | null = null;
   private observedPoemEl: HTMLElement | null = null;
   private readonly onWindowScroll = (): void => {
+    this.updateScrollPercent();
     if (this.scrollThrottleTimer !== null) return;
     this.scrollThrottleTimer = setTimeout(() => {
       this.scrollThrottleTimer = null;
@@ -67,6 +83,18 @@ export class PoemPage {
   };
   private readonly onWindowResize = (): void => {
     this.scheduleFitHemistichs();
+  };
+  private readonly onWindowKeydown = (e: KeyboardEvent): void => {
+    if (!e.altKey) return;
+    const p = this.poem();
+    if (p.state !== 'ready') return;
+    if (e.key === 'ArrowLeft' && p.data.previous) {
+      e.preventDefault();
+      void this.router.navigate(['/diwans', p.data.diwan.slug, p.data.previous.slug]);
+    } else if (e.key === 'ArrowRight' && p.data.next) {
+      e.preventDefault();
+      void this.router.navigate(['/diwans', p.data.diwan.slug, p.data.next.slug]);
+    }
   };
 
   protected readonly poem = toSignal(
@@ -95,6 +123,19 @@ export class PoemPage {
       last && last.section === line.section ? last.lines.push(view) : groups.push({ section: line.section, lines: [view] });
     }
     return groups;
+  });
+
+  protected readonly acrosticAnchors = computed(() => {
+    const p = this.poem();
+    if (p.state !== 'ready' || !p.data.is_acrostic) return [];
+    const items: { letter: string; baytNumber: number }[] = [];
+    for (const line of p.data.lines) {
+      if (line.kind !== 'bayt' || !line.bayt_number || !line.hemistichs.length) continue;
+      if (items.length >= 24) break;
+      const init = splitInitial(line.hemistichs[0]);
+      items.push({ letter: init.initial, baytNumber: line.bayt_number });
+    }
+    return items;
   });
 
   protected readonly sectionKeys: Record<Section, string> = {
@@ -163,6 +204,7 @@ export class PoemPage {
     if (typeof window !== 'undefined') {
       window.addEventListener('scroll', this.onWindowScroll, { passive: true });
       window.addEventListener('resize', this.onWindowResize, { passive: true });
+      window.addEventListener('keydown', this.onWindowKeydown);
       document.fonts?.ready?.then(() => this.scheduleFitHemistichs());
     }
 
@@ -176,8 +218,123 @@ export class PoemPage {
       if (typeof window !== 'undefined') {
         window.removeEventListener('scroll', this.onWindowScroll);
         window.removeEventListener('resize', this.onWindowResize);
+        window.removeEventListener('keydown', this.onWindowKeydown);
       }
     });
+  }
+
+  private updateScrollPercent(): void {
+    if (typeof window === 'undefined') return;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    if (maxY <= 0) {
+      this.scrollPercent.set(100);
+      return;
+    }
+    this.scrollPercent.set(Math.min(100, Math.max(0, Math.round((window.scrollY / maxY) * 100))));
+  }
+
+  protected setHifzMode(mode: 'off' | 'second' | 'all'): void {
+    this.hifzMode.set(mode);
+    this.revealedKeys.set(new Set());
+  }
+
+  protected isHemistichHidden(line: PoemLine, index: number): boolean {
+    const mode = this.hifzMode();
+    if (mode === 'off') return false;
+    if (mode === 'second' && index === 0) return false;
+    return !this.revealedKeys().has(`${line.position}:${index}`);
+  }
+
+  protected toggleRevealHemistich(line: PoemLine, index: number): void {
+    if (this.hifzMode() === 'off') return;
+    const key = `${line.position}:${index}`;
+    const next = new Set(this.revealedKeys());
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    this.revealedKeys.set(next);
+  }
+
+  protected revealAllHifz(): void {
+    const p = this.poem();
+    if (p.state !== 'ready') return;
+    const next = new Set<string>();
+    for (const line of p.data.lines) {
+      if (line.kind !== 'bayt') continue;
+      for (let i = 0; i < line.hemistichs.length; i++) {
+        next.add(`${line.position}:${i}`);
+      }
+    }
+    this.revealedKeys.set(next);
+  }
+
+  protected hideAllHifz(): void {
+    this.revealedKeys.set(new Set());
+  }
+
+  protected jumpToBayt(raw?: number): void {
+    if (typeof window === 'undefined') return;
+    const n = raw ?? parseInt(this.jumpInput(), 10);
+    if (!Number.isFinite(n) || n < 1) return;
+    this.highlightedBayt.set(n);
+    document.getElementById(`bayt-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  protected jumpToSection(section: Section): void {
+    if (typeof window === 'undefined') return;
+    document.querySelector(`.block.${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  protected openNoteEditor(line: PoemLine): void {
+    const p = this.poem();
+    if (p.state !== 'ready' || !line.bayt_number) return;
+    if (this.editingNoteBayt() === line.bayt_number) {
+      this.editingNoteBayt.set(null);
+      return;
+    }
+    const existing = this.baytBookmarks.get(p.data.code, line.bayt_number);
+    this.noteDraft.set(existing?.note ?? '');
+    this.editingNoteBayt.set(line.bayt_number);
+  }
+
+  protected saveBaytNote(line: PoemLine): void {
+    const p = this.poem();
+    if (p.state !== 'ready' || !line.bayt_number) return;
+    this.baytBookmarks.save({
+      code: p.data.code,
+      diwanSlug: p.data.diwan.slug,
+      diwanNumber: p.data.diwan.number,
+      poemSlug: p.data.slug,
+      poemNumber: p.data.number,
+      poemTitle: p.data.title,
+      baytNumber: line.bayt_number,
+      hemistichs: line.hemistichs,
+      transcription: line.transcription['local'] ?? [],
+      note: this.noteDraft().trim(),
+    });
+    this.editingNoteBayt.set(null);
+  }
+
+  protected isBaytNoted(line: PoemLine): boolean {
+    const p = this.poem();
+    return p.state === 'ready' && !!line.bayt_number && this.baytBookmarks.isSaved(p.data.code, line.bayt_number);
+  }
+
+  protected togglePoemInWird(listId: string): void {
+    const p = this.poem();
+    if (p.state !== 'ready') return;
+    if (this.wirds.isInList(listId, p.data.code)) {
+      this.wirds.removePoem(listId, p.data.code);
+    } else {
+      this.wirds.addPoem(listId, {
+        code: p.data.code,
+        diwanSlug: p.data.diwan.slug,
+        diwanNumber: p.data.diwan.number,
+        poemSlug: p.data.slug,
+        poemNumber: p.data.number,
+        title: p.data.title,
+        baytCount: p.data.bayt_count,
+      });
+    }
   }
 
   private updateVisibleBaytProgress(): void {

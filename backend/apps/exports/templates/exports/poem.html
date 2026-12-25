@@ -39,9 +39,27 @@
     .section + .section { border-top: 1px solid #e6eae5; padding-top: 4mm; margin-top: 4mm; }
     .footer { margin-top: 10mm; padding-top: 3mm; border-top: 1px solid #d3d9d2;
               font-size: 8pt; color: #5a6862; text-align: center; direction: ltr; font-family: "Amiri"; }
+    {% if browser_print %}
+    body.browser-print { background: #f3f4f0; padding: 16px; }
+    .sheet-wrap { max-width: 195mm; margin: 0 auto; background: #fff; padding: 14mm; border: 1px solid #d3d9d2; border-radius: 6px; }
+    .print-bar { max-width: 195mm; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; direction: ltr; font-family: system-ui, sans-serif; gap: 12px; }
+    .print-btn { background: #0f5a44; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+    @media print {
+      body.browser-print { background: #fff; padding: 0; }
+      .sheet-wrap { border: 0; padding: 0; max-width: none; }
+      .print-bar { display: none; }
+    }
+    {% endif %}
   </style>
 </head>
-<body class="{% if poem.is_acrostic %}is-acrostic{% endif %}">
+<body class="{% if poem.is_acrostic %}is-acrostic{% endif %}{% if browser_print %} browser-print{% endif %}">
+  {% if browser_print %}
+    <div class="print-bar">
+      <span><strong>{{ poem.code }}</strong> — {{ poem.bayt_count }} abyat</span>
+      <button type="button" class="print-btn" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+    </div>
+    <div class="sheet-wrap">
+  {% endif %}
   <div class="head">
     <div class="diwan">{{ poem.diwan.title }}</div>
     <div class="title">{{ poem.title }}</div>
@@ -70,5 +88,6 @@
   {% endfor %}
 
   <div class="footer">{{ footer }}</div>
+  {% if browser_print %}</div>{% endif %}
 </body>
 </html>
