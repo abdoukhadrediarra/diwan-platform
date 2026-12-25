@@ -1,12 +1,12 @@
 """
 Check the reading service before (or after) deploying it, and make a report to look at.
 
-    # before deploying: starts the reader here, as Cloud Run would, with the models in models/
+    # before deploying: starts the reader here, as the host would, with the models in models/
     python check_reader.py --data "<...>/HTR OCR/corpus/combined_dataset" --out "<report folder>" --compare-old
 
-    # after deploying: the same pages, sent to the service on Cloud Run
+    # after deploying: the same pages, sent to the deployed service (Azure Container Apps)
     #   ($env:INFERENCE_TOKEN set in your own terminal, never written in a file)
-    python check_reader.py --data "<...>/combined_dataset" --out "<report folder>" --url https://diwan-reader-xxxxx-ew.a.run.app
+    python check_reader.py --data "<...>/combined_dataset" --out "<report folder>" --url https://diwan-reader.<env>.germanywestcentral.azurecontainerapps.io
 
 What it checks:
   1. the service: /health names the models, a request without the token or with a wrong one is
@@ -19,7 +19,7 @@ What it checks:
      weighted by characters) and the share of the page's words found;
   3. with --compare-old (local only): the same pages through the setup used before 23-24 Dec
      (old line finder, old reading model, page made black and white first);
-  4. which model files gcloud would upload (.gcloudignore).
+  4. which model files go into the Docker image (.dockerignore).
 
 --report-only rebuilds the report from the saved results, reading nothing.
 Writes <out>/reader_check.html (pages with the lines found, true text against what was read)
@@ -142,7 +142,7 @@ def sideways_jpeg(png: bytes) -> tuple[bytes, tuple[int, int]]:
 
 # ---------------------------------------------------------------- service
 class Reader:
-    """A reader running here (as Cloud Run runs it), or the deployed one at a URL."""
+    """A reader running here (as the host runs it), or the deployed one at a URL."""
 
     def __init__(self, url: str | None, token: str, env_models: dict | None = None, old: bool = False, port: int = 8790):
         self.token, self.proc, self.peak_mb = token, None, 0.0
@@ -281,7 +281,7 @@ def totals(res: dict, names: list[str]) -> dict:
 
 
 def upload_list() -> list[dict]:
-    pats = [l.strip() for l in (HERE / ".gcloudignore").read_text(encoding="utf-8").splitlines()
+    pats = [l.strip() for l in (HERE / ".dockerignore").read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.startswith("#")]
     out = []
     for f in sorted((HERE / "models").iterdir()):
@@ -377,9 +377,9 @@ def build_report(out: Path, meta: dict, items: list[dict], new: dict, old: dict 
          f"<div class='tile'><span>Photo-like pages, words found</span><b>{pct(tp['words_found'])}</b>{was(tpo, 'words_found')}</div>",
          f"<div class='tile'><span>Service checks passed</span><b>{passed} / {len(checks)}</b></div>",
          f"<div class='tile'><span>Slowest page</span><b>{tn['seconds_max'] if tn['seconds_max'] >= tp['seconds_max'] else tp['seconds_max']:.0f} s</b>"
-         f"<div class='was'>limit on Cloud Run: 300 s</div></div>"]
+         f"<div class='was'>limit on Azure: 240 s</div></div>"]
     if meta.get("peak_mb"):
-        h.append(f"<div class='tile'><span>Memory, highest</span><b>{meta['peak_mb'] / 1024:.2f} GB</b><div class='was'>Cloud Run: 3 GiB</div></div>")
+        h.append(f"<div class='tile'><span>Memory, highest</span><b>{meta['peak_mb'] / 1024:.2f} GB</b><div class='was'>Azure: 4 GiB</div></div>")
     h.append("</div>")
     h.append("<p class='sub' style='margin-top:14px'><b>Line match</b>: for each true line, how close the nearest read line is "
              "(characters, weighted by length). <b>Words found</b>: share of the page's words read exactly, with all their vowels. "
@@ -392,10 +392,10 @@ def build_report(out: Path, meta: dict, items: list[dict], new: dict, old: dict 
     h.append("</table>")
 
     if uploads:
-        h.append("<h2>Model files gcloud would upload</h2><table><tr><th>File</th><th>Size</th><th>Uploaded</th><th>sha256 (start)</th></tr>")
+        h.append("<h2>Model files in the Docker image</h2><table><tr><th>File</th><th>Size</th><th>Uploaded</th><th>sha256 (start)</th></tr>")
         for u in uploads:
             h.append(f"<tr><td>{u['file']}</td><td class='n'>{u['mb']} MB</td><td class='{'ok' if u['uploaded'] else ''}'>"
-                     f"{'yes' if u['uploaded'] else 'no (.gcloudignore)'}</td><td><code>{u['sha256']}</code></td></tr>")
+                     f"{'yes' if u['uploaded'] else 'no (.dockerignore)'}</td><td><code>{u['sha256']}</code></td></tr>")
         h.append("</table>")
 
     h.append("<h2>Page by page</h2><table><tr><th>Page</th><th>Kept</th><th class='n'>Line match</th><th class='n'>Words found</th>"
@@ -454,7 +454,7 @@ def main():
         raise SystemExit("--compare-old starts the old setup here: use it without --url")
     token = os.environ.get("INFERENCE_TOKEN", "") if a.url else secrets.token_urlsafe(24)
     if a.url and not token:
-        raise SystemExit("set INFERENCE_TOKEN in this terminal first (the same as on Cloud Run)")
+        raise SystemExit("set INFERENCE_TOKEN in this terminal first (the same as on the deployed reader)")
 
     pages = pick_pages(a.data)[: a.pages or None]
     items = []
@@ -478,7 +478,7 @@ def main():
         return
     print(f"{len(items)} pages ({sum(not i['photo'] for i in items)} scans, {sum(i['photo'] for i in items)} photo-like)", flush=True)
 
-    print("\nNew setup" + (f" at {a.url}" if a.url else " (started here, as on Cloud Run)"), flush=True)
+    print("\nNew setup" + (f" at {a.url}" if a.url else " (started here, as on the host)"), flush=True)
     reader = Reader(a.url, token, NEW)
     try:
         h = reader.get("/health")

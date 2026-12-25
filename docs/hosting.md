@@ -4,64 +4,116 @@
 |---|---|---|---|---|
 | Website (Angular, server-rendered) | Cloudflare Workers | Free (100,000 requests/day) | $0 | no |
 | API (Django) | Render | Starter (512 MB) | $7 | no |
-| Photo reader (Kraken + PP-OCRv6) | Google Cloud Run | free monthly grant | ≈ $0–2 | yes: first photo after a pause waits ~35 s more |
+| Photo reader (Kraken + PP-OCRv6) | Azure Container Apps | Azure for Students credit | ≈ $5 (the image registry), from the credit | yes: first photo after a pause waits longer |
 | Database (PostgreSQL) | Neon | Free | $0 | wakes in ~1 s |
 
-Why: the reader needs ~1.6 GB of memory but is used rarely, so paying per second of use (Cloud Run)
+Why: the reader needs ~1.6 GB of memory but is used rarely, so paying per second of use
 costs far less than a 2 GB server running all month (Render $25). The website on Cloudflare
 is free and never sleeps. The API stays on Render so `sync_corpus --to-online` and Neon are unchanged.
 Measurements behind this: `docs/image-search.md`; prices checked on 23 Dec 2026.
+
+The reader was first planned on Google Cloud Run. Google needs a bank card for billing (prepaid
+cards are refused), so it runs on Azure for Students instead (25 Dec 2026): $100 credit, no card,
+valid until 25 Dec 2027. Render's Starter plan also needs a card; if that blocks, the API can move
+to Azure on the same credit.
 
 Never paste a secret (the token, the Neon URL, a key) in chat, in a file in Git, or in a screenshot.
 
 ## Order
 
-1. Reader on Cloud Run (gives the address the API needs).
+1. Reader on Azure Container Apps (gives the address the API needs). Done 25 Dec 2026.
 2. API on Render (gets the reader's address and the token).
 3. Website on Cloudflare (gets the API's address).
 4. Check everything, then delete the old `diwan-web` service on Render.
 
-## 1. Photo reader on Google Cloud Run
+## 1. Photo reader on Azure Container Apps
 
-Once:
-1. Create a Google Cloud account and a project (for example `diwan-platform`). A bank card is
-   required for the billing account, even if usage stays within the free grant.
-2. Install the Google Cloud CLI: https://cloud.google.com/sdk/docs/install, then:
+What exists (subscription "Azure for Students", region `germanywestcentral`):
+
+| Thing | Name |
+|---|---|
+| Resource group | `diwan-rg` |
+| Image registry (Basic, admin login on) | `diwanreader7917` (`diwanreader7917.azurecr.io`) |
+| Container Apps environment | `diwan-env` |
+| Reader app | `diwan-reader`: 2 vCPU, 4 GiB, 0 to 2 copies, port 7860, public HTTPS |
+| Token | app secret `inference-token`, given to the reader as `INFERENCE_TOKEN` |
+
+Limits of this subscription, found while setting it up:
+- Only these regions are allowed: austriaeast, denmarkeast, belgiumcentral, brazilsouth, germanywestcentral.
+- `az acr build` (building the image on Azure's side) is refused, so the image is built on the PC
+  with Docker Desktop and pushed. The build needs ~10 GB free on C: (Docker's disk file grows).
+- `diwan-env` is an "express" environment: the app cannot pull from the registry with its own
+  identity, so it uses the registry's admin login, kept as a secret inside the app.
+
+Once (already done; kept here to rebuild from scratch):
+1. Install the Azure CLI (`winget install Microsoft.AzureCLI`) and Docker Desktop, then `az login`.
+   In a window opened before the install, call `az` by its full path:
+   `& "C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd"`.
+2. Create the group, registry and environment:
 
 ```powershell
-gcloud auth login
-gcloud config set project diwan-platform
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+az provider register -n Microsoft.App; az provider register -n Microsoft.ContainerRegistry; az provider register -n Microsoft.OperationalInsights
+az extension add -n containerapp
+az group create -n diwan-rg -l germanywestcentral
+az acr create -g diwan-rg -n diwanreader7917 --sku Basic --admin-enabled true
+az containerapp env create -g diwan-rg -n diwan-env -l germanywestcentral --logs-destination none
 ```
 
 3. Copy the two models into `inference/models/` (they are not in Git, see `inference/README.md`):
    `diwan_blla_combined_best.mlmodel` and `diwan_ppocrv6_combined_best.safetensors`.
-4. Make the shared secret (it goes on Cloud Run and on Render, nowhere else):
+
+Build and push the image (also to update after a model change; from the repository root):
 
 ```powershell
-$env:INFERENCE_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+docker build --platform linux/amd64 -t diwanreader7917.azurecr.io/diwan-reader:stage2 inference
+az acr login -n diwanreader7917
+docker push diwanreader7917.azurecr.io/diwan-reader:stage2
 ```
 
-Deploy (from the repository root; also to update after a model change):
+Create the app (first time). The registry password is read into a variable and never printed:
 
 ```powershell
-gcloud run deploy diwan-reader --source inference --region europe-west1 --memory 3Gi --cpu 2 --concurrency 1 --min-instances 0 --max-instances 2 --timeout 300 --cpu-boost --allow-unauthenticated --set-env-vars "INFERENCE_TOKEN=$env:INFERENCE_TOKEN"
+$u = az acr credential show -n diwanreader7917 --query username -o tsv; $p = az acr credential show -n diwanreader7917 --query "passwords[0].value" -o tsv
+az containerapp create -g diwan-rg -n diwan-reader --environment diwan-env --image diwanreader7917.azurecr.io/diwan-reader:stage2 --registry-server diwanreader7917.azurecr.io --registry-username $u --registry-password $p --cpu 2 --memory 4Gi --min-replicas 0 --max-replicas 2 --scale-rule-name http-rule --scale-rule-type http --scale-rule-http-concurrency 2 --ingress external --target-port 7860
+Remove-Variable u,p
 ```
 
-- `--source inference` builds `inference/Dockerfile` on Google's side. `inference/.gcloudignore` makes
-  sure the models are uploaded (Git ignores them, the image needs them).
-- `--allow-unauthenticated` lets the API reach it; every `/read` still needs the token.
-- `--min-instances 0`: it sleeps when unused (that is what makes it free). It answers again after
-  ~30–60 s (start + loading the models). Before a demo, send one photo a few minutes earlier.
-- `--memory 3Gi`: highest use measured is 1.7 GB (`docs/image-search.md` §11); 2 GiB would leave
-  only ~0.35 GB spare, and a crash loses the photo. Billed only while a photo is read, so the free
-  grant still covers roughly 2,000 photos a month.
-
-The command prints the address, like `https://diwan-reader-xxxxx-ew.a.run.app`. Check it:
+Set the token (it goes on the reader and on the API, nowhere else). This makes a random one,
+copies it to the clipboard, and stores it as a secret; save it in a password manager:
 
 ```powershell
-curl.exe https://diwan-reader-xxxxx-ew.a.run.app/health
+$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); $env:INFERENCE_TOKEN = [Convert]::ToBase64String($bytes) -replace '[+/=]',''; Set-Clipboard $env:INFERENCE_TOKEN
+az containerapp secret set -g diwan-rg -n diwan-reader --secrets inference-token=$env:INFERENCE_TOKEN -o none
+az containerapp update -g diwan-rg -n diwan-reader --set-env-vars INFERENCE_TOKEN=secretref:inference-token -o none
 ```
+
+Lost it? Read it back: `az containerapp secret show -g diwan-rg -n diwan-reader --secret-name inference-token --query value -o tsv`.
+
+After pushing a new image with the same tag, start a new revision so the app takes it:
+
+```powershell
+az containerapp update -g diwan-rg -n diwan-reader --image diwanreader7917.azurecr.io/diwan-reader:stage2
+```
+
+Notes:
+- 0 copies when unused: it costs nothing while idle (the consumption free grant covers the reading
+  time). After a quiet spell the first photo waits while it starts and loads the models.
+  Before a demo, send one photo a few minutes earlier.
+- 4 GiB: highest use measured is 1.7 GB (`docs/image-search.md` §11). 2 vCPU / 4 GiB is one of the
+  CPU/memory pairs Container Apps allows.
+- Azure cuts a request after 240 s. The slowest test page took 104 s; avoid sending huge photos.
+- Every `/read` needs the token; an app with no token set refuses everything.
+
+Get the address and check it:
+
+```powershell
+az containerapp show -g diwan-rg -n diwan-reader --query properties.configuration.ingress.fqdn -o tsv
+curl.exe https://<that address>/health
+```
+
+Checked on 25 Dec 2026 with `inference/check_reader.py --url`: the same scores as the local test
+(14 scans: 97.2% line match, 80.4% words; 4 photo-like pages: 97.5% / 80.5%), all 9 service checks
+pass, 34 s per page on average.
 
 ## 2. API on Render
 
@@ -71,8 +123,8 @@ In the Render dashboard, on the API service:
    `gunicorn config.wsgi:application --workers 2 --threads 4 --timeout 200`
    (gunicorn's default 30 s timeout would cut search by photo; threads keep the rest of the API answering).
 3. Environment:
-   - `INFERENCE_URL` = the Cloud Run address (no `/read` at the end)
-   - `INFERENCE_TOKEN` = the same secret as on Cloud Run
+   - `INFERENCE_URL` = the reader's address, `https://...azurecontainerapps.io` (no `/read` at the end)
+   - `INFERENCE_TOKEN` = the same secret as on the reader
    - `INFERENCE_TIMEOUT` = `180`
    - `CORS_ALLOWED_ORIGINS` = the website's address from step 3 (add it once you have it). While it
      is empty, every site may call the API.

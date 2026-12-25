@@ -76,7 +76,7 @@ python check_reader.py --data "<...>\HTR OCR\corpus\combined_dataset" --out "<..
 After deploying, check the online service with the same pages. Set `$env:INFERENCE_TOKEN` in your own terminal first:
 
 ```powershell
-python check_reader.py --data "<...>\combined_dataset" --out "<...>\reader_checks\<date>-cloud" --url https://diwan-reader-xxxxx-ew.a.run.app
+python check_reader.py --data "<...>\combined_dataset" --out "<...>\reader_checks\<date>-cloud" --url https://diwan-reader.<env>.germanywestcentral.azurecontainerapps.io
 ```
 
 The pages are research data, so keep `--out` outside this repository. The script ends with `READY` or `NOT READY`.

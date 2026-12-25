@@ -1,6 +1,6 @@
 # Deploy the backend on Render: New > Blueprint, then point it at this repository.
 # Hosting (see docs/hosting.md): the API here, on Starter ($7/month, never sleeps);
-# the website on Cloudflare Workers (frontend/wrangler.jsonc); the photo reader on Google Cloud Run.
+# the website on Cloudflare Workers (frontend/wrangler.jsonc); the photo reader on Azure Container Apps.
 services:
   - type: web
     name: diwan-api
@@ -32,7 +32,7 @@ services:
       - key: INFERENCE_TOKEN
         sync: false                  # the same secret as on the reading service
       - key: INFERENCE_TIMEOUT
-        value: "180"                 # the reader on Cloud Run sleeps when unused: waking takes ~30-60 s
+        value: "180"                 # the reader on Azure sleeps when unused: waking takes ~30-60 s
       - key: CORS_ALLOWED_ORIGINS
         sync: false                  # the website's address: https://diwan-web.<subdomain>.workers.dev
 

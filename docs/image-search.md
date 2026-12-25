@@ -245,5 +245,5 @@ AHDQ styles, 2 pages of the unseen book Ashinu_muhjamatan; images up to 2000x285
 | Memory between pages | grows from 0.6 to ~1.0 GB (PyTorch keeps freed memory for reuse), then stays |
 | Time per page | 25–46 s; ahdq_sfm_142 (28 lines) 110 s |
 
-So the reader gets **3 GiB** on Cloud Run (see `docs/hosting.md`). Not yet measured on Linux, nor with
+So the reader gets **4 GiB** on Azure Container Apps (see `docs/hosting.md`; first planned as 3 GiB on Cloud Run). Not yet measured on Linux, nor with
 the new recognition model. The slowest page plus waking up (~35 s) stays under the API's 180 s limit.
