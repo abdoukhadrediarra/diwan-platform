@@ -1,0 +1,83 @@
+{
+  "code": "D04K02",
+  "diwan": 4,
+  "number": 2,
+  "source_file": "D04K02_جَمْسَشٍ.docx",
+  "incipit": "جَمَعْتَ لِي مَا لَمْ يَكُنْ وَلَا يَكُونْ",
+  "title": "جَمْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 4,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "020b4033c88b9d29c17d48aabc7cf2b3ef58c51e94585fc3c7243aa197f28d6c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "جَزَاءٌ مِنْ جَامِعٍ مُمَلِّكٍ سَاقٍ شَاهِدٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "جَمْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "جَمَعْتَ لِي مَا لَمْ يَكُنْ وَلَا يَكُونْ",
+        "لِمُمْكِنٍ يَا مَنْ لَهُ كُنْ فَيَكُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "مَلَّكْتَنِي أَنْتَ الْمَلِيكُ وَالْمَلِكْ",
+        "مَا لَمْ يَكُنْ لِمَلَكٍ أَوْ لِمَلِكْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "سَقَيْتَنِي إِلَى الْجِنَانِ بِمِيَاهْ",
+        "غَيْبِكَ يَا مَنْ قَادَ لِي خَيْرَ حَيَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "شَكَرْتَنِي يَا رَبِّ عِنْدَ جُنْدِكَا",
+        "يَا خَيْرَ جَارٍ قَدْ مَكَثْتُ عِنْدَكَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

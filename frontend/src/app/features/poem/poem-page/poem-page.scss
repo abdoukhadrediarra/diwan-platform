@@ -287,6 +287,13 @@
   min-width: 0;
 }
 
+// Wolofal between 768 and 1100 px: one hemistich per line when they do not fit side by side
+// (set by fitHemistichs in poem-page.ts, after trying the narrower widths of the font)
+.wolofal-stacked .hemistichs,
+.wolofal-stacked .hemistichs.four {
+  grid-template-columns: 1fr;
+}
+
 .h {
   margin: 0;
   text-align: right;

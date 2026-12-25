@@ -5,6 +5,7 @@ Read-only API for the website and the mobile app. Only published poems are visib
     GET /api/v1/diwans/                                   the 7 diwans
     GET /api/v1/diwans/diwan-01/                          one diwan and its published poems
     GET /api/v1/diwans/diwan-01/poems/008/                one poem with all its lines and transcriptions
+    POST /api/v1/search/image/                            the abyat written on a photo (ImageSearchView)
 """
 import logging
 from django.db.models import Count, IntegerField, Prefetch, Q, Sum, Value
@@ -13,6 +14,8 @@ from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from rest_framework.generics import ListAPIView, RetrieveAPIView
+from rest_framework.parsers import MultiPartParser
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -20,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 from ..arabic import normalize_for_search
 from ..models import Diwan, Line, LineTranscription, Poem, Status
+from ..names import diwan_url_slug, poem_url_slug
 from ..search_utils import (
     AUTHOR_KEYWORDS,
     DIWAN_THEMES,
@@ -44,6 +48,56 @@ def robots_txt(request):
     return HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain")
 
 
+def _site_base(request) -> str:
+    """The website's address, for the sitemap: given by the website's server (?base=https://...),
+    else the SITE_URL setting. Only a bare http(s) origin is accepted."""
+    from urllib.parse import urlsplit
+    from django.conf import settings
+
+    for candidate in (request.GET.get("base", ""), getattr(settings, "SITE_URL", "")):
+        parts = urlsplit(candidate.strip())
+        if parts.scheme in ("http", "https") and parts.netloc and not parts.path.strip("/") \
+                and not parts.query and "@" not in parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    return ""
+
+
+def sitemap_xml(request):
+    """Every page search engines should know: home, the diwans, and each published poem, with the
+    date it last changed. Live: a poem published with sync_corpus appears here at once.
+    Served to search engines by the website as /sitemap.xml (see frontend/src/server.ts)."""
+    from xml.sax.saxutils import escape
+
+    base = _site_base(request)
+    if not base:
+        return HttpResponse("missing ?base=https://<website> (or the SITE_URL setting)", status=400,
+                            content_type="text/plain")
+    poems = (Poem.objects.filter(status=Status.PUBLISHED).select_related("diwan")
+             .order_by("diwan__number", "number")
+             .only("slug", "title_latin", "updated_at", "diwan__slug", "diwan__number", "diwan__title_latin"))
+    latest_by_diwan = {}
+    entries = []
+    for poem in poems:
+        entries.append((f"/diwans/{diwan_url_slug(poem.diwan)}/{poem_url_slug(poem)}", poem.updated_at))
+        seen = latest_by_diwan.get(poem.diwan.slug)
+        latest_by_diwan[poem.diwan.slug] = max(seen, poem.updated_at) if seen else poem.updated_at
+    newest = max(latest_by_diwan.values(), default=None)
+    head = [("/", newest), ("/diwans", newest)]
+    for diwan in Diwan.objects.order_by("number").only("slug", "title_latin", "updated_at"):
+        changed = latest_by_diwan.get(diwan.slug)
+        head.append((f"/diwans/{diwan_url_slug(diwan)}", max(changed, diwan.updated_at) if changed else diwan.updated_at))
+
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, changed in head + entries:
+        out.append(f"  <url><loc>{escape(base + path)}</loc>"
+                   + (f"<lastmod>{changed.date().isoformat()}</lastmod>" if changed else "") + "</url>")
+    out.append("</urlset>")
+    response = HttpResponse("\n".join(out) + "\n", content_type="application/xml; charset=utf-8")
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
+
+
 class ApiRootView(APIView):
     """What lives at the root of the server: a short index, so the address is never a dead end."""
 
@@ -59,6 +113,7 @@ class ApiRootView(APIView):
                 "diwan_bundle": base + "diwans/diwan-01/bundle/",
                 "one_poem": base + "diwans/diwan-01/poems/008/",
                 "search": base + "search/?q=",
+                "search_by_photo": base + "search/image/  (POST, field image)",
             },
             "admin": request.build_absolute_uri('/admin/'),
         })
@@ -436,3 +491,44 @@ class SearchView(APIView):
         })
 
 
+
+
+class ImageSearchThrottle(AnonRateThrottle):
+    scope = "image_search"
+
+
+class ImageSearchView(APIView):
+    """
+    POST /api/v1/search/image/      multipart/form-data, field "image" (JPEG, PNG or WebP),
+                                    optional field "page_type": auto (default), booklet or manuscript
+
+    Finds the abyat written on a photo: every line found on it, with its outline, what was read,
+    and the hemistich / bayt / prose of the corpus it matches. See docs/image-search.md.
+    The photo is not stored.
+    """
+    authentication_classes = []          # anonymous: no session, so no CSRF token needed
+    parser_classes = [MultiPartParser]
+    throttle_classes = [ImageSearchThrottle]
+
+    def post(self, request):
+        from django.conf import settings
+        from ..image_search import PhotoError, ReadingServiceError, search_photo
+
+        upload = request.FILES.get("image")
+        if upload is None:
+            return Response({"error": "Envoyez une photo dans le champ « image »."}, status=400)
+        if upload.size > settings.IMAGE_SEARCH_MAX_MB * 1024 * 1024:
+            return Response({"error": f"Photo trop lourde (maximum {settings.IMAGE_SEARCH_MAX_MB:g} Mo)."}, status=413)
+        if not settings.INFERENCE_URL:
+            return Response({"error": "La recherche par photo n'est pas encore disponible."}, status=503)
+        page_type = request.data.get("page_type") or "auto"
+        if page_type not in ("auto", "booklet", "manuscript"):
+            return Response({"error": "page_type : auto, booklet ou manuscript."}, status=400)
+        try:
+            return Response(search_photo(upload.read(), page_type))
+        except PhotoError as exc:
+            return Response({"error": str(exc)}, status=400)
+        except ReadingServiceError:
+            logger.exception("search by photo: reading service failed")
+            return Response({"error": "La lecture de la photo n'a pas abouti. Réessayez dans un instant."},
+                            status=503)

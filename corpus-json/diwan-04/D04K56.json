@@ -1,0 +1,181 @@
+{
+  "code": "D04K56",
+  "diwan": 4,
+  "number": 56,
+  "source_file": "D04K56_صَفَرُ بَمْسَشٍ حُجَّةٌ.docx",
+  "incipit": "صَلَّى وَسَلَّمَ بِلَا انْتِهَاءِ",
+  "title": "صَفَرُ بَمْسَشٍ حُجَّةٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "831e8ef84ba5576eb3e15d748e4d74131744b54087ec86f6d7243e6925f05d8e",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا لِيَجْزِيَ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ مِنْ فَضْلِهِ إِنَّهُ لَا يُحِبُّ الْكَافِرِينَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "صَفَرُ بَمْسَشٍ حُجَّةٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "صَلَّى وَسَلَّمَ بِلَا انْتِهَاءِ",
+        "عَلَى نَبِيءِ اللهِ ذِي اللُّهَاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "فَتَحَ لِي فَتْحًا هَدَانِي رَبُّنَا",
+        "فِي ذِكْرِهِ وَخَمْسِهِ وَفِي الْبِنَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَفَعْتُ أَقْلَامِي مَعَ الْمِدَادِ",
+        "للهِ وَالرَّسُولِ ذَا أَمْدَادِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "بَارَكَ لِي فِي عُمُرِي اللهُ الْكَرِيمْ",
+        "وَقَادَ لِي سَعَادَةً لَيْسَتْ تَرِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَدَّ إِلَيَّ اللهُ فَضْلَهُ الْعَظِيمْ",
+        "وَلِفُؤَادِي نَزَعَ الدُّرَّ النَّظِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "سَقَانِيَ الْبَاقِي بِلَا إِحْوَاجِ",
+        "لِغَيْرِهِ قَبْلُ لَدَى الْأَمْوَاجِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شَرَحَ لِي صَدْرِي لَدَى رُجُوعِي",
+        "لِبَلَدِي وَصَانَنِي عَنْ جُوعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "حَاوَلْتُ شُكْرَهُ لَدَى تُرَابِي",
+        "بَعْدَ الْمُقَاسَاةِ لَدَى اغْتِرَابِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "جَزَاءُ رَبِّيَ الَّذِي لَهُ الْمَصِيرْ",
+        "لِي قَادَ عِلْمًا نَافِعًا مَعَ النُّصُورْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "جَزَاءُ ذِي الْجَلَالِ وَالْإِكْرَامِ",
+        "نَفَى عِدَايَ قَادَ لِي مَرَامِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "هَرَبَتِ الْأَعْدَاءُ طُرًّا لِسِوَى",
+        "مَضَرَّتِي وَكُلُّهُمْ خَابَ سَوَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "تَسْلِيمُ رَبِّيَ بِلَا انْتِهَاءِ",
+        "مَعَ صَلَاتِهِ عَلَى الْبَهَاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَلَى مَنْ خَالَفَ النَّاظِمَ فِي الْحَالِ وَالْمَآلِ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

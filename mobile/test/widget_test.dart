@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -371,6 +372,86 @@ void main() {
         expect(find.text('wa qada li bil fadli khayra sifri'), findsOneWidget);
       }
     }
+  });
+
+  testWidgets('Wolofal v8: a long hemistich takes a narrower width before shrinking, without overflow', (tester) async {
+    // the real v8 fonts, so the widths are measured as on a phone (widget tests use a test font otherwise)
+    const files = {
+      'Wolofal': 'wolofal-128.ttf',
+      'Wolofal144': 'wolofal-144.ttf',
+      'Wolofal160': 'wolofal-160.ttf',
+      'Wolofal176': 'wolofal-176.ttf',
+      'Wolofal192': 'wolofal-192.ttf',
+    };
+    await tester.runAsync(() async {
+      for (final entry in files.entries) {
+        final bytes = File('assets/fonts/${entry.value}').readAsBytesSync();
+        await (FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100)); // the "system fonts changed" message
+    });
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle(); // and the frame it schedules
+
+    const text = 'سَبَّحْتُ لِلَّهِ بِغَيْرِ كُفْرِ عَزْمًا وَشُكْرًا لِلْعَلِيِّ الْبَرِّ';
+    const style = TextStyle(fontFamily: 'Wolofal', fontSize: 24);
+    double widthIn(String family) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style.copyWith(fontFamily: family)),
+        textDirection: TextDirection.rtl,
+        maxLines: 1,
+      )..layout();
+      return painter.width;
+    }
+
+    // each width of the series is narrower than the one before
+    final widths = BaytView.wolofalWidths.map(widthIn).toList();
+    for (var i = 1; i < widths.length; i++) {
+      expect(widths[i], lessThan(widths[i - 1]), reason: '${BaytView.wolofalWidths[i]} narrower');
+    }
+    // room for 160 but not for 144: 160 is chosen; room for nothing: null (FittedBox then shrinks)
+    final room = (widths[1] + widths[2]) / 2;
+    expect(BaytView.fitWolofalFamily(text, style, room, TextScaler.noScaling), 'Wolofal160');
+    expect(BaytView.fitWolofalFamily(text, style, widths[0] + 1, TextScaler.noScaling), 'Wolofal');
+    expect(BaytView.fitWolofalFamily(text, style, widths.last - 1, TextScaler.noScaling), isNull);
+
+    // the whole bayt in Wolofal: no overflow at any width or text size
+    final prefs = await SharedPreferences.getInstance();
+    final settings = await AppSettings.load(prefs);
+    await settings.setScript(ArabicScript.wolofal);
+    const line = PoemLine(
+      position: 1,
+      section: 'matn',
+      kind: 'bayt',
+      baytNumber: 12,
+      hemistichs: [text, 'وَقَادَ لِي بِالْفَضْلِ خَيْرَ سِفْرِ فَتْحًا مُبِينًا بِالْهُدَى وَالْخَيْرِ'],
+      transcription: {},
+    );
+    for (final width in [320.0, 360.0, 900.0]) {
+      for (var level = 1; level <= 5; level++) {
+        await settings.setFontSizeLevel(level);
+        await tester.pumpWidget(
+          SettingsScope(
+            settings: settings,
+            child: MaterialApp(
+              theme: buildDiwanTheme(ReaderTheme.light),
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: Center(
+                    child: SizedBox(
+                      width: width,
+                      child: const BaytView(line: line, highlightInitial: true, showTranscription: false),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull, reason: 'No overflow at width=$width level=$level');
+      }
+    }
+    await tester.pumpAndSettle();
   });
 
   test('HijriDate and dailySeed compute deterministic dates', () {

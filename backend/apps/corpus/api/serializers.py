@@ -2,22 +2,33 @@ from django.urls import reverse
 from rest_framework import serializers
 
 from ..models import Diwan, Line, Poem
+from ..names import diwan_url_slug, poem_url_slug
 
 
 class DiwanSummarySerializer(serializers.ModelSerializer):
     poem_count = serializers.IntegerField(read_only=True)        # published poems (annotated in the view)
     published_abyat = serializers.IntegerField(read_only=True)
+    url_slug = serializers.SerializerMethodField()               # "diwan-01-diwan-al-qouraniyya": the website address
 
     class Meta:
         model = Diwan
-        fields = ["number", "slug", "title", "poem_count", "published_abyat",
+        fields = ["number", "slug", "url_slug", "title", "title_latin", "poem_count", "published_abyat",
                   "corpus_abyat", "corpus_hemistichs", "corpus_words"]
+
+    def get_url_slug(self, diwan) -> str:
+        return diwan_url_slug(diwan)
 
 
 class PoemSummarySerializer(serializers.ModelSerializer):
+    url_slug = serializers.SerializerMethodField()               # "008-aouzou-billahi-...": the website address
+
     class Meta:
         model = Poem
-        fields = ["code", "number", "slug", "title", "title_source", "is_acrostic", "bayt_count", "hemistichs_per_bayt"]
+        fields = ["code", "number", "slug", "url_slug", "title", "title_latin", "title_source", "is_acrostic",
+                  "bayt_count", "hemistichs_per_bayt"]
+
+    def get_url_slug(self, poem) -> str:
+        return poem_url_slug(poem)
 
 
 class DiwanDetailSerializer(DiwanSummarySerializer):
@@ -39,9 +50,14 @@ class LineSerializer(serializers.ModelSerializer):
 
 
 class DiwanRefSerializer(serializers.ModelSerializer):
+    url_slug = serializers.SerializerMethodField()
+
     class Meta:
         model = Diwan
-        fields = ["number", "slug", "title"]
+        fields = ["number", "slug", "url_slug", "title", "title_latin"]
+
+    def get_url_slug(self, diwan) -> str:
+        return diwan_url_slug(diwan)
 
 
 class PoemDetailSerializer(serializers.ModelSerializer):
@@ -50,11 +66,15 @@ class PoemDetailSerializer(serializers.ModelSerializer):
     previous = serializers.SerializerMethodField()
     next = serializers.SerializerMethodField()
     downloads = serializers.SerializerMethodField()
+    url_slug = serializers.SerializerMethodField()
 
     class Meta:
         model = Poem
-        fields = ["code", "number", "slug", "title", "title_source", "is_acrostic", "acrostic_match", "incipit",
+        fields = ["code", "number", "slug", "url_slug", "title", "title_latin", "title_source", "is_acrostic", "acrostic_match", "incipit",
                   "bayt_count", "hemistichs_per_bayt", "diwan", "lines", "previous", "next", "downloads"]
+
+    def get_url_slug(self, poem) -> str:
+        return poem_url_slug(poem)
 
     def get_downloads(self, poem) -> dict:
         """Ready-made addresses of the PDF versions of this poem."""
@@ -72,8 +92,9 @@ class PoemDetailSerializer(serializers.ModelSerializer):
         siblings = Poem.objects.filter(diwan=poem.diwan, status="published")
         siblings = siblings.filter(number__lt=poem.number).order_by("-number") if before \
             else siblings.filter(number__gt=poem.number).order_by("number")
-        other = siblings.only("slug", "title", "number").first()
-        return {"slug": other.slug, "title": other.title, "number": other.number} if other else None
+        other = siblings.only("slug", "title", "title_latin", "number").first()
+        return {"slug": other.slug, "url_slug": poem_url_slug(other), "title": other.title,
+                "title_latin": other.title_latin, "number": other.number} if other else None
 
     def get_previous(self, poem):
         return self._neighbour(poem, before=True)

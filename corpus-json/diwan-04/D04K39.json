@@ -1,0 +1,171 @@
+{
+  "code": "D04K39",
+  "diwan": 4,
+  "number": 39,
+  "source_file": "D04K39_مُحَرَّمٌ مُحَرَّمٌ لَهُ.docx",
+  "incipit": "مُحَمَّدٌ صَلَّى عَلَيْهِ الْأَحَدُ",
+  "title": "مُحَرَّمٌ مُحَرَّمٌ لَهُ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "1e12b750d37b588b73849c4a2a63fe2a250f271b41e2acb2d0f7284562770502",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى مَنْ مَدَحْتَهُ بِقَوْلِكَ وَإِنَّكَ لَعَلَى خُلُقٍ عَظِيمٍ سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَبَشِّرْهُ فِي مُحَرَّمٍ فِي كُلِّ سَنَةٍ بِهَذِهِ الْأَبْيَاتِ آمِينْ يَا رَبَّ الْعَالَمِينَ وَبِغَيْرِهَا مِنْ جَمِيعِ مَا مَدَحَهُ بِهِ قَائِلُ الْأَبْيَاتِ وَاجْعَلْهَا مَرْضِيَّةً"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُحَرَّمٌ مُحَرَّمٌ لَهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ الْأَحَدُ",
+        "مُسَلِّمًا زَيْنُ الَّذِينَ وَحَّدُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "حِبَاءَهُ عَظَّمَهُ الْمُوَحَّدُ",
+        "الْمَالِكُ الْمُكَرِّمُ الْمُلْتَحَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَفَعَهُ الْبَاقِي عَلَى مَنْ مَجَّدُوا",
+        "هُوَ النَّبِيُّ وَالرَّسُولُ الْأَمْجَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَضِيَ عَنْ صِحَابِهِ الْمُمَجَّدُ",
+        "فَمَنْ يُحَاوِلْ مِثْلَهُمْ لَا يَجِدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مِثَالَهُمْ لَمْ يَخْلُقِ الْمُنْفَرِدُ",
+        "فِي خَلْقِهِ وَأَبَدًا لَا يَرِدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مَلَّكْتُ خَيْرَ الْخَلْقِ بِشْرًا يَخْلُدُ",
+        "خُلُودَ فَضْلِهِ وَطَابَ الْخَلَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "حِبَاءَهُ فِيهِ الرِّضَى وَالرَّشَدُ",
+        "نِعْمَ الْخَلِيلُ وَالْحَبِيبُ الْمُرْشِدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَضِيتُ عَنْهُ وَمُنَاهُ أَقْصِدُ",
+        "وَفِي بَسَاتِينِي رِضَاهُ أَحْصِدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "رَبِحْتُ فِي خِدَمِ مَنْ يَنْفَرِدُ",
+        "بِمَا بِهِ قَدْ خَصَّهُ الْمُنْفَرِدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "مُحَمَّدٌ بَابُ الْهُدَى وَالسُّؤْدَدُ",
+        "عَنِّي بِهِ امَّحَى وَلَا يَنْحُو دَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لِلْمُنْتَقَى انْقَادَ ثَنَاءٌ جَيِّدُ",
+        "فِي سُورَةِ الْقَلَمِ نِعْمَ السَّيِّدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "هُوَ الَّذِي قَالَ الْإِلَهُ الْأَحَدُ",
+        "مُخَاطِبًا لَهُ لَدَى مَنْ وَحَّدُوا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

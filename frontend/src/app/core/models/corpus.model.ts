@@ -3,6 +3,8 @@ export interface DiwanStats {
   number: number;
   /** Arabic title. */
   title: string;
+  /** Latin name (same as backend/apps/corpus/names.py DIWAN_LATIN): used in addresses and page titles. */
+  latin: string;
   abyat: number;
   hemistichs: number;
   words: number;

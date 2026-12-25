@@ -1,0 +1,74 @@
+"""python manage.py test apps.corpus.tests.test_image_match   (needs no database)"""
+from django.test import SimpleTestCase
+
+from apps.corpus.image_match import MemoryIndex, entries_of_bayt, entries_of_line, match_page, poems_of
+
+POEM_A = [  # D09K01, five abyat
+    ("حَمِدْتُ رَبِّي خَالِقَ الْأَكْوَانِ", "مُنَزِّلَ الْفُرْقَانِ وَالْبَيَانِ"),
+    ("ثُمَّ صَلَاتُهُ عَلَى الْمُخْتَارِ", "مُحَمَّدٍ وَآلِهِ الْأَطْهَارِ"),
+    ("وَبَعْدُ فَالْعِلْمُ سِرَاجُ الْقَلْبِ", "يَهْدِي إِلَى طَرِيقِ قُرْبِ الرَّبِّ"),
+    ("فَاطْلُبْهُ بِالْجِدِّ وَبِالتَّوَاضُعِ", "وَاتْرُكْ سَبِيلَ الْكِبْرِ وَالتَّنَازُعِ"),
+    ("وَاعْمَلْ بِهِ تَنْجُ مِنَ الْعَذَابِ", "وَتَلْقَ رَبَّكَ بِلَا ارْتِيَابِ"),
+]
+POEM_B = [  # D09K02, two abyat
+    ("يَا سَائِلًا عَنْ طَيْبَةَ الْغَرَّاءِ", "هِيَ الَّتِي فَاقَتْ عَلَى الْأَرْجَاءِ"),
+    ("سَكَنَهَا خَيْرُ الْوَرَى الْمُشَفَّعُ", "فَنُورُهَا فِي كُلِّ قُطْرٍ يَسْطَعُ"),
+]
+
+
+def index():
+    entries = []
+    for code, poem in (("D09K01", POEM_A), ("D09K02", POEM_B)):
+        for n, (sadr, ajz) in enumerate(poem, 1):
+            entries += entries_of_bayt(code, n, [sadr, ajz], 2)
+    return MemoryIndex(entries)
+
+
+class EntriesTest(SimpleTestCase):
+    def test_hemistichs_and_whole_bayt(self):
+        es = entries_of_bayt("D09K01", 3, list(POEM_A[2]), 2)
+        self.assertEqual([e.hemistich for e in es], [0, 1, None])
+        self.assertEqual([(e.start, e.end) for e in es], [(24, 24), (25, 25), (24, 25)])
+        self.assertNotIn("\u064e", es[0].plain)          # no tashkeel in the compared text
+
+
+class MatchPageTest(SimpleTestCase):
+    def setUp(self):
+        self.idx = index()
+
+    def test_clean_page_in_order(self):
+        reads = [h for bayt in POEM_A[1:4] for h in bayt]
+        matches, vote = match_page(reads, self.idx)
+        got = [(m.entry.poem, m.entry.bayt_number, m.entry.hemistich) for m in matches]
+        self.assertEqual(got, [("D09K01", 2, 0), ("D09K01", 2, 1), ("D09K01", 3, 0),
+                               ("D09K01", 3, 1), ("D09K01", 4, 0), ("D09K01", 4, 1)])
+        self.assertEqual(max(vote, key=vote.get), "D09K01")
+
+    def test_whole_bayt_on_one_line(self):
+        matches, _ = match_page([" ".join(POEM_A[0]), " ".join(POEM_A[1])], self.idx)
+        self.assertEqual([(m.entry.bayt_number, m.entry.hemistich) for m in matches], [(1, None), (2, None)])
+
+    def test_bad_reading_with_letters_lost(self):
+        # what a model may read: letters dropped and confused, no tashkeel
+        reads = ["حمدت ربي خالق الاكوان", "منزل الفرقان والبيان", "ثم صلانه علي المختار", "محمد واله الاطهار"]
+        reads[2] = "ثم صلا عل لمخنار"
+        matches, _ = match_page(reads, self.idx)
+        self.assertEqual((matches[2].entry.bayt_number, matches[2].entry.hemistich), (2, 0))
+
+    def test_prose_line_matches_its_prose_not_a_bayt(self):
+        idx = MemoryIndex(self.idx.entries + entries_of_line(
+            "D09K01", 0, "prose", None, ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"]))
+        matches, _ = match_page(["وصلي الله علي سيدنا محمد واله", "حمدت ربي خالق الاكوان"], idx)
+        self.assertEqual((matches[0].entry.kind, matches[0].entry.position), ("prose", 0))
+        self.assertEqual(matches[1].entry.bayt_number, 1)
+
+    def test_text_outside_the_corpus_is_not_matched(self):
+        matches, _ = match_page(["كتبه الفقير الى ربه في شهر رمضان", "حمدت ربي خالق الاكوان"], self.idx)
+        self.assertIsNone(matches[0])
+        self.assertIsNotNone(matches[1])
+
+    def test_page_with_end_of_one_poem_and_start_of_next(self):
+        reads = list(POEM_A[4]) + list(POEM_B[0])
+        matches, _ = match_page(reads, self.idx)
+        self.assertEqual([m.entry.poem for m in matches], ["D09K01", "D09K01", "D09K02", "D09K02"])
+        self.assertEqual([p["code"] for p in poems_of(matches)], ["D09K01", "D09K02"])

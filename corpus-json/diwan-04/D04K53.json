@@ -1,0 +1,181 @@
+{
+  "code": "D04K53",
+  "diwan": 4,
+  "number": 53,
+  "source_file": "D04K53_صَفَرُ جَيْسَشٍ جُنَّةٌ.docx",
+  "incipit": "صَفَّيْتَ يَا بَاقِي حَيَاتِي لِلْجِنَانْ",
+  "title": "صَفَرُ جَيْسَشٍ جُنَّةٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "bbca8d38ba122a7f436f62f77178e6e930f4ce085563390be1fa02abd3ce5d20",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ وَمِنْ تَوَجُّهِ غَيْرِ رِضَى اللهِ تَبَارَكَ وَتَعَالَى إِلَى شَيْءٍ مِنْ عَقَائِدِي وَأَقْوَالِي وَأَفْعَالِي وَأَخْلَاقِي وَإِلَى شَيْءٍ مِنْ كُلِّيَّتِي وَقَدْ أَعَاذَنِي اللهُ تَبَارَكَ وَتَعَالَى مِنَ الْجَمِيعِ نِعْمَ الْقَرِيبُ الْمُجِيبُ السَّمِيعُ نِعْمَ رَبِّي اللهُ الْبَدِيعُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "صَفَرُ جَيْسَشٍ جُنَّةٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "صَفَّيْتَ يَا بَاقِي حَيَاتِي لِلْجِنَانْ",
+        "طَيَّبْتَ عُمْرِيَ أَطَبْتَ لِي الْجَنَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "فَجَأْتَنِي فِي بَمْسَشٍ بِمَا مَحَا",
+        "أَذَى عَدُوٍّ مَاكِرٍ قَدْ جَمَحَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَدَدْتَ مَا قَصَدَهُ إِلَيْهِ",
+        "وَكُلُّ مَنْ أَعَانَهُ عَلَيْهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "جَمَحَ مَاكِرًا وَرُدَّ مَا أَرَادْ",
+        "لَهُ بِمَنْ وَالَى وَمَا نَالَ الْمُرَادْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "يَقِينِيَ الْيَقِينُ كَوْنُ الْجُنْدِ",
+        "مَعِي لَدَى الْبَحْرِ وَرَبِّي عِنْدِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "سَعَادَتِي قَدْ كُتِبَتْ فِي الْأَزَلِ",
+        "فَمَنْ يَرُمْ مَضَرَّتِي يَنْعَزِلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شُكْرُ إِلَهِي حَانَ فِي تُرَابِي",
+        "بَعْدَ جَمِيلِ الصَّبْرِ فِي اغْتِرَابِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "جَزَاءُ رَبِّي قَدْ مَحَا فِي بَمْسَشِ",
+        "مَضَرَّةَ الْأَعْدَاءِ عَامَ جَيْسَشِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "نَفَى قُلَاتِي وَنَفَى حُسَّادِي",
+        "مَنْ صَانَ مَا بِعْتُ عَنِ الْكَسَادِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "نَفَعَنِي النَّافِعُ بِالْأَثْمَانِ",
+        "لِي طَابَتِ الْحَيَاةُ كَالْأَزْمَانِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "هَاجَتْ قَصَائِدِيَ قَلْبَ كُلِّ مَنْ",
+        "لَهُ سَعَادَةٌ وَلِي انْقَادَ الْأَمَنْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "تُرْسِي عَنِ الْأَكْدَارِ لِلْجِنَانِ",
+        "صَفَاءُ عُمْرِي وَضِيَا جَنَانِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَنِ النَّاظِمِ الْقَائِلِ فِي ذَلِكَ الشَّهْرِ حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

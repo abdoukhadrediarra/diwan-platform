@@ -1,0 +1,181 @@
+{
+  "code": "D04K28",
+  "diwan": 4,
+  "number": 28,
+  "source_file": "D04K28_هَذَا جَزَاءُ جَيْسَشٍ.docx",
+  "incipit": "هِبَاتُ ذِي الْجَمَالِ عَامَ جَمْسَشِ",
+  "title": "هَذَا جَزَاءُ جَيْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "19410a8425a0326744b51f58481e20bf6170d755eb6a4b2c0acf9a5c73747083",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ صَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا إِنَّ هَذَا لَهُوَ الْقَصَصُ الْحَقُّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "هَذَا جَزَاءُ جَيْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "هِبَاتُ ذِي الْجَمَالِ عَامَ جَمْسَشِ",
+        "قَدْ أَذْهَبَتْ ضَرَرَ عَامِ جَيْسَشِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "اللهُ ذُو الْجَلَالِ وَالْإِكْرَامِ",
+        "دَعَّ عِدَايَ قَادَ لِي مَرَامِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "ذُلُّ الَّذِي فِي جَيْسَشٍ قَدْ عَادَى",
+        "أَدَامَهُ مَنْ رَدَّ لِي الْمَعَادَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "إِنَّ الَّذِي فِي جَيْسَشٍ قَدْ أَخْرَجَا",
+        "لَاقَى بَلَاءً وَيُلَاقِي الْحَرَجَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "جَزَاءُ مَنْ فِي جَيْسَشٍ قَدْ مَكَرَا",
+        "سَطْوُ نَكِيرٍ وَيُلَاقِي مُنْكَرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "زِنْتُ مَكَاتِيبَ تَدُومُ مُخْزِيَهْ",
+        "كُلَّ مُعَادٍ وَتَدُومُ مُبْكِيَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِنَّ الَّذِي فِي جَيْسَشٍ لِي وَجَّهَا",
+        "جُيُوشَهُ إِلَى لَظَى تَوَجَّهَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "آيَاتُ رَبِّيَ كَفَتْنِي كُلَّ مَنْ",
+        "وَجَّهَ لِي الْعِدَى كَفَتْنِي الظُّلَمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "جَزَاءُ مَنْ جَلَّ عَنِ الْمِثَالِ",
+        "أَوْصَلَ لِي مَا غَابَ عَنْ أَمْثَالِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "يَقُودُنِي جِيمٌ إِلَى الْجِنَانِ",
+        "بِإِذْنِ مَنْ طَيَّبَ لِي جَنَانِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "سَقَانِيَ الْمُغْنِي إِلَى الْجَنَّاتِ",
+        "وَقَادَنِي الْكِتَابُ بِالْمِنَّاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "شَكَرْتُ ذَا الْجَمَالِ عَامَ جَمْسَشِ",
+        "وَقَادَ لِي مِنْهُ أُجُورَ جَيْسَشِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

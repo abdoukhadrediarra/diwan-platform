@@ -1,0 +1,126 @@
+{
+  "code": "D04K08",
+  "diwan": 4,
+  "number": 8,
+  "source_file": "D04K08_عَامَ طَلْسَشٍ.docx",
+  "incipit": "عَلَّمَنِي الْخَبِيرُ وَالْعَلِيمُ",
+  "title": "عَامَ طَلْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 7,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "79069a98c02b074603beb2be1e4f91083e05ea0bff9a688c94659f4e2e9c2504",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا كَمَا جَعَلَ بِجَاهِهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ وَبَارَكَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَامَ طَلْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "عَلَّمَنِي الْخَبِيرُ وَالْعَلِيمُ",
+        "تَعْلِيمَ مَنْ تَعْلِيمُهُ التَّعْلِيمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "إِلَى سِوَانَا زَحْزَحَ الشَّيْطَانَا",
+        "وَطَيَّبَ الْمَمَرَّ وَالأَوْطَانَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَحَا تَوَجُّهَ الأَذَى وَالْكَدَرِ",
+        "مُجْرِي بِمَا يَسُرُّ قَلْبِي الْقَدَرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "طَافَ لِغَيْرِ جِهَتِي اللَّعِينُ",
+        "أَيَّسَهُ مِنْ ضَرَرِي الْمُعِينُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "لِعُمُرِي إِدَامَةُ الشُّكُورِ",
+        "وَانْقَادَ لِي الأَمْنُ مِنَ الشَّكُورِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "سَأَلْتُهُ كَوْنَ جَمِيعِ الْحَرَكَاتْ",
+        "وَالسَّكَنَاتِ شُكْرَهُ بِبَرَكَاتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شَكَرَهُ كُلِّيَ لَكِنْ قَدْ عَجَزْ",
+        "عَنْ شُكْرِهِ وَوَعْدَهُ لِيَ نَجَزْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَامَ حُصُولِ مَا قِيلَ فِي أَوَائِلِهِ بِلَا شَكٍّ وَلَا تَرَدُّدٍ عِنْدَهُ تَعَالَى وَعِنْدَهُ عَلَيْهِ سَلَامَاهُ أَبَدًا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -2,11 +2,11 @@ import { Component, OnInit, computed, effect, inject, signal } from '@angular/co
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 import { SearchResponse, SearchResultItem, SearchService } from '../../core/services/search.service';
 import { OfflineCacheService } from '../../core/services/offline-cache.service';
 import { SearchHistoryService } from '../../core/services/search-history.service';
 import { LanguageService } from '../../core/services/language.service';
+import { SeoService } from '../../core/services/seo.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { Breadcrumb } from '../../shared/breadcrumb/breadcrumb';
 
@@ -46,9 +46,14 @@ export class SearchPage implements OnInit {
   });
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(SeoService);
     effect(() => {
-      title.setTitle(`${this.lang.t('search.title')} | Diwan`);
+      seo.set({
+        title: `${this.lang.t('search.title')} | Diwan`,
+        description: this.lang.t('meta.description'),
+        path: '/recherche',
+        index: false,
+      }, this.lang.language());
     });
   }
 

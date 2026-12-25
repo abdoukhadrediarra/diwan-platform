@@ -33,9 +33,21 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
-    - family: Wolofal
+    - family: Wolofal            # v8: normal width; 144..192 are the same design, more condensed
       fonts:
-        - asset: assets/fonts/wolofal-regular.ttf
+        - asset: assets/fonts/wolofal-128.ttf
+    - family: Wolofal144
+      fonts:
+        - asset: assets/fonts/wolofal-144.ttf
+    - family: Wolofal160
+      fonts:
+        - asset: assets/fonts/wolofal-160.ttf
+    - family: Wolofal176
+      fonts:
+        - asset: assets/fonts/wolofal-176.ttf
+    - family: Wolofal192
+      fonts:
+        - asset: assets/fonts/wolofal-192.ttf
     - family: SourceSans3
       fonts:
         - asset: assets/fonts/SourceSans3-Regular.ttf

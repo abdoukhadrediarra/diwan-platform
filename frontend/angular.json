@@ -90,6 +90,22 @@
               "define": {
                 "NG_API_BASE_URL": "\"\""
               }
+            },
+            "cloudflare": {
+              "ssr": {
+                "entry": "src/server.worker.ts",
+                "experimentalPlatform": "neutral"
+              },
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                },
+                {
+                  "glob": "_headers",
+                  "input": "cloudflare"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

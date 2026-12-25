@@ -1,0 +1,126 @@
+{
+  "code": "D04K06",
+  "diwan": 4,
+  "number": 6,
+  "source_file": "D04K06_عَامَ دَكْسَشٍ.docx",
+  "incipit": "عَدَمُ تَوْجِيهِ الأَذَى لِي لِلْجِنَانْ",
+  "title": "عَامَ دَكْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 7,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "dde5cfba422a3a80102fc836f705eeec4270c1815b38525909579a90292ecd16",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "عَامَ دَكْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "عَدَمُ تَوْجِيهِ الأَذَى لِي لِلْجِنَانْ",
+        "مِنْ قَبْلِ دَكْسَشٍ أَطَابَ لِي الْجَنَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "اللهُ رَبِّي وَالنَّبِي مُحَمَّدُ",
+        "وَسِيلَتِي إِلَيْهِ نِعْمَ الصَّمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مُحَمَّدٌ وَسِيلَتِي وَجُنَّتِي",
+        "عَنْ كُلِّ خَوْفٍ وَأَذًى وَجَنَّتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "دَفَعَ رَبِّيَ بِهِ لِغَيْرِي",
+        "مَكَارِهًا نَحَتْ وَصَفَّى خَيْرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "كِتَابُ رَبِّيَ خَلِيلِي وَالْحَبِيبْ",
+        "لِي فِيهِ سِرٌّ غَابَ عَنْ كُلِّ لَبِيبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "سَلَامُ مَنْ يَفْعَلُ مَا يَشَاءُ",
+        "عَلَى الَّذِي مِنْهُ بِهِ أَشَاءُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شِئْتُ الَّذِي شَاءَ الإِلَهُ وَالإِلَهْ",
+        "يَشَاءُ مَا شِئْتُ بِلَا ضُرٍّ وَلَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَاجْعَلْ هَذِهِ الأَبْيَاتَ أَحَبَّ إِلَيْكَ مِنْ كُلِّ مَا ذُكِرْتَ وَشُكِرْتَ بِهِ مِنَ الأَبْيَاتِ آمِينْ يَا رَبَّ الْعَالَمِينَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَهَبْ لِي هَذِهِ الأَبْيَاتِ حَتَّى أَدْخُلَ الْجَنَّةَ الَّتِي وُعِدَ الْمُتَّقُونَ بِهَا بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

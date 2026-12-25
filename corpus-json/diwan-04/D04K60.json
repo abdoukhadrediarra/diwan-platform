@@ -1,0 +1,149 @@
+{
+  "code": "D04K60",
+  "diwan": 4,
+  "number": 60,
+  "source_file": "D04K60_رَبِيعُ الْأَوَّلِ.docx",
+  "incipit": "رَبِحْتُ فِي مَدْحِ النَّبِي مُحَمَّدِ",
+  "title": "رَبِيعُ الْأَوَّلِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 10,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "b000aabbf43855bcf2f9e72731b58781cbcc6bc6dff36c49c81bb553fbd313cd",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ كَمَا جَعَلَ مَوْلِدَهُ فِي الشَّهْرِ الْمُبَارَكِ الْمُنَوَّرِ الْمُنَوِّرِ الْوَاسِعِ الْمُوَسِّعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعُ الْأَوَّلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رَبِحْتُ فِي مَدْحِ النَّبِي مُحَمَّدِ",
+        "رِبْحًا إِلَيَّ قَادَ فَضْلَ الصَّمَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَرَّأَنِي الْبَاقِي مِنَ الْأَمْرَاضِ",
+        "وَلِسِوَايَ سَاقَ ذَا اعْتِرَاضِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَقُودُ لِي حُبُّ الْإِلَهِ وَالرَّسُولْ",
+        "إِلَى الْجِنَانِ وَحَوَيْتُ خَيْرَ سُؤْلْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عَلَيَّ مَنَّ اللهُ بِالْوُصُولِ",
+        "وَجَادَ لِي بِالْكَسْبِ وَالتَّحْصِيلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "إِلَيَّ قَادَ فِي كِتَابَتِي الْخُيُورْ",
+        "مُنْسَلِبَاتٍ لِي وَفُزْتُ بِدُيُورْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لِوَجْهِهِ الْكَرِيمِ كُنْتُ أَكْتُبُ",
+        "وَفِي كِتَابَتِي أَتَتْنِي الْكُتُبُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِلَيَّ وَجَّهَ الْأُجُورَ وَالْجَزَآ",
+        "مُلْهِمُنِي فِيمَا كَتَبْتُ رَجَزَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "وَصَلَ لِي قَطْعًا جَزَاءُ اللهِ",
+        "مُخَلَّدًا بِقَدْرِ ذَاتِ اللهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَصَلَ لِي أَجْرُ رَسُولِ اللهِ",
+        "وَزَحْزَحَ الْعِدَى وَكُلَّ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "لِي انْقَادَ رِضْوَانُ النَّبِي مُحَمَّدِ",
+        "عَلَيْهِ خَيْرُ صَلَوَاتِ الصَّمَدِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

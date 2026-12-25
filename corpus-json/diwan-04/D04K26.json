@@ -1,0 +1,129 @@
+{
+  "code": "D04K26",
+  "diwan": 4,
+  "number": 26,
+  "source_file": "D04K26_هَمْسَشٌ مُنَايَ.docx",
+  "incipit": "هَدَمَ بَاقٍ لَا يَزَالُ هَادِمَا",
+  "title": "هَمْسَشٌ مُنَايَ",
+  "title_source": "bold",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 8,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "c9f1f3e6dee8e1a4e3e944d5d5542c54b9f0aa116ee8592e64bdba9523487a81",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "مِنْ أَنْبَاءِ الْغَيْبِ هَمْسَشٌ مُنَايَ"
+      ],
+      "acrostic_spans": [
+        "هَمْسَشٌ مُنَايَ"
+      ]
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "هَدَمَ بَاقٍ لَا يَزَالُ هَادِمَا",
+        "بِنَآ عَدُوِّي لَا يَزَالُ نَادِمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "مَدَّ لِيَ الْكَرِيمُ فِي عَاشُورَآ",
+        "فَضْلًا عَظِيمًا مِنْهُ جَآ مَحْشُورَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "سَعَادَتِي فِي لَوْحِ ذِي الْعَرْشِ بَدَتْ",
+        "بِلَا امِّحَاءٍ وَحَيَاتِيَ هَدَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "شَكَرَنِي عِنْدَ جَمِيعِ جُنْدِهِ",
+        "مُذْ قَصَدُوا زِيَارَتِي مِنْ عِنْدِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَدَّ لِيَ الْكَرِيمُ عَامَ دَمْسَشِ",
+        "مَا لِلْجِنَانِ قَادَنِي مِنْ هَمْسَشِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "نَفَى عِدَايَ مَنْ هَدَى مَحْيَايَا",
+        "وَلِلْجِنَانِ قَادَ لِي بُغْيَايَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَدْخَلَ فِي كُلِّيَّتِي الْكِتَابَا",
+        "مُغْنٍ لِغَيْرِي زَحْزَحَ الْعِتَابَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "يَقُودُ لِي مَنْ لَا يَزَالُ هَادِمَا",
+        "بِنَآ عَدُوِّي مَا يَقِينِي الصَّادِمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

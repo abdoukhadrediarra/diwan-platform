@@ -1,0 +1,181 @@
+{
+  "code": "D04K63",
+  "diwan": 4,
+  "number": 63,
+  "source_file": "D04K63_رَبِيعُ الْأَوَّلِ لِيَ.docx",
+  "incipit": "رَضِيَ عَنِّيَ رَبِيعُ الْأَوَّلِ",
+  "title": "رَبِيعُ الْأَوَّلِ لِيَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "707b0adc3cee1bc43f6a8e56a453e426e5e67c886dffe03ebc1e77ae3cbae7b3",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعُ الْأَوَّلِ لِيَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رَضِيَ عَنِّيَ رَبِيعُ الْأَوَّلِ",
+        "بِغَيْرِ سُخْطٍ عِنْدَ ذِي الْعَرْشِ الْوَلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَرَّأَنِي مِنْ كُلِّ عَيْبٍ وَمَرَضْ",
+        "وَقَادَنِي إِلَى الْجِنَانِ بِالْغَرَضْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَقُودُ لِي إِلَى دُخُولِيَ الْجِنَانْ",
+        "مَوْلِدُ أَحْمَدَ مُطَيِّبِ الْجَنَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عَدَّنِيَ اللهُ مِنَ اهْلِ بَدْرِ",
+        "بِغَيْرِ مَكْرٍ رَافِعًا لِقَدْرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "إِذَا خَطَطْتُ اهْتَزَّ عَرْشُ اللهِ",
+        "وَسَبَّحَتْ مَلَائِكُ الْإِلَهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لِي انْقَادَ فِي كِتَابَتِي الْخُيُورُ",
+        "تَنُورُ لِي الْأَوْطَانُ وَالدُّيُورُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِلَيَّ قَادَ اللهُ يُمْنَ الْخَطِّ",
+        "وَمَدُّ رَبِّيَ أَرَاحَ مَطِّي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "وَاجَهَنِي تَأْيِيدُ ذِي الْحَيْزُومِ",
+        "مُذْ سَرَّهُ فِي خِدَمِي لُزُومِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَاجَهَنِي نُورُ لِسَانِ الْعَرَبِ",
+        "زَمَنَ غُرْبَتِي لِحُبِّ الْقُرَبِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي وَقْتَ تَعَلُّمِي الْغُيُوبْ",
+        "شَيْءٌ يُؤَدِّي لِلَغًى أَوْ لِعُيُوبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لِسَانِيَ احْتَمَى عَنِ افْتِرَاءِ",
+        "وَكَلْكَلِي وَفُزْتُ بِالْغَرَّاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَقُودُ لِي يُمْنُ رَبِيعِ الْأَوَّلِ",
+        "بِلَا انْتِهَاءٍ فَضْلَ ذِي الْعَرْشِ الْوَلِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

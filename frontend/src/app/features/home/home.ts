@@ -1,7 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 
 import { LanguageService } from '../../core/services/language.service';
+import { SeoService } from '../../core/services/seo.service';
 import { Hero } from './hero/hero';
 import { DailyStrip } from './daily-strip/daily-strip';
 import { Author } from './author/author';
@@ -21,13 +21,27 @@ import { Corpus } from './corpus/corpus';
 })
 export class Home {
   constructor() {
-    const meta = inject(Meta);
-    const title = inject(Title);
+    const seo = inject(SeoService);
     const i18n = inject(LanguageService);
     // the tab's title and the page's description follow the language chosen
     effect(() => {
-      title.setTitle(i18n.t('meta.title'));
-      meta.updateTag({ name: 'description', content: i18n.t('meta.description') });
+      const origin = seo.origin();
+      seo.set({
+        title: i18n.t('meta.title'),
+        description: i18n.t('meta.description'),
+        path: '/',
+        jsonLd: {
+          '@type': 'WebSite',
+          name: 'Diwan',
+          url: origin + '/',
+          inLanguage: ['ar', 'fr', 'en', 'wo'],
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: origin + '/recherche?q={search_term_string}',
+            'query-input': 'required name=search_term_string',
+          },
+        },
+      }, i18n.language());
     });
   }
 }

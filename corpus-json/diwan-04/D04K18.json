@@ -1,0 +1,72 @@
+{
+  "code": "D04K18",
+  "diwan": 4,
+  "number": 18,
+  "source_file": "D04K18_صَفَرْ.docx",
+  "incipit": "صَلَاةُ مَنْ لَيْسَ لَهُ كُفْؤًا أَحَدْ",
+  "title": "صَفَرْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 3,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "b0e4c4412a1b94b49e9099ebc984a906d89ba9930f4059bcf5884367a64f9506",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَلِلْكَاتِبِ لِهَذِهِ الْحُرُوفِ شَاكِرًا لِرَبِّهِ رَاضِيًا عَنْ وَسِيلَتِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "صَفَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "صَلَاةُ مَنْ لَيْسَ لَهُ كُفْؤًا أَحَدْ",
+        "عَلَى نَبِيٍّ ذِي بُرُوعٍ مُلْتَحَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "فَرَّحَ خَطِّيَ شَفِيعَنَا السَّنَدْ",
+        "عَلَيْهِ تَسْلِيمَا مُزَحْزِحِ الْفَنَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رِبْحِيَ حُبُّ حِبِّ رَبِّنَا الْأَحَدْ",
+        "لِوَجْهِ مَنْ لَيْسَ لَهُ كُفْؤًا أَحَدْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

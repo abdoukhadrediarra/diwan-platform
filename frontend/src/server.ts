@@ -47,6 +47,30 @@ app.use('/api', async (req, res, next) => {
 });
 
 /**
+ * For search engines. robots.txt and sitemap.xml are built here (not files in public/) because both need the site's own address.
+ * The sitemap is made by the API from the database, so a newly published poem is in it at once.
+ */
+const siteOrigin = (req: express.Request) =>
+  `${['localhost', '127.0.0.1'].includes(req.hostname) ? req.protocol : 'https'}://${req.get('host')}`;
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(
+    `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /recherche\nDisallow: /favoris\n\nSitemap: ${siteOrigin(req)}/sitemap.xml\n`,
+  );
+});
+
+app.get('/sitemap.xml', async (req, res, next) => {
+  const backendBase = (process.env['API_URL'] || 'https://diwan-platform.onrender.com/api/v1').replace(/\/$/, '');
+  try {
+    const response = await fetch(`${backendBase}/sitemap.xml?base=${encodeURIComponent(siteOrigin(req))}`);
+    res.status(response.status).type('application/xml').set('Cache-Control', 'public, max-age=3600');
+    res.send(await response.text());
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
  * Serve static files from /browser
  */
 app.use(

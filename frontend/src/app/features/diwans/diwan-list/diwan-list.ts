@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -7,6 +7,8 @@ import { Loadable, loadable } from '../../../core/api';
 import { CorpusService } from '../../../core/services/corpus.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { OfflineCacheService } from '../../../core/services/offline-cache.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { diwanUrlSlug } from '../../../core/paths';
 import { DiwanSummary } from '../../../core/models/api.model';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 
@@ -31,7 +33,31 @@ export class DiwanList {
     return this.corpus.diwans().map((d) => ({
       ...d,
       slug: `diwan-${String(d.number).padStart(2, '0')}`,
+      urlSlug: diwanUrlSlug(d.number),   // readable address (core/paths.ts)
       poemCount: counts ? counts.get(d.number) ?? 0 : null,
     }));
   });
+
+  constructor() {
+    const seo = inject(SeoService);
+    effect(() => {
+      const origin = seo.origin();
+      seo.set({
+        title: `${this.i18n.t('diwans.title')} | Diwan`,
+        description: `${this.i18n.t('diwans.intro')} ${this.i18n.t('meta.description')}`,
+        path: '/diwans',
+        jsonLd: {
+          '@type': 'ItemList',
+          name: this.i18n.t('diwans.title'),
+          itemListElement: this.diwans().map((d) => ({
+            '@type': 'ListItem',
+            position: d.number,
+            name: d.title,
+            alternateName: d.latin,
+            url: `${origin}/diwans/${d.urlSlug}`,
+          })),
+        },
+      }, this.i18n.language());
+    });
+  }
 }

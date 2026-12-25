@@ -3,7 +3,7 @@ const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
   '/images/logo.png',
-  '/fonts/wolofal-regular.ttf',
+  '/fonts/wolofal-128.woff2',
 ];
 
 self.addEventListener('install', (event) => {

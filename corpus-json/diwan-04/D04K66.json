@@ -1,0 +1,171 @@
+{
+  "code": "D04K66",
+  "diwan": 4,
+  "number": 66,
+  "source_file": "D04K66_رَبِيعِ الْأَوَّلِ لِي.docx",
+  "incipit": "رَفَعْتُ أَمْدَاحِيَ مُدَّةَ سِنِينْ",
+  "title": "رَبِيعِ الْأَوَّلِ لِي",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "c359834a67e5e3cf5aacdb276b4f4648e88881cf85ab4f1ed3fcfbda8dd29751",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ وَقَدْ أَعَاذَنِي مِنْهُ وَمِمَّا وَالَاهُ بِلَا تَسْلِيطِ شَيْءٍ مِنْهُ عَلَيَّ فِي كُلِّ شَهْرٍ وَفِي كُلِّ يَوْمٍ وَبَانَ ذَلِكَ فِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعِ الْأَوَّلِ لِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رَفَعْتُ أَمْدَاحِيَ مُدَّةَ سِنِينْ",
+        "لِمَنْ بِهِ لِي انْقَادَ أَنْفَعُ الْفُنُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَرَكَةُ الْمُخْتَارِ أَبْدَتْ كَوْنِي",
+        "خَدِيمَهُ وَهُوَ نُورُ الْكَوْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَمْدَحُهُ الْخَدِيمُ بِالْعَادَاتِ",
+        "وَفَازَ فِيهَا بِمُنَى السَّادَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عَلَّمَنِي الْبَدِيعُ أَنَّ الْمُنْتَقَى",
+        "فِي السِّرِّ وَالْجَهْرِ عَلَا ذَوِي التُّقَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "أَحْمَدُنَا الْمُخْتَارُ لَمْ يُضَاهَى",
+        "فِي الْجُودِ وَالْبَأْسِ وَلَنْ يُضَاهَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لِأَحْمَدَ الْمُخْتَارِ سَبْقٌ كُتِبَا",
+        "فِي لَوْحِهِ الْقَلَمُ وَهْوَ انْكَتَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَوَّلُ مَنْ يَقْرَعُ بَابَ الْجَنَّهْ",
+        "أَحْمَدُنَا الْمُخْتَارُ مُحْيِي السُّنَّهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "وَضَحَ أَنَّهُ رَئِيسُ الرُّؤَسَا",
+        "بِهِ عَدُوِّي مَنْ جَنَابِي يَئِسَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "وَجْهُ النَّبِيِّ مُخْجِلٌ بَدْرَ يَدِي",
+        "عَلَيْهِ تَسْلِيمَا مُنِيلِ الْأَفْيَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "لَهُ صَحَابَةٌ مَصَابِيحُ أُسُودْ",
+        "قَدْ زَحْزَحُوا كُلَّ ضَلَالٍ وَحَسُودْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لَمْ يُرِدِ اللهُ نَظِيرَهُ وَلَا",
+        "يُرِيدُهُ وَالْفَضْلُ مَا تَحَوَّلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَبُثُّ فِي سُنَّتِهِ خَطِّي الْفُنُونْ",
+        "كَمَا بَثَثْتُ الْمَدْحَ مُدَّةَ سِنِينْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

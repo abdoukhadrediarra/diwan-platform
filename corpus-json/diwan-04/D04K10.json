@@ -1,0 +1,105 @@
+{
+  "code": "D04K10",
+  "diwan": 4,
+  "number": 10,
+  "source_file": "D04K10_لَسَشٍ لَسَشٌ.docx",
+  "incipit": "لِرَبِّيَ الْبَاقِي الْكَرِيمِ شُكْرِي",
+  "title": "لَسَشٍ لَسَشٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 6,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "60c3d761166d496fb3915f9263665431d865342aa6d5ce42fb48f83ba2b8fdf1",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "لَسَشٍ لَسَشٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "لِرَبِّيَ الْبَاقِي الْكَرِيمِ شُكْرِي",
+        "بِلَا حِسَابٍ وَبِغَيْرِ مَكْرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "سَأُظْهِرُ الشُّكْرَ بِلَا شِكَايَهْ",
+        "ذَا عِصْمَةٍ مِنْ جَالِبِ النِّكَايَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "شَكَرْتُهُ شُكْرَ جَمِيعِ الشَّاكِرِينْ",
+        "بِالْقَلْبِ تَارِكًا لِذِكْرِ النَّافِرِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "لَبَّانِيَ الْجَمِيلُ وَهْوَ سَمَحَا",
+        "بِمَا مَحَا مَا سَاءَ قَلْبِي فَامَّحَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "سَاقَ الَّذِي أَغْنَى يَدِي عَنْ هَاتِ",
+        "مَكَارِهِي إِلَى سِوَى جِهَاتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "شَكَرَهُ كُلِّيَ عَامَ لَسَشِ",
+        "بِمَا لَهُ قَبْلُ جَرَى بِـجَيْسَشِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

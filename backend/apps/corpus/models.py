@@ -35,6 +35,7 @@ class Diwan(models.Model):
     slug = models.SlugField(unique=True)                            # "diwan-01"
     title = models.CharField(max_length=300)                        # with tashkeel, for display
     title_plain = models.CharField(max_length=300, blank=True)      # normalized, for search
+    title_latin = models.CharField(max_length=300, blank=True)      # in Latin letters (names.py), for addresses
     description = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
     # figures of the diwan's complete text (set by `manage.py seed_diwans`), shown even before all poems are online
@@ -65,6 +66,7 @@ class Poem(models.Model):
     title_source = models.CharField(max_length=10, choices=TitleSource.choices, default=TitleSource.FIRST_SADR)
     incipit = models.CharField(max_length=500)                      # first sadr
     title_plain = models.CharField(max_length=500, blank=True)      # normalized name, for search
+    title_latin = models.CharField(max_length=500, blank=True)      # the name's transcription, for addresses and titles
     hemistichs_per_bayt = models.PositiveSmallIntegerField(default=2)  # 2, or 4 (Diwan 2 style)
     rhyme_letter = models.CharField(max_length=4, blank=True)
     meter = models.CharField(max_length=50, blank=True)

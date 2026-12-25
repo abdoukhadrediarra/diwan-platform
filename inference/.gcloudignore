@@ -1,0 +1,10 @@
+# What `gcloud run deploy --source inference` uploads to Cloud Build.
+# Unlike .gitignore, the models ARE sent: the image needs them.
+.gcloudignore
+__pycache__/
+*.pyc
+.dockerignore
+README.md
+models/diwan_blla_clean_best.mlmodel
+# the old reading model (replaced on 24 Dec by diwan_ppocrv6_combined_best.safetensors)
+models/diwan_ppocrv6_best.safetensors
