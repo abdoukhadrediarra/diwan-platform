@@ -48,6 +48,7 @@ import io
 import os
 import threading
 import time
+import unicodedata
 from pathlib import Path
 
 import cv2
@@ -214,7 +215,9 @@ def read_page(img: Image.Image, mode: str = "auto") -> tuple[str, str, list[dict
     best = max(tried, key=lambda n: quality(tried[n]))
     lines = tried[best]
     if is_latin_page(page, lines):
-        return best, "latin", recognize(page, as_segmentation(lines), base_model())
+        # the base model writes accents apart (NFD: "e" + U+0301); joined here for display and search
+        latin = recognize(page, as_segmentation(lines), base_model())
+        return best, "latin", [{**l, "text": unicodedata.normalize("NFC", l["text"])} for l in latin]
     return best, "arabic", lines
 
 
