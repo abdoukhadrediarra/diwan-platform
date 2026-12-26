@@ -17,7 +17,7 @@
     "API_URL": "https://diwan-api.politeplant-b0a7c0b2.germanywestcentral.azurecontainerapps.io/api/v1",
     // replace with the exact address Cloudflare gives (diwan-web.<your-subdomain>.workers.dev),
     // and add your own domain once it is connected, comma-separated
-    "NG_ALLOWED_HOSTS": "*.workers.dev"
+    "NG_ALLOWED_HOSTS": "diwan-web.abdoukhadremak.workers.dev"
   },
   "observability": { "enabled": true }
 }
