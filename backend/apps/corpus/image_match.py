@@ -20,7 +20,7 @@ import collections
 import glob
 import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .arabic import clean_display_text, normalize_for_search
 
@@ -57,6 +57,9 @@ class Entry:
     end: int
     grams: frozenset[str] = field(compare=False, repr=False, default=frozenset())
     last: int | None = None   # quran: the last verse the piece reaches
+    # prose and title: every word of the whole corpus line, (as shown, normalized), so that the text
+    # given for a manuscript line can be cut to the words that line shows (fit_prose)
+    line_words: tuple[tuple[str, str], ...] = field(compare=False, repr=False, default=())
 
 
 STRIDE = 8          # room for 4 hemistichs of a line, or the pieces of a long prose line
@@ -85,7 +88,7 @@ def entries_of_line(poem: str, position: int, kind: str, bayt_number: int | None
     # of a long paragraph has a piece of about its own length
     words = " ".join(shown).split()
     plains = [normalize_for_search(w) for w in words]
-    keep = [(w, p) for w, p in zip(words, plains) if p]
+    keep = tuple((w, p) for w, p in zip(words, plains) if p)
     if not keep:
         return out
     starts = range(0, max(1, len(keep) - PROSE_WORDS + PROSE_STEP), PROSE_STEP) if len(keep) > PROSE_WORDS + 2 else [0]
@@ -95,8 +98,28 @@ def entries_of_line(poem: str, position: int, kind: str, bayt_number: int | None
         plain = " ".join(p for _, p in piece)
         o = base + min(STRIDE - 1, i * STRIDE // max(1, len(keep)))
         out.append(Entry(poem, kind, position, None, None, " ".join(w for w, _ in piece), plain, (plain,),
-                         o, o, trigrams(plain)))
+                         o, o, trigrams(plain), line_words=keep))
     return out
+
+
+def fit_prose(e: Entry, plain: str) -> tuple[Entry, float] | None:
+    """A prose line is matched through pieces of PROSE_WORDS words cut at fixed places, so the piece found
+    for a manuscript line may begin a few words early or end a few words late (in the 26 Dec test,
+    «وَصَلَّى اللَّهُ عَلَى» was given to two lines). Once the line is matched, the words of the whole corpus
+    line that best fit the reading are taken instead: the same number of words as read, give or take two."""
+    words = e.line_words
+    if e.kind not in ("prose", "title") or not words:
+        return None
+    q, n = trigrams(plain), len(plain.split())
+    best = None
+    for size in range(max(1, n - 2), min(len(words), n + 2) + 1):
+        for i in range(len(words) - size + 1):
+            p = " ".join(w for _, w in words[i:i + size])
+            key = (similarity(q, trigrams(p)), -abs(size - n))
+            if best is None or key > best[0]:
+                best = (key, i, size, p)
+    (score, _), i, size, p = best
+    return replace(e, text=" ".join(w for w, _ in words[i:i + size]), plain=p, parts=(p,), grams=trigrams(p)), score
 
 
 def entries_of_bayt(poem: str, bayt_number: int, hemistichs: list[str], per_bayt: int = 2,
@@ -183,6 +206,11 @@ class MemoryIndex:
                         poems: set[str] | None = None) -> list[list[tuple[float, Entry]]]:
         return [self.candidates(p, k, poems) if p else [] for p in plains]
 
+    def bayt(self, poem: str, bayt_number: int) -> list[Entry]:
+        """The hemistichs of one bayt (for the catchword at the foot of a page)."""
+        return [e for e in self.entries if e.poem == poem and e.kind == "bayt" and e.bayt_number == bayt_number
+                and e.hemistich is not None]
+
 
 class DbIndex:
     """Candidates from PostgreSQL: pg_trgm finds the bayt lines that contain the reading
@@ -263,6 +291,21 @@ class DbIndex:
 
     def candidates(self, plain: str, k: int = 8, poems: set[str] | None = None) -> list[tuple[float, Entry]]:
         return self.candidates_many([plain], k, poems)[0]
+
+    BAYT_SQL = """
+        SELECT p.code, l.position, l.kind, l.bayt_number, l.hemistichs
+        FROM corpus_line l JOIN corpus_poem p ON p.id = l.poem_id
+        WHERE p.code = %s AND l.bayt_number = %s AND l.kind = 'bayt' AND p.status = 'published'
+    """
+
+    def bayt(self, poem: str, bayt_number: int) -> list[Entry]:
+        """The hemistichs of one bayt (for the catchword at the foot of a page)."""
+        from django.db import connection
+
+        with connection.cursor() as cur:
+            cur.execute(self.BAYT_SQL, [poem, bayt_number])
+            rows = cur.fetchall()
+        return [e for row in rows for e in entries_of_line(*row) if e.hemistich is not None]
 
 
 # ---------------------------------------------------------------- decoding a page
@@ -371,8 +414,12 @@ def match_page(readings: list[str], index, st: Settings | None = None) -> tuple[
     path = max(prev_states, key=lambda x: x[0])[1]
 
     out: list[LineMatch | None] = []
-    for e, cs in zip(path, cands):
+    for e, cs, plain in zip(path, cands, asked):
         own = next((s for s, c in cs if c == e), 0.0) if e is not None else 0.0
+        if e is not None and own >= st.accept:
+            fitted = fit_prose(e, plain)
+            if fitted and fitted[1] >= own:
+                e, own = fitted
         out.append(LineMatch(e, own) if e is not None and own >= st.accept else None)
     return out, vote
 
@@ -459,3 +506,55 @@ def suras_of(matches: list[LineMatch | None]) -> list[dict]:
                     "score": round(sum(m.score for m in ms) / len(ms), 3)})
     out.sort(key=lambda x: (-x["lines"], -x["score"]))
     return out
+
+
+# ---------------------------------------------------------------- the catchword
+# Booklets and manuscripts repeat, at the foot of a page, the first words of the next page (a catchword,
+# «مَعَ سَلَامٍ لَا» under D02K144 bayt 1372). Matched alone, those two or three words find any hemistich
+# that begins the same way, in any poem. They are recognised by where they stand, and given as the start
+# of the bayt that follows the page's last bayt.
+CATCHWORD_WORDS = 4      # at most this many words read
+CATCHWORD_WIDTH = 0.45   # at most this share of the median width of the page's other lines
+
+
+def catchword_line(boxes: list[tuple[float, float, float, float] | None], readings: list[str]) -> int | None:
+    """The index of the page's catchword, if its last line looks like one: short, narrow, below all the others.
+    boxes: (x0, y0, x1, y1) of each line, in reading order (None when a line has no outline)."""
+    if len(boxes) < 3 or boxes[-1] is None:
+        return None
+    x0, y0, x1, y1 = boxes[-1]
+    others = [b for b in boxes[:-1] if b is not None]
+    if len(others) < 2 or not 0 < len(normalize_for_search(readings[-1] or "").split()) <= CATCHWORD_WORDS:
+        return None
+    widths = sorted(b[2] - b[0] for b in others)
+    mid = (y0 + y1) / 2
+    if x1 - x0 <= CATCHWORD_WIDTH * widths[len(widths) // 2] and all(mid > (b[1] + b[3]) / 2 for b in others):
+        return len(boxes) - 1
+    return None
+
+
+def catchword_match(reading: str, matches: list[LineMatch | None], keep: set[str], index,
+                    min_score: float = 0.5) -> LineMatch | None:
+    """The first words of the bayt after the last bayt matched on the page (in a confirmed poem), if the
+    catchword's reading fits them."""
+    last = next((m.entry for m in reversed(matches) if m and m.entry.kind == "bayt" and m.entry.poem in keep
+                 and m.entry.bayt_number), None)
+    plain = normalize_for_search(reading or "")
+    if last is None or not plain:
+        return None
+    nxt = [e for e in index.bayt(last.poem, last.bayt_number + 1) if e.hemistich == 0]
+    if not nxt:
+        return None
+    e = nxt[0]
+    shown = e.text.split()
+    words = [(w, normalize_for_search(w)) for w in shown]
+    words = [(w, p) for w, p in words if p]
+    q, n = trigrams(plain), len(plain.split())
+    best = max(((similarity(q, trigrams(" ".join(p for _, p in words[:k]))), -abs(k - n), k)
+                for k in range(1, min(len(words), n + 2) + 1)), default=None)
+    if best is None or best[0] < min_score:
+        return None
+    k = best[2]
+    p = " ".join(p for _, p in words[:k])
+    return LineMatch(replace(e, text=" ".join(w for w, _ in words[:k]), plain=p, parts=(p,), grams=trigrams(p)),
+                     best[0])

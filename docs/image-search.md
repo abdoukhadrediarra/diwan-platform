@@ -372,3 +372,30 @@ the line (green poem, purple Qur'an, blue quotation), or, for a line not found, 
 text is not stretched more than about 15 % past its natural width. A switch on the photo, "Afficher le texte
 original", shows the manuscript as it is. On the same two pages Lens read the D02K04 rows mostly wrong
 ("روبن رب العلمين", "تاجها العرش"); our reader gives the 20 lines of the corpus.
+
+## 14. Prose cut to its line, weak quotations, the catchword, the original page (26 Dec 2026)
+
+Three faults found on two test pages (D02K04, and the "Ahmadu mughniyan" booklet page D02K144 bayt 1369-1372):
+
+- **Prose given twice.** A prose line is matched through pieces of 7 words cut at fixed places (section 12), so the
+  piece found may begin or end a few words off. On D02K04, «وَصَلَّى اللَّهُ عَلَى» was given to the first two
+  lines. Now, once a line is matched to prose, `fit_prose` takes the words of the whole corpus line that best fit
+  what was read (as many words as read, give or take two). D02K04: line 1 «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+  وَصَلَّى اللَّهُ» (0.96), line 2 «عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ» (1.00).
+- **A header outside the corpus.** «وَلَا يُسْتَغْنَى عَنْهُ أَبَدَا» heads the booklet page, but it is not in
+  the corpus version of the poem. It was read well, then shown as the far quotation «عَنِّي وَلَا إِلَهَ إِلَّا
+  اللهُ» (0.36). A quotation (a text of a poem the page does not show) is now given only from 0.5
+  (`QUOTE_MIN`); below that the line shows what was read, in grey.
+- **The catchword.** The first words of the next page, at the foot of the page («مَعَ سَلَامٍ لَا»), were shown as
+  a hemistich of another poem that begins the same way («مَعْ سَلَامٍ يُحْمَدُ», 0.62). `catchword_line` picks
+  out a last line of at most 4 words, at most 45 % of the median width of the other lines, and below all of them.
+  If its reading fits the start of the bayt after the page's last bayt (`catchword_match`, from 0.5), it is given
+  as that, labelled "Renvoi : premiers mots de la page suivante", with the link to that bayt. It does not count
+  among the page's abyat. If it does not fit, the line stays as it was, but it is never given as a quotation.
+
+The page's verdict (which poem, which sura) does not change: these are changes to what each line shows. The two
+pages, offline with the corpus-json index: D02K04 20/20 lines, D02K144 8 abyat + the catchword (bayt 1373), and
+the header in grey.
+
+**The original page.** With the switch on, the page is dimmed and each line found is left clear in a light
+frame, the band of its patch, as Google Lens shows it. The number stays at the frame's corner.

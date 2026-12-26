@@ -133,11 +133,28 @@
                 <span class="knob" aria-hidden="true"></span>
               </label>
               <svg class="photo-svg" [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
+                @if (!showText()) {
+                  <!-- the original page, as Google Lens shows it: the page dimmed, each line found left clear in its frame -->
+                  <defs>
+                    <mask id="photo-line-windows" maskUnits="userSpaceOnUse">
+                      <rect x="0" y="0" [attr.width]="imageWidth()" [attr.height]="imageHeight()" fill="#fff" />
+                      @for (v of lines(); track v.n) {
+                        <rect [attr.x]="frameX(v)" [attr.y]="frameY(v)" [attr.width]="frameWidth(v)" [attr.height]="frameHeight(v)"
+                              [attr.rx]="textSize(v) * 0.25" fill="#000" />
+                      }
+                    </mask>
+                  </defs>
+                  <rect class="dim" x="0" y="0" [attr.width]="imageWidth()" [attr.height]="imageHeight()" mask="url(#photo-line-windows)" />
+                }
                 @for (v of lines(); track v.n) {
-                  <g class="line" [class.ok]="v.line.match && v.line.match.kind !== 'quran'"
+                  <g class="line" [class.ok]="v.line.match && v.line.match.kind !== 'quran'" [class.catch]="v.line.catchword"
                      [class.quran]="v.line.match?.kind === 'quran'" [class.quote]="!v.line.match && v.line.quote"
                      [class.sel]="selected() === v.n" (click)="select(v.n, true)">
                     <polygon class="hit" [attr.points]="v.points" [attr.stroke-width]="stroke()" />
+                    @if (!showText()) {
+                      <rect class="frame" [attr.x]="frameX(v)" [attr.y]="frameY(v)" [attr.width]="frameWidth(v)" [attr.height]="frameHeight(v)"
+                            [attr.rx]="textSize(v) * 0.25" [attr.stroke-width]="stroke()" />
+                    }
                     @if (showText() && overlayText(v); as text) {
                       <!-- a paper-coloured patch over the line, the text on it (Google Lens style) -->
                       <rect class="patch" [attr.x]="v.box.x0" [attr.y]="patchTop(v)" [attr.width]="v.box.x1 - v.box.x0"
@@ -170,6 +187,7 @@
                   <p class="line-text ar" lang="ar">{{ m.text }}</p>
                   <p class="line-meta">
                     <span>@if (m.kind === 'quran') { <span class="ar" lang="ar">{{ m.sura_name }}</span> · {{ kindLabel(m) }} }
+                          @else if (v.line.catchword) { {{ 'photo.catchword' | t }} · {{ m.poem }} · {{ 'photo.bayt' | t }} {{ m.bayt_number }} }
                           @else { {{ m.poem }} · {{ kindLabel(m) }} }</span>
                     @if (v.link; as l) {
                       <a [routerLink]="l.path" [queryParams]="l.bayt ? { bayt: l.bayt } : {}" (click)="$event.stopPropagation()">

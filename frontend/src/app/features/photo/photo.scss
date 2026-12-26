@@ -83,6 +83,11 @@
   circle { fill: var(--c); }
 }
 // Google Lens style: a paper-coloured patch over the line and the text found on it, coloured as the line
+// the original page (switch on): the page dimmed outside the lines, each line in a light frame
+.dim { fill: #202124; fill-opacity: .38; pointer-events: none; }
+.frame { fill: none; stroke: #fff; stroke-opacity: .9; pointer-events: none; }
+.line.sel .frame { stroke: var(--c); }
+.line.catch { --c: #8a7a5a; }
 .patch { fill: #f8f6ef; fill-opacity: .97; pointer-events: none; }
 .over { fill: var(--c); font-family: var(--arabic); font-weight: 700; pointer-events: none; }
 .over.unread { fill: #6b6b6b; font-weight: 400; }   // not found in the corpus: the text read, in grey

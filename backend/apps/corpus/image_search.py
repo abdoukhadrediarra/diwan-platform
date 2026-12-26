@@ -20,8 +20,13 @@ import urllib.request
 from django.conf import settings
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .image_match import (DbIndex, LineMatch, confirmed_poems, match_page, poems_of, readable_count,
-                          rematch_in_suras, suras_of)
+from .image_match import (DbIndex, LineMatch, catchword_line, catchword_match, confirmed_poems, match_page,
+                          poems_of, readable_count, rematch_in_suras, suras_of)
+
+# A line matched to a text of a poem the page does not show is given as a quotation (basmala, a verse
+# quoted by the poems...) only if it matches it this well: a header or a variant outside the corpus
+# («وَلَا يُسْتَغْنَى عَنْهُ أَبَدَا» over D02K144) otherwise found a far text (0.36) and showed it as read.
+QUOTE_MIN = 0.5
 from .quran import is_sura_code
 
 ACCEPTED_FORMATS = {"JPEG", "PNG", "WEBP"}
@@ -163,17 +168,33 @@ def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index
     confirmed = confirmed_poems(matches, vote, readable_count(readings))
     confirmed_suras = {c for c in confirmed if is_sura_code(c)}
     matches = rematch_in_suras(readings, matches, confirmed_suras, confirmed, index)
+    boxes = [(min(x for x, _ in l["polygon"]), min(y for _, y in l["polygon"]),
+              max(x for x, _ in l["polygon"]), max(y for _, y in l["polygon"])) if l["polygon"] else None
+             for l in lines]
+    catchword = catchword_line(boxes, readings)
+    catch = None
+    if catchword is not None:
+        # the first words of the next page: given as the start of the bayt after the page's last one when
+        # they fit it (and then not counted for the page); otherwise the line stays as it was, but is never
+        # given as a quotation (two or three words begin hemistichs of many poems)
+        catch = catchword_match(readings[catchword], matches[:catchword], confirmed, index)
+        if catch is not None:
+            matches[catchword] = None
     found = [f for f in poems_of(matches) if f["code"] in confirmed]
     poems = links({c for c in confirmed if not is_sura_code(c)})
     quran_numbers = {int(m.entry.poem[1:]) for m in matches if m and m.entry.kind == "quran"} - {0}
     names = suras(quran_numbers) if quran_numbers else {}
     for i, (line, m) in enumerate(zip(lines, matches)):
         line["id"] = i
+        if i == catchword and catch is not None:
+            # the first words of the next page: the start of the bayt after this page's last one, if it fits
+            line.update(catchword=True, match=_line_match(catch, poems, confirmed_suras, names), quote=None)
+            continue
         line["match"] = _line_match(m, poems, confirmed_suras, names)
         # matched, but its poem (or sura) is not on the page: the text with tashkeel as a quotation;
         # a verse of the Qur'an keeps its reference (sura, verses), never a link
         quote = None
-        if m is not None and line["match"] is None:
+        if m is not None and line["match"] is None and m.score >= QUOTE_MIN and i != catchword:
             quote = {"kind": m.entry.kind, "text": m.entry.text, "score": round(m.score, 3)}
             if m.entry.kind == "quran":
                 quote.update(_quran_ref(m.entry, names))

@@ -83,6 +83,8 @@ export class PhotoPage {
   /** Stroke width and badge size follow the photo's size, so they look the same on any photo. */
   readonly stroke = computed(() => Math.max(2, (this.answer()?.image.width ?? 1000) / 450));
   readonly badge = computed(() => Math.max(16, (this.answer()?.image.width ?? 1000) / 45));
+  readonly imageWidth = computed(() => this.answer()?.image.width ?? 1);
+  readonly imageHeight = computed(() => this.answer()?.image.height ?? 1);
 
   constructor() {
     const seo = inject(SeoService);
@@ -172,6 +174,20 @@ export class PhotoPage {
   }
 
   /** Font size of that text: about the height of the written line (ascenders included). */
+  /** The frame of a line on the original page: the same band as the patch, a little larger. */
+  frameX(v: ViewLine): number {
+    return v.box.x0 - this.textSize(v) * 0.15;
+  }
+  frameY(v: ViewLine): number {
+    return this.patchTop(v) - this.textSize(v) * 0.1;
+  }
+  frameWidth(v: ViewLine): number {
+    return v.box.x1 - v.box.x0 + this.textSize(v) * 0.3;
+  }
+  frameHeight(v: ViewLine): number {
+    return this.patchHeight(v) + this.textSize(v) * 0.2;
+  }
+
   textSize(v: ViewLine): number {
     return Math.max(12, (v.box.y1 - v.box.y0) * 0.45);
   }

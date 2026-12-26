@@ -36,6 +36,9 @@ export interface PhotoLine {
   match: PhotoMatch | null;     // null: nothing close enough, or its poem is not on the page; never a guess
   /** Matched a text the poems quote (basmala, a verse of the Qur'an...) but the page does not support
    *  that poem: the text with tashkeel, without a poem. */
+  /** The catchword at the foot of the page (the first words of the next page); `match` is then the start
+   *  of the bayt after the page's last one. */
+  catchword?: boolean;
   quote?: ({ kind: 'bayt' | 'prose' | 'title' | 'quran'; text: string; score: number } & Partial<QuranRef>) | null;
 }
 

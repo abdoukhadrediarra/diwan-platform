@@ -1,8 +1,8 @@
 """python manage.py test apps.corpus.tests.test_image_match   (needs no database)"""
 from django.test import SimpleTestCase
 
-from apps.corpus.image_match import (LineMatch, MemoryIndex, confirmed_poems, entries_of_bayt, entries_of_line,
-                                     match_page, poems_of)
+from apps.corpus.image_match import (LineMatch, MemoryIndex, catchword_line, catchword_match, confirmed_poems,
+                                     entries_of_bayt, entries_of_line, match_page, poems_of)
 
 POEM_A = [  # D09K01, five abyat
     ("حَمِدْتُ رَبِّي خَالِقَ الْأَكْوَانِ", "مُنَزِّلَ الْفُرْقَانِ وَالْبَيَانِ"),
@@ -97,3 +97,35 @@ class ConfirmedPoemsTest(SimpleTestCase):
         bayt = next(e for e in self.idx.entries if e.poem == "D09K02" and e.kind == "bayt")
         self.assertEqual(confirmed_poems([LineMatch(bayt, 0.8)], {"D09K02": 1.0}, readable=1), {"D09K02"})
         self.assertEqual(confirmed_poems([LineMatch(bayt, 0.35)], {"D09K02": 1.0}, readable=1), set())
+
+
+PROSE = "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا كَمَا خَاطَبَهُ مَنْ قَالَ"
+
+
+class FitProseTest(SimpleTestCase):
+    def test_each_line_gets_its_own_words(self):
+        # D02K04, 26 Dec: the fixed pieces gave «وَصَلَّى اللَّهُ عَلَى» to the first two lines
+        idx = MemoryIndex(index().entries + entries_of_line("D09K01", 0, "prose", None, [PROSE]))
+        matches, _ = match_page(["بسم الله الرحمن الرحيم وصلى الله", "على سيدنا ومولانا محمد وعلى آله",
+                                 "حمدت ربي خالق الاكوان"], idx)
+        self.assertEqual(matches[0].entry.text, "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللَّهُ")
+        self.assertEqual(matches[1].entry.text, "عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ")
+        self.assertEqual(matches[1].score, 1.0)
+
+
+class CatchwordTest(SimpleTestCase):
+    BOXES = [(100, 100, 900, 180), (100, 200, 900, 280), (100, 300, 900, 380), (150, 400, 300, 440)]
+
+    def test_short_line_under_the_page(self):
+        self.assertEqual(catchword_line(self.BOXES, ["a b c", "d e f", "g h i", "ثم صلاته"]), 3)
+
+    def test_full_last_line_is_not_one(self):
+        boxes = self.BOXES[:3] + [(100, 400, 880, 480)]
+        self.assertIsNone(catchword_line(boxes, ["a", "b", "c", "ثم صلاته"]))
+
+    def test_given_as_the_start_of_the_next_bayt(self):
+        idx = index()
+        matches, _ = match_page(list(POEM_A[0]), idx)
+        m = catchword_match("ثم صلاته", matches, {"D09K01"}, idx)
+        self.assertEqual((m.entry.bayt_number, m.entry.hemistich, m.entry.text), (2, 0, "ثُمَّ صَلَاتُهُ"))
+        self.assertIsNone(catchword_match("فنورها في كل", matches, {"D09K01"}, idx))

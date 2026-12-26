@@ -154,3 +154,32 @@ class ImageSearchEndpointTest(SimpleTestCase):
 
     def test_get_not_allowed(self):
         self.assertEqual(self.client.get(self.url).status_code, 405)
+
+
+class CatchwordAndQuoteTest(SimpleTestCase):
+    def read(self, texts, last_box=None):
+        def fake(jpeg, page_type="auto"):
+            out = [{"polygon": [[10, 100 * i], [900, 100 * i], [900, 100 * i + 80], [10, 100 * i + 80]],
+                    "baseline": [[10, 100 * i + 70], [900, 100 * i + 70]], "text": t} for i, t in enumerate(texts)]
+            if last_box:
+                x0, y0, x1, y1 = last_box
+                out[-1]["polygon"] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+            return out
+        return fake
+
+    def test_catchword_is_the_next_bayt(self):
+        texts = ["ثم صلاته علي المختار", "محمد واله الاطهار", "وبعد فالعلم سراج القلب", "يهدي الي طريق قرب الرب",
+                 "فاطلبه بالجد"]
+        out = search_photo(photo(), read=self.read(texts, (700, 420, 880, 470)), index=index(), links=fake_links)
+        last = out["lines"][-1]
+        self.assertTrue(last["catchword"])
+        self.assertEqual((last["match"]["bayt_number"], last["match"]["hemistich"]), (4, 0))
+        self.assertEqual(out["poems"][0]["abyat"], [2, 3])           # the catchword is not a bayt of the page
+
+    def test_weak_quote_is_not_shown(self):
+        texts = ["ثم صلاته علي المختار", "محمد واله الاطهار", "وبعد فالعلم سراج القلب", "يهدي الي طريق قرب الرب",
+                 "يا سائلا عن الكتاب المبين في الارض"]
+        out = search_photo(photo(), read=self.read(texts), index=index(), links=fake_links)
+        self.assertIsNone(out["lines"][-1]["match"])
+        q = out["lines"][-1]["quote"]
+        self.assertTrue(q is None or q["score"] >= image_search.QUOTE_MIN)
