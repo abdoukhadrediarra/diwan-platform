@@ -53,7 +53,7 @@ export interface PhotoPoem {
 export interface PhotoSearchResponse {
   image: { width: number; height: number };
   /** The page's verdict, from the vote of all its lines: does it show a poem of the corpus? */
-  page?: { poem_found: boolean; kind?: 'khassida' | 'quran' | 'mixed' | 'unknown' | 'none' };
+  page?: { poem_found: boolean; kind?: 'khassida' | 'quran' | 'mixed' | 'latin' | 'unknown' | 'none' };
   poems: PhotoPoem[];
   /** Suras of the Qur'an the page shows (Warsh reading). Not khassidas: no link. */
   quran?: (QuranRef & { code: string; lines: number; score: number })[];

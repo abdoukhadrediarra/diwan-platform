@@ -4,12 +4,13 @@ Reads what is written on a photo of a khassida page: each line, with its outline
 The Django API (`POST /api/v1/search/image/`) calls it and then matches the lines to the corpus.
 The whole design is in [docs/image-search.md](../docs/image-search.md).
 
-It holds no database and no poems, only the two fine-tuned models:
+It holds no database and no poems, only the two fine-tuned models and the base reading model:
 
 | File in `models/` | What it does | Where the original is |
 |---|---|---|
 | `diwan_blla_combined_best.mlmodel` (5 MB) | Kraken line finder, fine-tuned on the combined dataset (Diwan 1, booklets, AHDQ) | `L3-TDSI/Mémoire/HTR OCR/finetuning notebooks/segmentation/` |
 | `diwan_ppocrv6_combined_best.safetensors` (61 MB) | PP-OCRv6 reading, fine-tuned on the combined dataset (stage 2; test 96.0 % characters, 81.2 % words) | `L3-TDSI/Mémoire/HTR OCR/finetuning notebooks/recognition/` |
+| `ppocrv6_medium_base.safetensors` (61 MB) | the base PP-OCRv6 medium (44 languages, Apache-2.0): reads Latin pages, which the fine-tuned model has forgotten. Optional: without it, no script check | `medium.safetensors` of https://zenodo.org/records/21788410, renamed |
 
 The models are **not in Git** (`models/` is ignored). Copy them into `models/` before running or building.
 

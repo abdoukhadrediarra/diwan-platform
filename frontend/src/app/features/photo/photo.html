@@ -115,8 +115,13 @@
         </div>
       } @else if (!quran().length) {
         <div class="alert alert-light no-poem">
-          <strong>{{ (pageKind() === 'none' ? 'photo.noTextTitle' : 'photo.noPoemTitle') | t }}</strong><br>
-          {{ (pageKind() === 'none' ? 'photo.noText' : quotes() > 0 ? 'photo.noPoemQuotes' : 'photo.noPoem') | t }}
+          @if (pageKind() === 'latin') {
+            <strong>{{ 'photo.latinTitle' | t }}</strong><br>
+            {{ 'photo.latin' | t }}
+          } @else {
+            <strong>{{ (pageKind() === 'none' ? 'photo.noTextTitle' : 'photo.noPoemTitle') | t }}</strong><br>
+            {{ (pageKind() === 'none' ? 'photo.noText' : quotes() > 0 ? 'photo.noPoemQuotes' : 'photo.noPoem') | t }}
+          }
         </div>
       }
 
@@ -174,8 +179,12 @@
                     @else { {{ 'photo.quote' | t }} }
                   </span></p>
                 } @else {
-                  <p class="line-missing">{{ 'photo.notFound' | t }}</p>
-                  <p class="line-read ar" lang="ar">{{ v.line.read }}</p>
+                  @if (pageKind() === 'latin') {
+                    <p class="line-read latin" dir="auto">{{ v.line.read }}</p>
+                  } @else {
+                    <p class="line-missing">{{ 'photo.notFound' | t }}</p>
+                    <p class="line-read ar" lang="ar">{{ v.line.read }}</p>
+                  }
                 }
               </div>
             </li>

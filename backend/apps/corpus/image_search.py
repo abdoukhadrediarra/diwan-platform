@@ -62,8 +62,8 @@ def prepare_photo(data: bytes, max_side: int | None = None) -> tuple[bytes, int,
 PAGE_TYPES = ("auto", "booklet", "manuscript")
 
 
-def read_photo(jpeg: bytes, page_type: str = "auto") -> list[dict]:
-    """Sends the photo to the reading service and returns its lines.
+def read_photo(jpeg: bytes, page_type: str = "auto") -> dict:
+    """Sends the photo to the reading service; returns {"script": "arabic" | "latin", "lines": [...]}.
     page_type: "booklet" (printed khassida), "manuscript" (diwan scans) or "auto" (the service
     tries both and keeps the better reading: about twice as long)."""
     url = settings.INFERENCE_URL
@@ -81,7 +81,8 @@ def read_photo(jpeg: bytes, page_type: str = "auto") -> list[dict]:
     lines = payload.get("lines") if isinstance(payload, dict) else None
     if not isinstance(lines, list):
         raise ReadingServiceError("answer without a 'lines' list")
-    return lines
+    # "latin": the service read the page with the base PP-OCRv6, the fine-tuned one having forgotten Latin
+    return {"script": "latin" if payload.get("script") == "latin" else "arabic", "lines": lines}
 
 
 # ---------------------------------------------------------------- the answer
@@ -141,9 +142,19 @@ def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index
     read / index / links can be swapped in tests (no reading service, no database)."""
     jpeg, width, height = prepare_photo(data)
     raw = read(jpeg, page_type)
+    script = "arabic"
+    if isinstance(raw, dict):            # the service's answer (a bare list: older services, tests)
+        script, raw = raw.get("script", "arabic"), raw.get("lines") or []
     lines = [{"polygon": _points(l.get("polygon")), "baseline": _points(l.get("baseline")),
               "read": str(l.get("text") or "")} for l in raw if isinstance(l, dict)]
     readings = [l["read"] for l in lines]
+    if script == "latin":
+        # Latin letters: no khassida and no Qur'an to look for; the text read is the answer
+        for i, line in enumerate(lines):
+            line.update(id=i, match=None, quote=None)
+        return {"image": {"width": width, "height": height},
+                "page": {"poem_found": False, "kind": "latin" if any(readings) else "none"},
+                "poems": [], "quran": [], "lines": lines}
     index = index or DbIndex()
     matches, vote = match_page(readings, index)
     # The page decides, not each line alone: a basmala or a verse of the Qur'an is quoted in many poems,

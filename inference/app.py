@@ -3,6 +3,7 @@ Diwan reading service: what is written on a photo of a khassida page.
 
     POST /read     body: JPEG / PNG bytes      header: Authorization: Bearer <INFERENCE_TOKEN>
     -> {"width": w, "height": h, "seconds": s, "segmenter": "booklet" | "manuscript",
+        "script": "arabic" | "latin",
         "lines": [{"polygon": [[x, y], ...], "baseline": [[x, y], ...], "text": "...", "confidence": 0.93}, ...]}
     GET  /health   -> {"ok": true, ...}   (no token: for the host's health check)
 
@@ -24,12 +25,19 @@ Steps:
      3 booklet pages and 2 Diwan 1 pages: the right one was kept on all 5);
   3. reading: the fine-tuned PP-OCRv6 (diwan_ppocrv6_combined_best.safetensors: stage 2 on the
      combined dataset, test 96.0 % characters / 81.2 % words, measured 24 Dec) through Kraken, with bidi
-     reordering on (off, the letters come out in display order, i.e. reversed).
+     reordering on (off, the letters come out in display order, i.e. reversed);
+  4. script: the fine-tuning made the model forget Latin (it reads French as Arabic letters with
+     0.7-0.8 confidence), so confidence cannot tell. The base PP-OCRv6 medium (Kiessling, Apache-2.0,
+     44 languages, ppocrv6_medium_base.safetensors) reads the SAMPLE_LINES widest lines: if most of
+     the letters it gives are Latin, the whole page is read again with it and marked "latin".
+     Measured 26 Dec: on a khassida page and an AHDQ Qur'an page it gave 0 Latin letters
+     (500 and 382 Arabic); French and English pages were read word for word, confidence 1.00.
 
 Environment:
   INFERENCE_TOKEN   required: the same secret as the API's INFERENCE_TOKEN
   SEG_MODEL         default models/diwan_blla_combined_best.mlmodel
   REC_MODEL         default models/diwan_ppocrv6_combined_best.safetensors
+  BASE_MODEL        default models/ppocrv6_medium_base.safetensors (missing file: no script check)
   MAX_SIDE          default 2500 (longer images are shrunk first)
   BATCH_SIZE        default 8
 """
@@ -50,6 +58,8 @@ from PIL import Image, ImageOps
 HERE = Path(__file__).resolve().parent
 SEG_MODEL = Path(os.environ.get("SEG_MODEL", HERE / "models" / "diwan_blla_combined_best.mlmodel"))
 REC_MODEL = Path(os.environ.get("REC_MODEL", HERE / "models" / "diwan_ppocrv6_combined_best.safetensors"))
+BASE_MODEL = Path(os.environ.get("BASE_MODEL", HERE / "models" / "ppocrv6_medium_base.safetensors"))
+SAMPLE_LINES = 4
 MAX_SIDE = int(os.environ.get("MAX_SIDE", "2500"))
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "8"))
 MAX_BYTES = 15 * 1024 * 1024
@@ -68,7 +78,13 @@ def models():
 
         _models["seg"] = vgsl.TorchVGSLModel.load_model(str(SEG_MODEL))
         _models["rec"] = RecognitionTaskModel.load_model(str(REC_MODEL))
+        _models["base"] = RecognitionTaskModel.load_model(str(BASE_MODEL)) if BASE_MODEL.exists() else None
     return _models["seg"], _models["rec"]
+
+
+def base_model():
+    models()
+    return _models["base"]
 
 
 @app.on_event("startup")
@@ -135,8 +151,9 @@ def booklet_lines(img: Image.Image) -> list[dict]:
 SEGMENTERS = {"booklet": booklet_lines, "manuscript": kraken_lines}
 
 
-def recognize(page: Image.Image, lines: list[dict]) -> list[dict]:
-    """PP-OCRv6 on each line; text in reading order (bidi on), with the model's mean confidence."""
+def recognize(page: Image.Image, lines: list[dict], model=None) -> list[dict]:
+    """PP-OCRv6 on each line (the fine-tuned one unless another is given); text in reading order
+    (bidi on), with the model's mean confidence."""
     from kraken.configs import RecognitionInferenceConfig
     from kraken.containers import BaselineLine, Segmentation
 
@@ -150,7 +167,7 @@ def recognize(page: Image.Image, lines: list[dict]) -> list[dict]:
     cfg = RecognitionInferenceConfig(accelerator="cpu", precision="32", batch_size=BATCH_SIZE,
                                      num_line_workers=0, bidi_reordering=True)
     out = []
-    for line, r in zip(lines, models()[1].predict(im=page, segmentation=container, config=cfg)):
+    for line, r in zip(lines, (model or models()[1]).predict(im=page, segmentation=container, config=cfg)):
         conf = [float(c) for c in (getattr(r, "confidences", None) or [])]
         out.append({"polygon": line["boundary"], "baseline": line["baseline"],
                     "text": (r.prediction or "").strip(), "confidence": round(sum(conf) / len(conf), 3) if conf else 0.0})
@@ -163,14 +180,42 @@ def quality(lines: list[dict]) -> float:
     return sum(l["confidence"] * len(l["text"]) for l in lines)
 
 
-def read_page(img: Image.Image, mode: str = "auto") -> tuple[str, list[dict]]:
-    """mode: "booklet", "manuscript", or "auto" (both, keep the better reading)."""
+def letters(text: str) -> tuple[int, int]:
+    """(Latin letters, Arabic-script letters) in a text."""
+    latin = sum(c.isalpha() and (c.isascii() or "\u00c0" <= c <= "\u024f") for c in text)
+    arabic = sum("\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" or "\u08a0" <= c <= "\u08ff"
+                 for c in text)
+    return latin, arabic
+
+
+def as_segmentation(read: list[dict]) -> list[dict]:
+    """Lines read (polygon, baseline) back to lines to read (boundary, baseline)."""
+    return [{"boundary": l["polygon"], "baseline": l["baseline"]} for l in read]
+
+
+def is_latin_page(page: Image.Image, lines: list[dict]) -> bool:
+    """The base model reads the widest lines; Latin if most of the letters it gives are Latin."""
+    base = base_model()
+    if base is None or not lines:
+        return False
+    width = lambda l: max(x for x, _ in l["baseline"]) - min(x for x, _ in l["baseline"])
+    sample = sorted(lines, key=width, reverse=True)[:SAMPLE_LINES]
+    latin, arabic = letters("".join(l["text"] for l in recognize(page, as_segmentation(sample), base)))
+    return latin > arabic
+
+
+def read_page(img: Image.Image, mode: str = "auto") -> tuple[str, str, list[dict]]:
+    """mode: "booklet", "manuscript", or "auto" (both, keep the better reading).
+    Returns the segmenter kept, the script ("arabic" or "latin") and the lines."""
     page = img.convert("RGB")
     tried = {}
     for name in (SEGMENTERS if mode == "auto" else [mode]):
         tried[name] = recognize(page, SEGMENTERS[name](img))
     best = max(tried, key=lambda n: quality(tried[n]))
-    return best, tried[best]
+    lines = tried[best]
+    if is_latin_page(page, lines):
+        return best, "latin", recognize(page, as_segmentation(lines), base_model())
+    return best, "arabic", lines
 
 
 # ---------------------------------------------------------------- HTTP
@@ -183,7 +228,8 @@ def _check_token(request: Request):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "models_loaded": bool(_models), "seg": SEG_MODEL.name, "rec": REC_MODEL.name}
+    return {"ok": True, "models_loaded": bool(_models), "seg": SEG_MODEL.name, "rec": REC_MODEL.name,
+            "base": BASE_MODEL.name if BASE_MODEL.exists() else None}
 
 
 @app.post("/read")
@@ -205,12 +251,12 @@ async def read(request: Request):
             return read_page(img, mode)
 
     from starlette.concurrency import run_in_threadpool
-    used, lines = await run_in_threadpool(work)
+    used, script, lines = await run_in_threadpool(work)
     back = 1.0 / scale
     pts = lambda ps: [[round(x * back), round(y * back)] for x, y in ps]
     return {
         "width": round(img.width * back), "height": round(img.height * back),
-        "seconds": round(time.time() - t, 2), "segmenter": used,
+        "seconds": round(time.time() - t, 2), "segmenter": used, "script": script,
         "lines": [{"polygon": pts(l["polygon"]), "baseline": pts(l["baseline"]), "text": l["text"],
                    "confidence": l["confidence"]} for l in lines],
     }

@@ -474,6 +474,13 @@ export const TRANSLATIONS: Record<string, Entry> = {
   'photo.basmala': { fr: 'Basmala', en: 'Basmala', ar: 'البسملة', wo: 'Basmala' },
   'photo.verse': { fr: 'verset', en: 'verse', ar: 'الآية', wo: 'aaya' },
   'photo.verses': { fr: 'versets', en: 'verses', ar: 'الآيات', wo: 'aaya yi' },
+  'photo.latinTitle': { fr: 'Texte en caractères latins : pas une khassida', en: 'Text in Latin script: not a khassida', ar: 'نص بالحروف اللاتينية: ليس قصيدة', wo: 'Mbind ci araf tubaab: du xasida' },
+  'photo.latin': {
+    fr: 'Cette page est écrite en caractères latins. Elle a été lue par le modèle PP-OCRv6 de base ; le texte lu est affiché ligne par ligne ci-dessous.',
+    en: 'This page is written in Latin script. It was read by the base PP-OCRv6 model; the text read is shown line by line below.',
+    ar: 'هذه الصفحة مكتوبة بالحروف اللاتينية. قرأها نموذج PP-OCRv6 الأساسي؛ النص المقروء معروض سطرًا سطرًا أدناه.',
+    wo: 'Xët wii ci araf tubaab lañu ko bind. Modèle PP-OCRv6 bu njëkk bi moo ko jàng; mbind mi ñu jàng mi ngi ci suuf, rëdd ak rëdd.',
+  },
   'photo.noTextTitle': { fr: 'Aucun texte reconnu', en: 'No text recognised', ar: 'لم يُتعرّف على أي نص', wo: 'Xàmmeeñu benn mbind' },
   'photo.noText': {
     fr: 'Rien sur cette photo ne correspond au corpus des khassaïdes ni au Coran : texte en caractères latins, autre livre, ou photo trop floue. Réessayez avec une page de khassida bien éclairée.',

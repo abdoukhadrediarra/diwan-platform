@@ -71,7 +71,7 @@ def read_page(img, mode="auto"):
     page = app.black_and_white(img)
     tried = {n: app.recognize(page, app.SEGMENTERS[n](img)) for n in (app.SEGMENTERS if mode == "auto" else [mode])}
     best = max(tried, key=lambda n: app.quality(tried[n]))
-    return best, tried[best]
+    return best, "arabic", tried[best]
 app.read_page = read_page
 uvicorn.run(app.app, host="127.0.0.1", port=int(sys.argv[1]), log_level="warning")
 '''

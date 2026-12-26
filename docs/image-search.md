@@ -274,7 +274,8 @@ ajami) and want to know what they are. So a photo gets one of these answers (`pa
 | A khassida that also holds a passage of the Qur'an | `mixed` | the same, plus the sura and verses |
 | A page of the Qur'an | `quran` | "Qur'an, Warsh reading: sura, verses a–b"; not a khassida, no link |
 | Lines matching only quotations (basmala, a verse) | `unknown` | no poem of the corpus on this page |
-| Nothing matched (Latin text, another book, a blurred photo) | `none` | no text of the corpus or the Qur'an recognised |
+| Latin script (French, English, Wolof in Latin letters…) | `latin` | the text read by the base model, line by line; no search |
+| Nothing matched (another book, a blurred photo) | `none` | no text of the corpus or the Qur'an recognised |
 
 ### Source
 
@@ -325,3 +326,22 @@ The fine-tuned reading model has forgotten Latin script: its alphabet still has 
 PP-OCRv6 (Latin included), but on a printed French page it writes Arabic letters with 0.7–0.8 confidence. Such
 pages are still answered correctly ("none": nothing matches). To read Latin, either keep the base model as a
 fallback in the reader, or fine-tune again with Latin lines mixed in (replay).
+
+**Chosen (26 Dec 2026): the base model beside the fine-tuned one.** The reader reads every page with the
+fine-tuned model as before; then the base PP-OCRv6 medium (`ppocrv6_medium_base.safetensors`) reads the 4 widest
+lines. If most of the letters it gives are Latin, the page is read again with the base model and the answer says
+`"script": "latin"`; the API then answers `kind: "latin"` with the text read, and does not search. Measured on
+26 Dec with the base model through the reader's own steps:
+
+| Page | Base model: Latin / Arabic letters | Decision |
+|---|---|---|
+| Diwan 1, `d1_0028` (khassida manuscript) | 0 / 500 | Arabic, fine-tuned reading kept |
+| AHDQ `ahdq_dmn_006` (Qur'an) | 0 / 382 | Arabic, fine-tuned reading kept |
+| printed French page | 225 / 0 | Latin: read word for word, confidence 1.00 |
+| printed English page | Latin only | Latin: all 4 lines word for word |
+
+The check costs 3.5–4.5 s on an Arabic page on a laptop CPU (the 4 sample lines); a Latin page is read twice
+(about 8 s more). Confidence could not have decided: the fine-tuned model reads French with 0.7–0.8, as much as a real khassida line.
+Arabic-script pages keep exactly the reading measured above (the base model's reading of the sample is thrown
+away). A page mixing scripts (Arabic text, French notes) is decided as a whole; reading line by line would double
+the time and is left for later.

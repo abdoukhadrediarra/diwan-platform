@@ -83,6 +83,15 @@ class SearchPhotoTest(SimpleTestCase):
         self.assertEqual(out["poems"], [])
         self.assertTrue(all(l["match"] is None for l in out["lines"]))
 
+    def test_latin_page_is_not_matched(self):
+        latin = lambda jpeg, page_type: {"script": "latin", "lines": [
+            {"polygon": [[0, 0], [9, 0], [9, 9]], "baseline": [[0, 5], [9, 5]], "text": "Cheikh Ahmadou Bamba"}]}
+        out = search_photo(photo(), read=latin, index=index(), links=fake_links)
+        self.assertEqual(out["page"], {"poem_found": False, "kind": "latin"})
+        self.assertEqual((out["poems"], out["quran"]), ([], []))
+        self.assertEqual(out["lines"][0]["read"], "Cheikh Ahmadou Bamba")
+        self.assertIsNone(out["lines"][0]["match"])
+
 
 @override_settings(INFERENCE_URL="http://reader.test", INFERENCE_TOKEN="t")
 class ImageSearchEndpointTest(SimpleTestCase):

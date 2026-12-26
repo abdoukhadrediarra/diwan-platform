@@ -106,4 +106,5 @@
 .line-meta a { color: var(--emerald); font-weight: 600; }
 .line-missing { color: var(--muted); font-style: italic; margin: 0; }
 .line-read { color: var(--muted); font-size: 1.1rem; text-align: right; margin: 0; opacity: .7; }
+.line-read.latin { color: inherit; text-align: start; opacity: 1; }
 .result-privacy { margin-top: 2rem; }
