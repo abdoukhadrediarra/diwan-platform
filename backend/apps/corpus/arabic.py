@@ -31,6 +31,7 @@ def normalize_for_search(text: str) -> str:
     t = re.sub("[أإآٱ]", "ا", t)
     t = t.replace("ؤ", "و").replace("ئ", "ي").replace("ء", "")
     t = t.replace("ى", "ي").replace("ة", "ه")
+    t = t.replace("ے", "ي")                           # yeh barree of the KFGQPC Warsh text
     t = t.replace("|", " ")
     return re.sub(r"\s+", " ", t).strip()
 

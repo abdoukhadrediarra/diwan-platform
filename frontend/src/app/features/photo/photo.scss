@@ -57,6 +57,9 @@
 .poem-abyat { grid-column: 1 / 3; color: var(--muted); font-size: .9rem; }
 .poem-open { grid-row: 1 / 3; grid-column: 3; color: var(--emerald); font-weight: 600; white-space: nowrap; }
 .no-poem { color: var(--muted); }
+.quran-card { border-inline-start-color: #7a4f9a; grid-template-columns: auto 1fr; }
+.quran-card .poem-code { color: #7a4f9a; }
+.quran-note { color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
 
 .result-grid { display: grid; gap: 1.5rem; align-items: start; }
 @media (min-width: 992px) { .result-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
@@ -75,6 +78,8 @@
   &.ok polygon { fill: #155c45; stroke: #155c45; stroke-dasharray: none; }
   &.ok circle { fill: #155c45; }
   &.quote polygon { fill: #4a6fa5; stroke: #4a6fa5; stroke-dasharray: none; }
+  &.quran polygon { fill: #7a4f9a; stroke: #7a4f9a; stroke-dasharray: none; }
+  &.quran circle { fill: #7a4f9a; }
   &.quote circle { fill: #4a6fa5; }
   &.sel polygon { fill-opacity: .28; }
 }
@@ -93,6 +98,7 @@
   background: #b8860b; color: #fff; font-weight: 700; font-size: .85rem;
   .ok & { background: var(--emerald); }
   .quote & { background: #4a6fa5; }
+  .quran & { background: #7a4f9a; }
 }
 .line-body { flex: 1; min-width: 0; }
 .line-text { font-size: 1.6rem; line-height: 1.9; color: var(--ink); text-align: right; margin: 0; }

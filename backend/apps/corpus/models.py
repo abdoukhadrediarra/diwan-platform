@@ -174,3 +174,39 @@ class LineTranscription(models.Model):
     def __str__(self):
         return f"{self.line} [{self.style}]"
 
+
+
+# ---------------------------------------------------------------- the Qur'an (search by photo)
+class QuranVerse(models.Model):
+    """A verse of the Qur'an, Warsh reading (KFGQPC Uthmanic Warsh text, see apps/corpus/quran.py).
+    Kept apart from the poems: never listed, searched or shown as a khassida. The text is the source's,
+    unchanged. number 0 is the basmala heading the sura."""
+
+    sura = models.PositiveSmallIntegerField()
+    number = models.PositiveSmallIntegerField()
+    sura_name = models.CharField(max_length=80)        # "سُورَةُ اُ۬لْبَقَرَةِ", as in the source
+    text = models.TextField()
+
+    class Meta:
+        ordering = ["sura", "number"]
+        constraints = [models.UniqueConstraint(fields=["sura", "number"], name="one_quran_verse_per_number")]
+
+    def __str__(self):
+        return f"{self.sura}:{self.number}"
+
+
+class QuranPiece(models.Model):
+    """A few consecutive words of a sura, what one line of a manuscript of the Qur'an holds: search by
+    photo compares a line with these (pieces of 6, 9 and 12 words, overlapping; see quran.pieces_of)."""
+
+    sura = models.PositiveSmallIntegerField()
+    first_verse = models.PositiveSmallIntegerField()
+    last_verse = models.PositiveSmallIntegerField()
+    start = models.PositiveIntegerField()               # word index inside the sura
+    size = models.PositiveSmallIntegerField()
+    text = models.TextField()                           # with tashkeel, as in the source
+    text_plain = models.TextField()                     # normalized, for comparing
+
+    class Meta:
+        ordering = ["sura", "start", "size"]
+        indexes = [GinIndex(name="quran_piece_plain_trgm", fields=["text_plain"], opclasses=["gin_trgm_ops"])]

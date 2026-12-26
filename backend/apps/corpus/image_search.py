@@ -20,7 +20,9 @@ import urllib.request
 from django.conf import settings
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .image_match import DbIndex, LineMatch, confirmed_poems, match_page, poems_of, readable_count
+from .image_match import (DbIndex, LineMatch, confirmed_poems, match_page, poems_of, readable_count,
+                          rematch_in_suras, suras_of)
+from .quran import is_sura_code
 
 ACCEPTED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
@@ -103,16 +105,38 @@ def poem_links(codes: set[str]) -> dict[str, dict]:
     return out
 
 
-def _line_match(m: LineMatch | None, poems: dict[str, dict]) -> dict | None:
-    if m is None or m.entry.poem not in poems:
+def sura_names(numbers: set[int]) -> dict[int, str]:
+    """sura number -> its name, from the Qur'an loaded with import_quran."""
+    from .models import QuranVerse
+
+    return dict(QuranVerse.objects.filter(sura__in=numbers, number__lte=1).order_by("sura", "number")
+                .values_list("sura", "sura_name").distinct())
+
+
+def _quran_ref(e, names: dict[int, str]) -> dict:
+    sura = int(e.poem[1:])
+    return {"sura": sura, "sura_name": names.get(sura, ""), "first_verse": e.bayt_number, "last_verse": e.last}
+
+
+def _line_match(m: LineMatch | None, poems: dict[str, dict], suras: set[str], names: dict[int, str]) -> dict | None:
+    if m is None:
         return None
-    e, link = m.entry, poems[m.entry.poem]
+    e = m.entry
+    if e.kind == "quran":
+        if e.poem not in suras and not (e.poem == "Q000" and suras):
+            return None
+        return {"poem": e.poem, "kind": "quran", "bayt_number": None, "hemistich": None, "text": e.text,
+                "url": None, "score": round(m.score, 3), **_quran_ref(e, names)}
+    if e.poem not in poems:
+        return None
+    link = poems[e.poem]
     url = link["url"] + (f"#bayt-{e.bayt_number}" if e.bayt_number else "")
     return {"poem": e.poem, "kind": e.kind, "bayt_number": e.bayt_number, "hemistich": e.hemistich,
             "text": e.text, "url": url, "score": round(m.score, 3)}
 
 
-def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index=None, links=poem_links) -> dict:
+def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index=None, links=poem_links,
+                 suras=sura_names) -> dict:
     """The whole search: photo bytes in, answer for the website out.
     read / index / links can be swapped in tests (no reading service, no database)."""
     jpeg, width, height = prepare_photo(data)
@@ -120,23 +144,38 @@ def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index
     lines = [{"polygon": _points(l.get("polygon")), "baseline": _points(l.get("baseline")),
               "read": str(l.get("text") or "")} for l in raw if isinstance(l, dict)]
     readings = [l["read"] for l in lines]
-    matches, vote = match_page(readings, index or DbIndex())
+    index = index or DbIndex()
+    matches, vote = match_page(readings, index)
     # The page decides, not each line alone: a basmala or a verse of the Qur'an is quoted in many poems,
-    # so a line matching such a quote says nothing until the page's vote supports that poem.
+    # so a line matching such a quote says nothing until the page's vote supports that poem. The Qur'an
+    # itself (Warsh) competes in the same vote: a page of the Qur'an is recognised as such.
     confirmed = confirmed_poems(matches, vote, readable_count(readings))
+    confirmed_suras = {c for c in confirmed if is_sura_code(c)}
+    matches = rematch_in_suras(readings, matches, confirmed_suras, confirmed, index)
     found = [f for f in poems_of(matches) if f["code"] in confirmed]
-    poems = links(confirmed)
+    poems = links({c for c in confirmed if not is_sura_code(c)})
+    quran_numbers = {int(m.entry.poem[1:]) for m in matches if m and m.entry.kind == "quran"} - {0}
+    names = suras(quran_numbers) if quran_numbers else {}
     for i, (line, m) in enumerate(zip(lines, matches)):
         line["id"] = i
-        line["match"] = _line_match(m, poems)
-        # matched, but its poem is not on the page: show the text (with tashkeel) as a quotation, no poem
-        line["quote"] = ({"kind": m.entry.kind, "text": m.entry.text, "score": round(m.score, 3)}
-                         if m is not None and line["match"] is None else None)
+        line["match"] = _line_match(m, poems, confirmed_suras, names)
+        # matched, but its poem (or sura) is not on the page: the text with tashkeel as a quotation;
+        # a verse of the Qur'an keeps its reference (sura, verses), never a link
+        quote = None
+        if m is not None and line["match"] is None:
+            quote = {"kind": m.entry.kind, "text": m.entry.text, "score": round(m.score, 3)}
+            if m.entry.kind == "quran":
+                quote.update(_quran_ref(m.entry, names))
+        line["quote"] = quote
     found = [f for f in found if f["code"] in poems]
+    quran = [{**f, "sura_name": names.get(f["sura"], "")} for f in suras_of(matches) if f["code"] in confirmed_suras]
+    kind = ("mixed" if found and quran else "khassida" if found else "quran" if quran
+            else "unknown" if any(l["match"] or l["quote"] for l in lines) else "none")
     return {
         "image": {"width": width, "height": height},
-        "page": {"poem_found": bool(found)},
+        "page": {"poem_found": bool(found), "kind": kind},
         "poems": [{**poems[f["code"]], "abyat": f["abyat"], "lines": f["lines"], "score": f["score"]}
                   for f in found],
+        "quran": quran,
         "lines": lines,
     }

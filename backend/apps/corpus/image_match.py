@@ -43,9 +43,10 @@ def similarity(a: frozenset[str], b: frozenset[str]) -> float:
 @dataclass(frozen=True)
 class Entry:
     """Something a line of a photo can show: one hemistich of a bayt, a whole bayt
-    (hemistich=None), or a piece of a prose line (muqaddima, title, khatima)."""
-    poem: str                 # "D04K79"
-    kind: str                 # "bayt", "prose" or "title"
+    (hemistich=None), a piece of a prose line (muqaddima, title, khatima), or a piece of a sura
+    (kind "quran": poem is the sura's code "Q002", bayt_number its first verse, last its last verse)."""
+    poem: str                 # "D04K79", or "Q002" for a sura
+    kind: str                 # "bayt", "prose", "title" or "quran"
     position: int             # Line.position inside the poem
     bayt_number: int | None   # None for prose
     hemistich: int | None     # 0 = sadr, 1 = ajz (0..3 in four-hemistich poems); None = whole bayt or prose
@@ -55,6 +56,7 @@ class Entry:
     start: int                # order inside the poem: position * STRIDE + hemistich (or word / 8 for prose)
     end: int
     grams: frozenset[str] = field(compare=False, repr=False, default=frozenset())
+    last: int | None = None   # quran: the last verse the piece reaches
 
 
 STRIDE = 8          # room for 4 hemistichs of a line, or the pieces of a long prose line
@@ -104,6 +106,22 @@ def entries_of_bayt(poem: str, bayt_number: int, hemistichs: list[str], per_bayt
 
 
 MATCHED_KINDS = ("bayt", "prose", "title")
+SOURCE_KINDS = ("bayt", "quran")     # what says which poem or sura is on the page (prose is quoted everywhere)
+
+
+def query_grams(plain: str) -> tuple[frozenset[str], frozenset[str]]:
+    """A reading's trigrams as compared with the poems [0] and with the Qur'an [1] (see quran.quran_plain)."""
+    from .quran import quran_plain
+
+    return trigrams(plain), trigrams(quran_plain(plain))
+
+
+def entry_of_piece(sura: int, first: int, last: int, start: int, size: int, text: str, plain: str) -> Entry:
+    """A piece of a sura (apps/corpus/quran.py) as something a line can be matched to."""
+    from .quran import sura_code
+
+    return Entry(sura_code(sura), "quran", start, first, None, text, plain, (plain,),
+                 start, start + size - 1, trigrams(plain), last)
 
 
 def _top(scored: list[tuple[float, "Entry"]], k: int, cap: int = 40) -> list[tuple[float, "Entry"]]:
@@ -130,8 +148,12 @@ class MemoryIndex:
                 self.postings[g].append(i)
 
     @classmethod
-    def from_corpus_json(cls, folder: str, published_only: bool = True) -> "MemoryIndex":
+    def from_corpus_json(cls, folder: str, published_only: bool = True, quran_docx: str | None = None) -> "MemoryIndex":
         entries = []
+        if quran_docx:
+            from .quran import all_pieces, parse_docx
+            entries += [entry_of_piece(p.sura, p.first, p.last, p.start, p.size, p.text, p.plain)
+                        for p in all_pieces(parse_docx(quran_docx))]
         for path in sorted(glob.glob(os.path.join(folder, "*", "*.json"))):
             with open(path, encoding="utf-8") as f:
                 poem = json.load(f)
@@ -144,16 +166,17 @@ class MemoryIndex:
         return cls(entries)
 
     def candidates(self, plain: str, k: int = 8, poems: set[str] | None = None) -> list[tuple[float, Entry]]:
-        q = trigrams(plain)
+        qs = query_grams(plain)
         if poems:      # only some poems: few entries, score them all
-            scored = [(similarity(q, e.grams), e) for e in self.entries if e.poem in poems]
+            scored = [(similarity(qs[e.kind == "quran"], e.grams), e) for e in self.entries if e.poem in poems]
             return _top(scored, k)
         votes = collections.Counter()
-        for g in q:
+        for g in qs[0] | qs[1]:
             ids = self.postings.get(g, ())
             if len(ids) <= self.COMMON:
                 votes.update(ids)
-        scored = [(similarity(q, self.entries[i].grams), self.entries[i]) for i, _ in votes.most_common(120)]
+        scored = [(similarity(qs[self.entries[i].kind == "quran"], self.entries[i].grams), self.entries[i])
+                  for i, _ in votes.most_common(160)]
         return _top(scored, k)
 
     def candidates_many(self, plains: list[str], k: int = 8,
@@ -180,9 +203,23 @@ class DbIndex:
         ) x
     """
 
-    def __init__(self, threshold: float = 0.3, rows: int = 40):
+    # the same for the pieces of the Qur'an (QuranPiece)
+    QURAN_SQL = """
+        SELECT q.i, x.sura, x.first_verse, x.last_verse, x.start, x.size, x.text, x.text_plain
+        FROM unnest(%s::text[]) WITH ORDINALITY AS q(t, i)
+        CROSS JOIN LATERAL (
+            SELECT sura, first_verse, last_verse, start, size, text, text_plain
+            FROM corpus_quranpiece
+            WHERE q.t <%% text_plain AND (%s::int[] IS NULL OR sura = ANY(%s::int[]))
+            ORDER BY word_similarity(q.t, text_plain) DESC
+            LIMIT %s
+        ) x
+    """
+
+    def __init__(self, threshold: float = 0.3, rows: int = 40, quran_rows: int = 24):
         self.threshold = threshold
         self.rows = rows
+        self.quran_rows = quran_rows
 
     def candidates_many(self, plains: list[str], k: int = 8,
                         poems: set[str] | None = None) -> list[list[tuple[float, Entry]]]:
@@ -192,22 +229,35 @@ class DbIndex:
         asked = [p for p in plains if p]
         if not asked:
             return out
+        def quranic(c: str) -> bool:         # "Q001".."Q114", and "Q000" for the basmala alone
+            return c[:1] == "Q" and c[1:].isdigit()
+
+        codes = sorted(c for c in poems if not quranic(c)) if poems else None
+        suras = sorted(int(c[1:]) for c in poems if quranic(c)) if poems else None
+        rows, quran_rows = [], []
         with transaction.atomic(), connection.cursor() as cur:
             cur.execute("SET LOCAL pg_trgm.word_similarity_threshold = %s", [self.threshold])
-            only = sorted(poems) if poems else None
-            cur.execute(self.SQL, [plains, only, only, self.rows])
-            rows = cur.fetchall()
+            if codes is None or codes:
+                cur.execute(self.SQL, [plains, codes, codes, self.rows])
+                rows = cur.fetchall()
+            if suras is None or suras:
+                from .quran import quran_plain
+                cur.execute(self.QURAN_SQL, [[quran_plain(p) for p in plains], suras, suras, self.quran_rows])
+                quran_rows = cur.fetchall()
         by_line = collections.defaultdict(list)
         for i, *row in rows:
-            by_line[i - 1].append(row)
+            by_line[i - 1].append(("line", row))
+        for i, *row in quran_rows:
+            by_line[i - 1].append(("quran", row))
         for i, found in by_line.items():
-            q = trigrams(plains[i])
+            qs = query_grams(plains[i])
             seen, scored = set(), []
-            for code, position, kind, bayt, hemistichs in found:
-                for e in entries_of_line(code, position, kind, bayt, hemistichs):
+            for what, row in found:
+                es = entries_of_line(*row) if what == "line" else [entry_of_piece(*row)]
+                for e in es:
                     if e not in seen:
                         seen.add(e)
-                        scored.append((similarity(q, e.grams), e))
+                        scored.append((similarity(qs[e.kind == "quran"], e.grams), e))
             out[i] = _top(scored, k)
         return out
 
@@ -234,6 +284,9 @@ class Settings:
     confirm_vote: float = 0.2    # share of the page vote, at least (Qur'an pages: 90% under 0.13)
     run_lines: int = 3           # ... or this many abyat of the poem on the page (a run, which a page of
     run_vote: float = 0.07       #     the Qur'an does not show) with at least this share
+    quran_lines: int = 3         # a sura: this many lines of the page decoded as its verses (in order, as the
+                                 # page is decoded with the run bonus). Its vote is no guide: the basmala and
+                                 # the verses are quoted in dozens of poems, which share the vote with it.
     single_lines: int = 2        # a photo of only 1-2 readable lines (one bayt cropped) confirms with one bayt
     single_score: float = 0.5    # ... if it matches this well
 
@@ -262,6 +315,8 @@ def _link(prev: Entry | None, cur: Entry, st: Settings) -> float:
     if prev is None or prev.poem != cur.poem:
         return 0.0
     step = cur.start - prev.end
+    if cur.kind == "quran":              # pieces overlap: the next line may start a word or two early
+        return st.next_bonus if -3 <= step <= 14 else (st.near_bonus if 0 < step <= 60 else 0.0)
     if 1 <= step <= STRIDE + 2:          # the next hemistich, the next line, or one line skipped... roughly
         return st.next_bonus
     if 0 < step <= 4 * STRIDE:
@@ -324,20 +379,49 @@ def match_page(readings: list[str], index, st: Settings | None = None) -> tuple[
 
 def confirmed_poems(matches: list[LineMatch | None], vote: dict[str, float], readable: int,
                     st: Settings | None = None) -> set[str]:
-    """The poems the page as a whole supports: at least one of their abyat matched on the page, and a
-    real share of the vote of all the page's lines (match_page's second result).
+    """The poems (and suras, "Q002") the page as a whole supports: at least one of their abyat (or verse
+    pieces) matched on the page, and a real share of the vote of all the page's lines (match_page's
+    second result).
     readable: how many lines of the page had something to match (see readable_count)."""
     st = st or Settings()
     best: dict[str, float] = {}
     count: collections.Counter = collections.Counter()
     for m in matches:
-        if m and m.entry.kind == "bayt":
+        if m and m.entry.kind in SOURCE_KINDS:
             best[m.entry.poem] = max(best.get(m.entry.poem, 0.0), m.score)
             count[m.entry.poem] += 1
     if readable <= st.single_lines:
         return {p for p, score in best.items() if score >= st.single_score}
-    return {p for p in best
-            if vote.get(p, 0.0) >= st.confirm_vote or (count[p] >= st.run_lines and vote.get(p, 0.0) >= st.run_vote)}
+    from .quran import is_sura_code
+
+    # poems by the page vote; suras by their run of lines only (one verse strongly matched on a badly read
+    # khassida page could win the vote alone: measured on 26 Dec, 8 of 1,314 khassida pages)
+    out = {p for p in best
+           if (not is_sura_code(p) and (vote.get(p, 0.0) >= st.confirm_vote
+                                        or (count[p] >= st.run_lines and vote.get(p, 0.0) >= st.run_vote)))
+           or (is_sura_code(p) and count[p] >= st.quran_lines)}
+    # a page often ends one sura and starts the next: a well-matched sura next to a confirmed one is that one
+    suras = {int(p[1:]) for p in out if is_sura_code(p)}
+    out |= {p for p in best if is_sura_code(p) and best[p] >= 0.6 and ({int(p[1:]) - 1, int(p[1:]) + 1} & suras)}
+    out.discard("Q000")               # the basmala alone says nothing about which sura or poem
+    return out
+
+
+def rematch_in_suras(readings: list[str], matches: list[LineMatch | None], suras: set[str], keep: set[str],
+                     index, st: Settings | None = None) -> list[LineMatch | None]:
+    """Once the page is known to show these suras, a line matched to anything not confirmed (a poem quoting
+    the basmala or the same verse) is compared again with those suras only, and taken back if it fits."""
+    st = st or Settings()
+    if not suras:
+        return matches
+    todo = [i for i, m in enumerate(matches) if m is None or m.entry.poem not in keep]
+    plains = [normalize_for_search(readings[i] or "") for i in todo]
+    asked = [p if len(p.replace(" ", "")) >= st.min_chars else "" for p in plains]
+    out = list(matches)
+    for i, cs in zip(todo, index.candidates_many(asked, 3, suras | {"Q000"})):   # and the basmala alone
+        if cs and cs[0][0] >= max(st.accept, 0.45):
+            out[i] = LineMatch(cs[0][1], cs[0][0])
+    return out
 
 
 def readable_count(readings: list[str], st: Settings | None = None) -> int:
@@ -357,5 +441,21 @@ def poems_of(matches: list[LineMatch | None]) -> list[dict]:
     out = [{"code": p, "abyat": sorted({m.entry.bayt_number for m in ms if m.entry.bayt_number}),
             "lines": len(ms), "score": round(sum(m.score for m in ms) / len(ms), 3)}
            for p, ms in by.items()]
+    out.sort(key=lambda x: (-x["lines"], -x["score"]))
+    return out
+
+
+def suras_of(matches: list[LineMatch | None]) -> list[dict]:
+    """The suras the matched lines belong to, most lines first, with the verses seen (0 = basmala)."""
+    by = collections.defaultdict(list)
+    for m in matches:
+        if m and m.entry.kind == "quran" and m.entry.poem != "Q000":
+            by[m.entry.poem].append(m)
+    out = []
+    for code, ms in by.items():
+        verses = [v for m in ms for v in (m.entry.bayt_number, m.entry.last) if v]
+        out.append({"code": code, "sura": int(code[1:]), "first_verse": min(verses, default=0),
+                    "last_verse": max(verses, default=0), "lines": len(ms),
+                    "score": round(sum(m.score for m in ms) / len(ms), 3)})
     out.sort(key=lambda x: (-x["lines"], -x["score"]))
     return out

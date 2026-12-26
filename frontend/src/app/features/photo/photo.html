@@ -84,6 +84,20 @@
         </div>
       </div>
 
+      @if (quran().length) {
+        <div class="poems quran-block">
+          <h2 class="poems-title">{{ 'photo.quranTitle' | t }}</h2>
+          @for (q of quran(); track q.code) {
+            <div class="poem-card quran-card">
+              <span class="poem-code">{{ q.sura }}</span>
+              <span class="poem-name ar" lang="ar">{{ q.sura_name }}</span>
+              <span class="poem-abyat">{{ verses(q) }} · {{ 'photo.warsh' | t }}</span>
+            </div>
+          }
+          <p class="quran-note">{{ (poems().length ? 'photo.quranMixed' : 'photo.quranNote') | t }}</p>
+        </div>
+      }
+
       @if (poems().length) {
         <div class="poems">
           <h2 class="poems-title">{{ (poems().length > 1 ? 'photo.poemsMany' : 'photo.poemsOne') | t }}</h2>
@@ -99,10 +113,10 @@
             </a>
           }
         </div>
-      } @else {
+      } @else if (!quran().length) {
         <div class="alert alert-light no-poem">
-          <strong>{{ 'photo.noPoemTitle' | t }}</strong><br>
-          {{ (quotes() > 0 ? 'photo.noPoemQuotes' : 'photo.noPoem') | t }}
+          <strong>{{ (pageKind() === 'none' ? 'photo.noTextTitle' : 'photo.noPoemTitle') | t }}</strong><br>
+          {{ (pageKind() === 'none' ? 'photo.noText' : quotes() > 0 ? 'photo.noPoemQuotes' : 'photo.noPoem') | t }}
         </div>
       }
 
@@ -113,7 +127,8 @@
               <img [src]="p.url" [alt]="'photo.alt' | t" class="photo-img">
               <svg class="photo-svg" [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
                 @for (v of lines(); track v.n) {
-                  <g class="line" [class.ok]="v.line.match" [class.quote]="!v.line.match && v.line.quote"
+                  <g class="line" [class.ok]="v.line.match && v.line.match.kind !== 'quran'"
+                     [class.quran]="v.line.match?.kind === 'quran'" [class.quote]="!v.line.match && v.line.quote"
                      [class.sel]="selected() === v.n" (click)="select(v.n, true)">
                     <polygon [attr.points]="v.points" [attr.stroke-width]="stroke()" />
                     <circle [attr.cx]="v.box.x1" [attr.cy]="v.box.y0" [attr.r]="badge() * .62" />
@@ -135,7 +150,8 @@
 
         <ol class="line-list">
           @for (v of lines(); track v.n) {
-            <li class="line-item" [id]="'photo-line-' + v.n" [class.ok]="v.line.match"
+            <li class="line-item" [id]="'photo-line-' + v.n" [class.ok]="v.line.match && v.line.match.kind !== 'quran'"
+                [class.quran]="v.line.match?.kind === 'quran'"
                 [class.quote]="!v.line.match && v.line.quote" [class.sel]="selected() === v.n"
                 (click)="select(v.n)">
               <span class="line-n">{{ v.n }}</span>
@@ -143,7 +159,8 @@
                 @if (v.line.match; as m) {
                   <p class="line-text ar" lang="ar">{{ m.text }}</p>
                   <p class="line-meta">
-                    <span>{{ m.poem }} · {{ kindLabel(m) }}</span>
+                    <span>@if (m.kind === 'quran') { <span class="ar" lang="ar">{{ m.sura_name }}</span> · {{ kindLabel(m) }} }
+                          @else { {{ m.poem }} · {{ kindLabel(m) }} }</span>
                     @if (v.link; as l) {
                       <a [routerLink]="l.path" [queryParams]="l.bayt ? { bayt: l.bayt } : {}" (click)="$event.stopPropagation()">
                         {{ 'photo.openBayt' | t }} →
@@ -152,7 +169,10 @@
                   </p>
                 } @else if (v.line.quote; as q) {
                   <p class="line-text ar" lang="ar">{{ q.text }}</p>
-                  <p class="line-meta"><span>{{ 'photo.quote' | t }}</span></p>
+                  <p class="line-meta"><span>
+                    @if (q.kind === 'quran') { {{ 'photo.quranQuote' | t }} · @if (q.sura) { <span class="ar" lang="ar">{{ q.sura_name }}</span> · } {{ verses(q) }} }
+                    @else { {{ 'photo.quote' | t }} }
+                  </span></p>
                 } @else {
                   <p class="line-missing">{{ 'photo.notFound' | t }}</p>
                   <p class="line-read ar" lang="ar">{{ v.line.read }}</p>

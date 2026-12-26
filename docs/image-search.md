@@ -262,3 +262,66 @@ AHDQ styles, 2 pages of the unseen book Ashinu_muhjamatan; images up to 2000x285
 
 So the reader gets **4 GiB** on Azure Container Apps (see `docs/hosting.md`; first planned as 3 GiB on Cloud Run). Not yet measured on Linux, nor with
 the new recognition model. The slowest page plus waking up (~35 s) stays under the API's 180 s limit.
+
+## 12. The Qur'an in the index, and what the page says (26 Dec 2026)
+
+The visitors are people who hold Senegalese manuscripts (khassidas, copies of the Qur'an, Wolof
+ajami) and want to know what they are. So a photo gets one of these answers (`page.kind`):
+
+| What the photo shows | `page.kind` | What the page says |
+|---|---|---|
+| A khassida of the corpus | `khassida` | the poem, its diwan and each bayt, with links |
+| A khassida that also holds a passage of the Qur'an | `mixed` | the same, plus the sura and verses |
+| A page of the Qur'an | `quran` | "Qur'an, Warsh reading: sura, verses a–b"; not a khassida, no link |
+| Lines matching only quotations (basmala, a verse) | `unknown` | no poem of the corpus on this page |
+| Nothing matched (Latin text, another book, a blurred photo) | `none` | no text of the corpus or the Qur'an recognised |
+
+### Source
+
+The Qur'an is the KFGQPC Uthmanic Warsh text, version 2.1 (King Fahd Glorious Qur'an Printing
+Complex), the same text the AHDQ labels were made from. Copies made in Senegal follow the Warsh
+reading. Verses are numbered as Warsh counts them (6,214), which differs from the Hafs numbering
+most websites use: the page says "Warsh numbering". The source file is not in the repository;
+load it with
+
+```powershell
+python manage.py import_quran "C:\...\UthmanicWarsh_V21\UthmanicWarsh V21.docx"
+```
+
+(`apps/corpus/quran.py`, `import_quran`). It checks 114 suras and 6,214 verses before writing, and
+replaces what was loaded before. Tables `QuranVerse` (the text, unchanged) and `QuranPiece` (pieces of
+6, 9 and 12 words, every 2 words, 115,704 rows, 83 MB with the trigram index). The Qur'an is never
+listed, searched as text or shown as a poem.
+
+### How a page is decided
+
+- Each sura is a source next to the poems ("Q002" for al-Baqara). A line can match a piece of a sura;
+  consecutive lines on consecutive pieces get the same bonus as consecutive abyat.
+- Spelling: the Uthmanic text writes a small alef where copies and the poems write a full one
+  («العٰلمين» / «العالمين»), and the reverse is as common («الرحمن»). Lines are compared with the
+  Qur'an without the alefs inside words (`quran_plain`), on both sides. Matching with the poems is unchanged.
+- A sura is confirmed by **3 or more lines** of the page decoded as its verses. Its share of the page vote
+  is no guide: the basmala and the verses are quoted in dozens of poems, which share the vote with it.
+  A sura right before or after a confirmed one, with a line matching at 0.6 or more, is confirmed too
+  (a page often ends one sura and starts the next).
+- Once a sura is confirmed, lines matched to poems that only quote it are compared again with that sura.
+- The basmala alone is a piece of its own ("Q000"): a basmala line is shown as "Basmala", never as one of
+  the 113 suras it heads, and never confirms anything.
+- A verse quoted on a khassida page keeps its reference (sura, verses) as a quotation, without a link.
+
+### Measured (26 Dec 2026)
+
+Corpus in memory with the Qur'an (`MemoryIndex.from_corpus_json(..., quran_docx=...)`):
+
+| Test | Result |
+|---|---|
+| 50 AHDQ test pages, read by the live reader | 50/50 said "Qur'an", right sura 50/50, 483 of 486 verses found, 1 verse shown that is not on the page, no poem shown |
+| 639 AHDQ pages, true text | 639/639 "Qur'an", no poem |
+| 1,314 khassida pages (saved readings) | right poem still shown 98.2% (757/771; 98.1% before the Qur'an was added) |
+| Khassida pages showing a sura | 10 at first; 8 came from one strongly matched verse winning the page vote, so suras are now confirmed by their run of lines only. The 2 left have a run of verse lines: Walaqad_karamna p1 (al-Isra 17:69–71; the khassida is named after 17:70) and Radiitu p1 (an-Nisa 4:74, next to D02K40, "mixed") |
+| A French and an English printed page | "none": 0 lines matched |
+
+The fine-tuned reading model has forgotten Latin script: its alphabet still has all 1,627 symbols of the base
+PP-OCRv6 (Latin included), but on a printed French page it writes Arabic letters with 0.7–0.8 confidence. Such
+pages are still answered correctly ("none": nothing matches). To read Latin, either keep the base model as a
+fallback in the reader, or fine-tune again with Latin lines mixed in (replay).

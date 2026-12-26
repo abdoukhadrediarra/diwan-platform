@@ -10,13 +10,21 @@ import { API_BASE_URL } from '../api';
 
 export type PageType = 'auto' | 'booklet' | 'manuscript';
 
-export interface PhotoMatch {
-  poem: string;                 // "D04K79"
-  kind: 'bayt' | 'prose' | 'title';
+/** Where a verse of the Qur'an is (Warsh numbering; verse 0 = the basmala heading a sura, sura 0 = the basmala alone). */
+export interface QuranRef {
+  sura: number;
+  sura_name: string;            // "سُورَةُ اُ۬لْبَقَرَةِ", as in the KFGQPC Warsh text
+  first_verse: number;
+  last_verse: number;
+}
+
+export interface PhotoMatch extends Partial<QuranRef> {
+  poem: string;                 // "D04K79", or "Q002" for a sura of the Qur'an
+  kind: 'bayt' | 'prose' | 'title' | 'quran';
   bayt_number: number | null;
   hemistich: number | null;     // 0 sadr, 1 ajz (0-3 in four-hemistich poems), null: the whole bayt or prose
   text: string;                 // the hemistich from the database, with tashkeel
-  url: string;                  // "/diwans/diwan-04/079#bayt-12"
+  url: string | null;           // "/diwans/diwan-04-.../079-...#bayt-12"; null for the Qur'an
   score: number;
 }
 
@@ -28,7 +36,7 @@ export interface PhotoLine {
   match: PhotoMatch | null;     // null: nothing close enough, or its poem is not on the page; never a guess
   /** Matched a text the poems quote (basmala, a verse of the Qur'an...) but the page does not support
    *  that poem: the text with tashkeel, without a poem. */
-  quote?: { kind: 'bayt' | 'prose' | 'title'; text: string; score: number } | null;
+  quote?: ({ kind: 'bayt' | 'prose' | 'title' | 'quran'; text: string; score: number } & Partial<QuranRef>) | null;
 }
 
 export interface PhotoPoem {
@@ -45,8 +53,10 @@ export interface PhotoPoem {
 export interface PhotoSearchResponse {
   image: { width: number; height: number };
   /** The page's verdict, from the vote of all its lines: does it show a poem of the corpus? */
-  page?: { poem_found: boolean };
+  page?: { poem_found: boolean; kind?: 'khassida' | 'quran' | 'mixed' | 'unknown' | 'none' };
   poems: PhotoPoem[];
+  /** Suras of the Qur'an the page shows (Warsh reading). Not khassidas: no link. */
+  quran?: (QuranRef & { code: string; lines: number; score: number })[];
   lines: PhotoLine[];
 }
 

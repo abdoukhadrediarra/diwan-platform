@@ -62,7 +62,7 @@ export class PhotoPage {
           line,
           points: line.polygon.map((p) => p.join(',')).join(' '),
           box: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) },
-          link: line.match ? this.linkOf(line.match) : null,
+          link: line.match?.url ? this.linkOf(line.match) : null,   // the Qur'an: no link
         };
       });
   });
@@ -70,6 +70,8 @@ export class PhotoPage {
   readonly found = computed(() => this.lines().filter((l) => l.line.match).length);
   readonly quotes = computed(() => this.lines().filter((l) => !l.line.match && l.line.quote).length);
   readonly poems = computed<PhotoPoem[]>(() => this.answer()?.poems ?? []);
+  readonly quran = computed(() => this.answer()?.quran ?? []);
+  readonly pageKind = computed(() => this.answer()?.page?.kind ?? (this.poems().length ? 'khassida' : 'unknown'));
   readonly viewBox = computed(() => {
     const img = this.answer()?.image;
     return img ? `0 0 ${img.width} ${img.height}` : '0 0 1 1';
@@ -158,7 +160,16 @@ export class PhotoPage {
     return Math.max(14, Math.min(height * 0.55, width / Math.max(8, text.length * 0.5)));
   }
 
+  /** "Al-Baqara (2), verses 3–5", "Basmala", in the language chosen; the sura name stays in Arabic in the template. */
+  verses(r: { sura?: number; first_verse?: number; last_verse?: number }): string {
+    if (!r.sura) return this.lang.t('photo.basmala');
+    const a = r.first_verse ?? 0, b = r.last_verse ?? a;
+    const one = (v: number) => (v === 0 ? this.lang.t('photo.basmala') : String(v));
+    return a === b ? `${this.lang.t('photo.verse')} ${one(a)}` : `${this.lang.t('photo.verses')} ${one(a)}–${b}`;
+  }
+
   kindLabel(m: PhotoMatch): string {
+    if (m.kind === 'quran') return `${this.lang.t('photo.quranShort')} · ${this.verses(m)}`;
     if (m.kind !== 'bayt') return this.lang.t(m.kind === 'title' ? 'photo.kind.title' : 'photo.kind.prose');
     const half = m.hemistich === null ? '' : ` · ${this.lang.t(m.hemistich % 2 === 0 ? 'photo.sadr' : 'photo.ajz')}`;
     return `${this.lang.t('photo.bayt')} ${m.bayt_number}${half}`;
@@ -175,7 +186,7 @@ export class PhotoPage {
   // ------------------------------------------------------------------ helpers
   /** "/diwans/diwan-04/079#bayt-12" -> the poem's address and the bayt to open it at (?bayt=12). */
   private linkOf(m: PhotoMatch): { path: string; bayt: number | null } {
-    return { path: m.url.split('#')[0], bayt: m.kind === 'bayt' ? m.bayt_number : null };
+    return { path: (m.url ?? '').split('#')[0], bayt: m.kind === 'bayt' ? m.bayt_number : null };
   }
 
   private fail(key: string, text = ''): void {
