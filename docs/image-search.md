@@ -345,3 +345,30 @@ The check costs 3.5–4.5 s on an Arabic page on a laptop CPU (the 4 sample line
 Arabic-script pages keep exactly the reading measured above (the base model's reading of the sample is thrown
 away). A page mixing scripts (Arabic text, French notes) is decided as a whole; reading line by line would double
 the time and is left for later.
+
+## 13. Two-column pages and the text drawn on the photo (26 Dec 2026)
+
+**The bug.** On a page with two hemistich columns separated by a vertical rule (Diwan 1, Diwan 2), the
+booklet line finder gives whole rows. They are read well, but a row holds two hemistichs and the search
+can match it to only one: the other column disappeared from the answer (a Diwan 2 photo of D02K04 showed
+12 lines instead of 20). In `auto`, the booklet finder often wins on these pages, because a whole row
+gives more confident characters than one hemistich.
+
+**The fix (reader, `split_columns` in `inference/app.py`).** The vertical rule is found on the ink: a stroke
+at least 20 % of the page tall, at most 3 % wide, in the middle 30–70 % of the width. Every line crossing it
+(with at least 8 % of the width on each side) is cut in two along the rule, right half first, and each half
+is read alone. This is done for both line finders before they are compared.
+
+| Check | Result |
+|---|---|
+| where a rule is found (test pages, up to 15 per group) | all Diwan 1 pages and the D02K04 photo; no AHDQ page, no booklet page |
+| D02K04 photo | 20 lines, all matched in order: 4 opening lines, bayts 1–4 (4 hemistichs each) |
+| 6 Diwan 1 test pages, best similarity per true line (diacritics removed) | 0.806 → **0.974** (146 lines); 3 pages fixed (0.66 → 0.96–0.99), 3 unchanged |
+
+**The drawing (Google Lens principles, chosen by the user after comparing with Lens on the same pages).**
+The outlines are no longer drawn (they stay as invisible places to tap; the line chosen is outlined). Each line
+gets a paper-coloured patch, around its baseline, with the text on it: the corpus text with tashkeel, coloured as
+the line (green poem, purple Qur'an, blue quotation), or, for a line not found, the text read, in grey. A short
+text is not stretched more than about 15 % past its natural width. A switch on the photo, "Afficher le texte
+original", shows the manuscript as it is. On the same two pages Lens read the D02K04 rows mostly wrong
+("روبن رب العلمين", "تاجها العرش"); our reader gives the 20 lines of the corpus.

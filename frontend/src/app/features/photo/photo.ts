@@ -15,6 +15,7 @@ interface ViewLine {
   line: PhotoLine;
   points: string;               // SVG polygon
   box: { x0: number; y0: number; x1: number; y1: number };
+  base: number;                 // height of the line's baseline: the text drawn on the photo sits on it
   link: { path: string; bayt: number | null } | null;
 }
 
@@ -62,6 +63,9 @@ export class PhotoPage {
           line,
           points: line.polygon.map((p) => p.join(',')).join(' '),
           box: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) },
+          base: line.baseline.length
+            ? line.baseline.reduce((s, p) => s + p[1], 0) / line.baseline.length
+            : Math.max(...ys) - (Math.max(...ys) - Math.min(...ys)) * 0.3,
           link: line.match?.url ? this.linkOf(line.match) : null,   // the Qur'an: no link
         };
       });
@@ -152,12 +156,31 @@ export class PhotoPage {
     }
   }
 
-  /** Font size of the bayt written under its line: as big as fits the line's width and height. */
+  /** The text written over a line of the photo, as Google Lens does: the corpus text (with tashkeel)
+   *  when the line was found, the text read on a Latin page; nothing otherwise. */
+  overlayText(v: ViewLine): string | null {
+    return v.line.match?.text ?? v.line.quote?.text ?? (v.line.read || null);   // not found: what was read, in grey
+  }
+
+  /** The patch covers the line's band around its baseline, not the whole outline (outlines of
+   *  neighbouring lines overlap); the text sits on the baseline. */
+  patchTop(v: ViewLine): number {
+    return Math.max(v.box.y0, v.base - this.textSize(v) * 1.45);
+  }
+  patchHeight(v: ViewLine): number {
+    return Math.min(v.box.y1, v.base + this.textSize(v) * 0.95) - this.patchTop(v);
+  }
+
+  /** Font size of that text: about the height of the written line (ascenders included). */
   textSize(v: ViewLine): number {
-    const text = v.line.match?.text ?? v.line.quote?.text ?? '';
-    const width = v.box.x1 - v.box.x0;
-    const height = Math.max(12, v.box.y1 - v.box.y0);
-    return Math.max(14, Math.min(height * 0.55, width / Math.max(8, text.length * 0.5)));
+    return Math.max(12, (v.box.y1 - v.box.y0) * 0.45);
+  }
+
+  /** Width given to that text: the line's width, but never stretched much past its own width
+   *  (estimated: ~0.45 em a letter, tashkeel not counted), so short texts keep their letter spacing. */
+  textWidth(v: ViewLine, text: string): number {
+    const letters = text.replace(/[\u064B-\u0652\u0670]/g, '').length;
+    return Math.min((v.box.x1 - v.box.x0) * 0.96, letters * this.textSize(v) * 0.45 * 1.15);
   }
 
   /** "Al-Baqara (2), verses 3–5", "Basmala", in the language chosen; the sura name stays in Arabic in the template. */

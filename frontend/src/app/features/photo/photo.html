@@ -76,10 +76,6 @@
           · {{ seconds() }} s
         </p>
         <div class="result-actions">
-          <label class="form-check form-switch m-0">
-            <input class="form-check-input" type="checkbox" [checked]="showText()" (change)="showText.set(!showText())">
-            <span class="form-check-label">{{ 'photo.showText' | t }}</span>
-          </label>
           <button type="button" class="btn btn-primary btn-sm" (click)="again()">{{ 'photo.again' | t }}</button>
         </div>
       </div>
@@ -130,21 +126,30 @@
           @if (photo(); as p) {
             <div class="photo-stack">
               <img [src]="p.url" [alt]="'photo.alt' | t" class="photo-img">
+              <!-- on the photo, as Google Lens does: the text found, or the manuscript as it is -->
+              <label class="original-switch">
+                <span>{{ 'photo.showOriginal' | t }}</span>
+                <input type="checkbox" role="switch" [checked]="!showText()" (change)="showText.set(!showText())">
+                <span class="knob" aria-hidden="true"></span>
+              </label>
               <svg class="photo-svg" [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
                 @for (v of lines(); track v.n) {
                   <g class="line" [class.ok]="v.line.match && v.line.match.kind !== 'quran'"
                      [class.quran]="v.line.match?.kind === 'quran'" [class.quote]="!v.line.match && v.line.quote"
                      [class.sel]="selected() === v.n" (click)="select(v.n, true)">
-                    <polygon [attr.points]="v.points" [attr.stroke-width]="stroke()" />
+                    <polygon class="hit" [attr.points]="v.points" [attr.stroke-width]="stroke()" />
+                    @if (showText() && overlayText(v); as text) {
+                      <!-- a paper-coloured patch over the line, the text on it (Google Lens style) -->
+                      <rect class="patch" [attr.x]="v.box.x0" [attr.y]="patchTop(v)" [attr.width]="v.box.x1 - v.box.x0"
+                            [attr.height]="patchHeight(v)" [attr.rx]="textSize(v) * 0.25" />
+                      <text class="over" [class.unread]="!v.line.match && !v.line.quote" [attr.x]="(v.box.x0 + v.box.x1) / 2" [attr.y]="v.base"
+                            [attr.font-size]="textSize(v)"
+                            [attr.textLength]="textWidth(v, text)" lengthAdjust="spacingAndGlyphs"
+                            text-anchor="middle" [attr.direction]="pageKind() === 'latin' ? 'ltr' : 'rtl'">{{ text }}</text>
+                    }
                     <circle [attr.cx]="v.box.x1" [attr.cy]="v.box.y0" [attr.r]="badge() * .62" />
                     <text class="badge-n" [attr.x]="v.box.x1" [attr.y]="v.box.y0" [attr.font-size]="badge() * .75"
                           text-anchor="middle" dominant-baseline="central">{{ v.n }}</text>
-                    @if (showText() && (v.line.match?.text ?? v.line.quote?.text); as text) {
-                      <rect class="band" [attr.x]="v.box.x0" [attr.y]="v.box.y1"
-                            [attr.width]="v.box.x1 - v.box.x0" [attr.height]="textSize(v) * 1.5" />
-                      <text class="band-text" [attr.x]="(v.box.x0 + v.box.x1) / 2" [attr.y]="v.box.y1 + textSize(v) * 1.08"
-                            [attr.font-size]="textSize(v)" text-anchor="middle" direction="rtl">{{ text }}</text>
-                    }
                   </g>
                 }
               </svg>

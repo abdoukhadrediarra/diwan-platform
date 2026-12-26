@@ -152,6 +152,60 @@ def booklet_lines(img: Image.Image) -> list[dict]:
 SEGMENTERS = {"booklet": booklet_lines, "manuscript": kraken_lines}
 
 
+# ---------------------------------------------------------------- two columns
+def column_rules(bgr: np.ndarray) -> list[tuple[int, int, int, int]]:
+    """Vertical rules between the two hemistich columns: (x0, x1, y0, y1).
+    Long, thin, upright strokes in the middle of the page; letters never stand that tall."""
+    ink = ink_mask(bgr)
+    h, w = ink.shape
+    tall = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(15, int(0.08 * h)))))
+    n, _, stats, _ = cv2.connectedComponentsWithStats(tall)
+    rules = []
+    for x, y, bw, bh, _area in stats[1:n]:
+        if bh >= 0.2 * h and bw <= 0.03 * w and 0.3 * w <= x + bw / 2 <= 0.7 * w:
+            rules.append((int(x), int(x + bw), int(y), int(y + bh)))
+    return rules
+
+
+def split_columns(img: Image.Image, lines: list[dict]) -> list[dict]:
+    """A row crossing a column rule holds two hemistichs: it becomes two lines, the right one first
+    (Arabic reading order). Measured 26 Dec on a Diwan 2 page (D02K04): the booklet finder gave whole
+    rows, read perfectly, but each row could only be matched to one hemistich, so the left column was lost."""
+    if not lines:
+        return lines
+    from shapely.geometry import LineString, Polygon, box
+
+    bgr = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR)
+    rules = column_rules(bgr)
+    if not rules:
+        return lines
+    margin = 0.08 * img.width
+    out = []
+    for line in lines:
+        xs = [p[0] for p in line["baseline"]]
+        ymid = sum(p[1] for p in line["baseline"]) / len(line["baseline"])
+        rule = next((r for r in rules if r[2] - 20 <= ymid <= r[3] + 20
+                     and min(xs) < r[0] - margin and max(xs) > r[1] + margin), None)
+        if rule is None:
+            out.append(line)
+            continue
+        poly, base = Polygon(line["boundary"]).buffer(0), LineString(line["baseline"])
+        halves = []
+        for side in (box(rule[1], -1, img.width + 1, img.height + 1), box(-1, -1, rule[0], img.height + 1)):
+            part, bl = poly.intersection(side), base.intersection(side)
+            if part.is_empty or bl.is_empty:
+                continue
+            if part.geom_type != "Polygon":
+                part = max(getattr(part, "geoms", [part]), key=lambda g: g.area)
+            if bl.geom_type != "LineString":
+                bl = max(getattr(bl, "geoms", [bl]), key=lambda g: g.length)
+            if part.geom_type == "Polygon" and bl.geom_type == "LineString" and bl.length > 10:
+                halves.append({"boundary": [[int(x), int(y)] for x, y in part.exterior.coords],
+                               "baseline": [[int(x), int(y)] for x, y in bl.coords]})
+        out.extend(halves if len(halves) == 2 else [line])
+    return out
+
+
 def recognize(page: Image.Image, lines: list[dict], model=None) -> list[dict]:
     """PP-OCRv6 on each line (the fine-tuned one unless another is given); text in reading order
     (bidi on), with the model's mean confidence."""
@@ -211,7 +265,7 @@ def read_page(img: Image.Image, mode: str = "auto") -> tuple[str, str, list[dict
     page = img.convert("RGB")
     tried = {}
     for name in (SEGMENTERS if mode == "auto" else [mode]):
-        tried[name] = recognize(page, SEGMENTERS[name](img))
+        tried[name] = recognize(page, split_columns(img, SEGMENTERS[name](img)))
     best = max(tried, key=lambda n: quality(tried[n]))
     lines = tried[best]
     if is_latin_page(page, lines):
