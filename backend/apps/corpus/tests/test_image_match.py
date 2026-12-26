@@ -1,7 +1,8 @@
 """python manage.py test apps.corpus.tests.test_image_match   (needs no database)"""
 from django.test import SimpleTestCase
 
-from apps.corpus.image_match import MemoryIndex, entries_of_bayt, entries_of_line, match_page, poems_of
+from apps.corpus.image_match import (LineMatch, MemoryIndex, confirmed_poems, entries_of_bayt, entries_of_line,
+                                     match_page, poems_of)
 
 POEM_A = [  # D09K01, five abyat
     ("حَمِدْتُ رَبِّي خَالِقَ الْأَكْوَانِ", "مُنَزِّلَ الْفُرْقَانِ وَالْبَيَانِ"),
@@ -72,3 +73,27 @@ class MatchPageTest(SimpleTestCase):
         matches, _ = match_page(reads, self.idx)
         self.assertEqual([m.entry.poem for m in matches], ["D09K01", "D09K01", "D09K02", "D09K02"])
         self.assertEqual([p["code"] for p in poems_of(matches)], ["D09K01", "D09K02"])
+
+
+class ConfirmedPoemsTest(SimpleTestCase):
+    """The page decides which poems are on it, from the vote of all its lines."""
+
+    def setUp(self):
+        self.idx = index()
+
+    def test_clean_page_confirms_its_poem(self):
+        reads = [h for bayt in POEM_A[1:4] for h in bayt]
+        matches, vote = match_page(reads, self.idx)
+        self.assertEqual(confirmed_poems(matches, vote, len(reads)), {"D09K01"})
+
+    def test_quotes_spread_over_many_poems_confirm_none(self):
+        # a page of the Qur'an: each line matches a quotation in a different poem, one of them a bayt
+        bayt = next(e for e in self.idx.entries if e.poem == "D09K02" and e.kind == "bayt")
+        matches = [LineMatch(bayt, 0.62), None, None, None, None, None]
+        vote = {"D09K02": 0.08, "D01K57": 0.3, "D01K83": 0.3, "D02K10": 0.32}
+        self.assertEqual(confirmed_poems(matches, vote, readable=6), set())
+
+    def test_photo_of_one_bayt(self):
+        bayt = next(e for e in self.idx.entries if e.poem == "D09K02" and e.kind == "bayt")
+        self.assertEqual(confirmed_poems([LineMatch(bayt, 0.8)], {"D09K02": 1.0}, readable=1), {"D09K02"})
+        self.assertEqual(confirmed_poems([LineMatch(bayt, 0.35)], {"D09K02": 1.0}, readable=1), set())

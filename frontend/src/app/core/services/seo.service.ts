@@ -71,14 +71,19 @@ export class SeoService {
    * The query string (?bayt=12) is kept.
    */
   useAddress(path: string): void {
-    const current = this.currentPath();
-    if (current === path || safeDecode(current) === path) return;
-    const url = this.request?.url ?? this.document.location?.href ?? '';
+    // In the browser, during a navigation inside the site the address bar still shows the previous page
+    // (/photo, /favoris): read the address the router is going to instead, or ?bayt= would be lost.
+    const nav = this.request ? null : this.router.getCurrentNavigation();
+    const target = nav ? this.router.serializeUrl(nav.finalUrl ?? nav.extractedUrl) : null;
+    const url = this.request?.url ?? target ?? this.document.location?.href ?? '';
+    let current = '/';
     let rest = '';
     try {
-      const u = new URL(url);
+      const u = new URL(url, 'http://localhost');
+      current = u.pathname;
       rest = u.search + u.hash;
     } catch { /* keep no query */ }
+    if (current === path || safeDecode(current) === path) return;
     if (this.request && this.responseInit) {
       this.responseInit.status = 301;
       const headers = this.responseInit.headers;

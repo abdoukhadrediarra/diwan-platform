@@ -52,9 +52,10 @@ A small FastAPI app with no database, in its own folder (for example `inference/
 ```json
 {
   "image": {"width": 2480, "height": 3508},
+  "page": {"poem_found": true},
   "poems": [
     {"code": "D04K79", "title": "…", "diwan": "diwan-04", "slug": "079",
-     "url": "/diwans/diwan-04/079", "abyat": [12, 13, 14, 15], "score": 0.91}
+     "url": "/diwans/diwan-04-…/079-…", "abyat": [12, 13, 14, 15], "score": 0.91}
   ],
   "lines": [
     {
@@ -66,11 +67,12 @@ A small FastAPI app with no database, in its own folder (for example `inference/
         "poem": "D04K79", "kind": "bayt", "bayt_number": 12,
         "hemistich": 0,
         "text": "the hemistich from the database, with tashkeel",
-        "url": "/diwans/diwan-04/079#bayt-12",
+        "url": "/diwans/diwan-04-…/079-…#bayt-12",
         "score": 0.87
       }
     },
-    {"id": 1, "polygon": [], "baseline": [], "read": "…", "match": null}
+    {"id": 1, "polygon": [], "baseline": [], "read": "…", "match": null,
+     "quote": {"kind": "prose", "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "score": 0.95}}
   ]
 }
 ```
@@ -78,6 +80,19 @@ A small FastAPI app with no database, in its own folder (for example `inference/
 - `kind`: `"bayt"`, or `"prose"` / `"title"` for a line of the opening or closing text. Prose has `bayt_number: null`, and its `url` goes to the poem without `#bayt-`.
 - `hemistich`: 0 for the sadr, 1 for the ajz (0–3 in four-hemistich poems), and `null` when one line of the photo holds the whole bayt, or for prose.
 - `poems[]` also gives `title`, `diwan`, `slug`, `lines` (how many lines of the photo are abyat of it) and `score`. Only abyat count here, because prose such as the basmala opens many poems.
+- `url`: the full readable address of the poem (as the website links it), so no redirect is needed.
+- **The page decides, not each line alone** (`confirmed_poems` in `image_match.py`, added 26 Dec 2026). A basmala,
+  a verse of the Qur'an or the salawat are quoted in many poems, so a page of the Qur'an matches such quotes line
+  by line. A poem is kept only if it has at least one bayt on the page **and** a real share of the vote of all
+  the page's lines: share ≥ 0.2, or ≥ 0.07 with 3+ of its abyat on the page (a run, which a Qur'an page does
+  not show). A photo of only 1–2 readable lines keeps a bayt that matches at ≥ 0.5.
+  - A line matched to a poem the page does not support gets `match: null` and `quote`: the text with tashkeel,
+    shown as "text quoted in the poems", without a poem or a link.
+  - `page.poem_found: false`: no poem is confirmed; the website says the page shows no poem of the corpus.
+  - Measured on 26 Dec 2026 (saved readings of 1,312 khassida pages; the 639 AHDQ Qur'an pages of
+    `combined_dataset` with their true text, as if read perfectly, the hardest case): Qur'an pages showing a
+    poem 57.3% → 2.5%; khassida pages still showing their right poem 98.1% (of those where it was found);
+    0.9% of the right abyat lose their link.
 - `match: null`: no bayt is close enough. The frontend shows nothing under that line, or only "not found"; it never shows a guess.
 - All coordinates are in the pixels of the original photo, after its rotation is fixed. The frontend draws them with an SVG whose `viewBox` is `0 0 width height`, laid over the `<img>`, so the drawing follows the photo at any screen size.
 

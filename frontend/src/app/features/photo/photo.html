@@ -1,0 +1,169 @@
+<section class="section photo-page">
+  <div class="container">
+    <app-breadcrumb [items]="[{ label: ('nav.home' | t), link: '/' }, { label: ('photo.title' | t) }]" />
+
+    <header class="photo-head">
+      <p class="photo-kicker">{{ 'photo.kicker' | t }}</p>
+      <h1 class="photo-title">{{ 'photo.heading' | t }}</h1>
+      <p class="photo-desc">{{ 'photo.desc' | t }}</p>
+    </header>
+
+    @if (phase() === 'idle' || phase() === 'error') {
+      <div class="upload-card">
+        <div class="page-type" role="radiogroup" [attr.aria-label]="'photo.type' | t">
+          <span class="page-type-label">{{ 'photo.type' | t }}</span>
+          <button type="button" class="type-pill" role="radio" [attr.aria-checked]="pageType() === 'auto'"
+                  [class.active]="pageType() === 'auto'" (click)="pageType.set('auto')">{{ 'photo.type.auto' | t }}</button>
+          <button type="button" class="type-pill" role="radio" [attr.aria-checked]="pageType() === 'booklet'"
+                  [class.active]="pageType() === 'booklet'" (click)="pageType.set('booklet')">{{ 'photo.type.booklet' | t }}</button>
+          <button type="button" class="type-pill" role="radio" [attr.aria-checked]="pageType() === 'manuscript'"
+                  [class.active]="pageType() === 'manuscript'" (click)="pageType.set('manuscript')">{{ 'photo.type.manuscript' | t }}</button>
+        </div>
+
+        <div class="drop-zone" [class.dragging]="dragging()"
+             (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+          <span class="drop-icon" aria-hidden="true">📷</span>
+          <p class="drop-text">{{ 'photo.drop' | t }}</p>
+          <div class="drop-actions">
+            <label class="btn btn-primary">
+              {{ 'photo.camera' | t }}
+              <input type="file" accept="image/*" capture="environment" class="visually-hidden" (change)="onFile($event)">
+            </label>
+            <label class="btn btn-outline-secondary">
+              {{ 'photo.choose' | t }}
+              <input type="file" accept="image/*,.heic,.heif" class="visually-hidden" (change)="onFile($event)">
+            </label>
+          </div>
+        </div>
+
+        <ul class="tips">
+          <li>{{ 'photo.tip.flat' | t }}</li>
+          <li>{{ 'photo.tip.light' | t }}</li>
+          <li>{{ 'photo.tip.whole' | t }}</li>
+        </ul>
+        <p class="privacy">🔒 {{ 'photo.privacy' | t }}</p>
+
+        @if (phase() === 'error') {
+          <div class="alert alert-warning photo-error" role="alert">
+            <strong>{{ errorKey() | t }}</strong>
+            @if (errorText()) { <br><span>{{ errorText() }}</span> }
+          </div>
+        }
+      </div>
+    }
+
+    @if (phase() === 'reading') {
+      <div class="reading" role="status" aria-live="polite">
+        @if (photo(); as p) {
+          <img [src]="p.url" alt="" class="reading-photo">
+        }
+        <div class="reading-box">
+          <div class="spinner-border" aria-hidden="true"></div>
+          <p class="reading-text">{{ 'photo.reading' | t }} {{ seconds() }} s</p>
+          @if (seconds() >= 15) {
+            <p class="reading-hint">{{ 'photo.wakeHint' | t }}</p>
+          }
+          <button type="button" class="btn btn-link" (click)="again()">{{ 'photo.cancel' | t }}</button>
+        </div>
+      </div>
+    }
+
+    @if (phase() === 'done' && answer(); as a) {
+      <div class="result-bar">
+        <p class="result-summary">
+          {{ found() }} / {{ lines().length }} {{ 'photo.linesFound' | t }}
+          @if (quotes() > 0) { · {{ quotes() }} {{ 'photo.quotesCount' | t }} }
+          · {{ seconds() }} s
+        </p>
+        <div class="result-actions">
+          <label class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" [checked]="showText()" (change)="showText.set(!showText())">
+            <span class="form-check-label">{{ 'photo.showText' | t }}</span>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" (click)="again()">{{ 'photo.again' | t }}</button>
+        </div>
+      </div>
+
+      @if (poems().length) {
+        <div class="poems">
+          <h2 class="poems-title">{{ (poems().length > 1 ? 'photo.poemsMany' : 'photo.poemsOne') | t }}</h2>
+          @for (p of poems(); track p.code) {
+            <a class="poem-card" [routerLink]="poemLink(p).path"
+               [queryParams]="poemLink(p).bayt ? { bayt: poemLink(p).bayt } : {}">
+              <span class="poem-code">{{ p.code }}</span>
+              <span class="poem-name ar" lang="ar">{{ p.title }}</span>
+              <span class="poem-abyat">
+                {{ 'photo.abyat' | t }} {{ p.abyat.join(', ') }}
+              </span>
+              <span class="poem-open">{{ 'photo.openPoem' | t }} →</span>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="alert alert-light no-poem">
+          <strong>{{ 'photo.noPoemTitle' | t }}</strong><br>
+          {{ (quotes() > 0 ? 'photo.noPoemQuotes' : 'photo.noPoem') | t }}
+        </div>
+      }
+
+      <div class="result-grid">
+        <figure class="photo-figure">
+          @if (photo(); as p) {
+            <div class="photo-stack">
+              <img [src]="p.url" [alt]="'photo.alt' | t" class="photo-img">
+              <svg class="photo-svg" [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
+                @for (v of lines(); track v.n) {
+                  <g class="line" [class.ok]="v.line.match" [class.quote]="!v.line.match && v.line.quote"
+                     [class.sel]="selected() === v.n" (click)="select(v.n, true)">
+                    <polygon [attr.points]="v.points" [attr.stroke-width]="stroke()" />
+                    <circle [attr.cx]="v.box.x1" [attr.cy]="v.box.y0" [attr.r]="badge() * .62" />
+                    <text class="badge-n" [attr.x]="v.box.x1" [attr.y]="v.box.y0" [attr.font-size]="badge() * .75"
+                          text-anchor="middle" dominant-baseline="central">{{ v.n }}</text>
+                    @if (showText() && (v.line.match?.text ?? v.line.quote?.text); as text) {
+                      <rect class="band" [attr.x]="v.box.x0" [attr.y]="v.box.y1"
+                            [attr.width]="v.box.x1 - v.box.x0" [attr.height]="textSize(v) * 1.5" />
+                      <text class="band-text" [attr.x]="(v.box.x0 + v.box.x1) / 2" [attr.y]="v.box.y1 + textSize(v) * 1.08"
+                            [attr.font-size]="textSize(v)" text-anchor="middle" direction="rtl">{{ text }}</text>
+                    }
+                  </g>
+                }
+              </svg>
+            </div>
+          }
+          <figcaption>{{ 'photo.caption' | t }}</figcaption>
+        </figure>
+
+        <ol class="line-list">
+          @for (v of lines(); track v.n) {
+            <li class="line-item" [id]="'photo-line-' + v.n" [class.ok]="v.line.match"
+                [class.quote]="!v.line.match && v.line.quote" [class.sel]="selected() === v.n"
+                (click)="select(v.n)">
+              <span class="line-n">{{ v.n }}</span>
+              <div class="line-body">
+                @if (v.line.match; as m) {
+                  <p class="line-text ar" lang="ar">{{ m.text }}</p>
+                  <p class="line-meta">
+                    <span>{{ m.poem }} · {{ kindLabel(m) }}</span>
+                    @if (v.link; as l) {
+                      <a [routerLink]="l.path" [queryParams]="l.bayt ? { bayt: l.bayt } : {}" (click)="$event.stopPropagation()">
+                        {{ 'photo.openBayt' | t }} →
+                      </a>
+                    }
+                  </p>
+                } @else if (v.line.quote; as q) {
+                  <p class="line-text ar" lang="ar">{{ q.text }}</p>
+                  <p class="line-meta"><span>{{ 'photo.quote' | t }}</span></p>
+                } @else {
+                  <p class="line-missing">{{ 'photo.notFound' | t }}</p>
+                  <p class="line-read ar" lang="ar">{{ v.line.read }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <p class="privacy result-privacy">🔒 {{ 'photo.privacy' | t }}</p>
+    }
+  </div>
+</section>

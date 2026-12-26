@@ -78,6 +78,8 @@ class SearchPhotoTest(SimpleTestCase):
 
     def test_unpublished_poem_is_not_shown(self):
         out = search_photo(photo(), read=fake_read, index=index(), links=lambda codes: {})
+        self.assertFalse(out["page"]["poem_found"])
+        self.assertTrue(all(l["quote"] is None or l["quote"]["text"] for l in out["lines"]))
         self.assertEqual(out["poems"], [])
         self.assertTrue(all(l["match"] is None for l in out["lines"]))
 

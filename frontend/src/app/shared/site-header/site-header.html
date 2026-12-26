@@ -51,6 +51,12 @@
           <span>{{ i18n.t('menu.search') }}</span>
         </a>
       </li>
+      <li>
+        <a routerLink="/photo" routerLinkActive="active" class="search-nav-link" [title]="i18n.t('photo.title')">
+          <span class="search-nav-icon" aria-hidden="true">📷</span>
+          <span>{{ i18n.t('menu.photo') }}</span>
+        </a>
+      </li>
       <li class="lang"><app-language-switcher /></li>
     </ul>
   </nav>

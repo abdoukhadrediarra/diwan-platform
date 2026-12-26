@@ -79,7 +79,9 @@ if not DEBUG and not os.environ.get("DATABASE_URL"):
 if os.environ.get("DATABASE_URL"):          # hosting services give the database as one address
     import dj_database_url
 
-    DATABASES = {"default": dj_database_url.config(conn_max_age=600, ssl_require=not DEBUG)}
+    # conn_health_checks: Neon closes idle connections when it sleeps (after a few minutes without
+    # queries); a kept connection is tested before use, so the next visitor gets no error 500.
+    DATABASES = {"default": dj_database_url.config(conn_max_age=600, conn_health_checks=True, ssl_require=not DEBUG)}
 else:
     DATABASES = {
         "default": {
@@ -147,3 +149,14 @@ if not DEBUG:
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
+
+# Errors (and their tracebacks) go to the console, so the host's logs show them (Azure: az containerapp logs).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {
+        "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
+        "apps": {"handlers": ["console"], "level": "INFO", "propagate": False},
+    },
+}

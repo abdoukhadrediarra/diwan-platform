@@ -30,6 +30,11 @@ export const routes: Routes = [
     title: 'Recherche | Diwan',
   },
   {
+    path: 'photo',
+    loadComponent: () => import('./features/photo/photo').then((m) => m.PhotoPage),
+    title: 'Recherche par photo | Diwan',
+  },
+  {
     path: '**',
     loadComponent: () => import('./shared/not-found/not-found').then((m) => m.NotFound),
     title: 'Page introuvable | Diwan',

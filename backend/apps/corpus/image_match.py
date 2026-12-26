@@ -228,6 +228,14 @@ class Settings:
     poem_bonus: float = 0.10 # times the poem's share of the page vote
     main_poems: int = 3      # second look inside the page's main poems: at most this many
     main_share: float = 0.15 # ... each with at least this share of the vote
+    # Which poems the page itself supports (confirmed_poems). A basmala, a verse of the Qur'an or the
+    # salawat are quoted in many poems: a page of the Qur'an matches such quotes line by line, but its
+    # vote is spread over many poems. A poem needs a real share of the vote of all the page's lines.
+    confirm_vote: float = 0.2    # share of the page vote, at least (Qur'an pages: 90% under 0.13)
+    run_lines: int = 3           # ... or this many abyat of the poem on the page (a run, which a page of
+    run_vote: float = 0.07       #     the Qur'an does not show) with at least this share
+    single_lines: int = 2        # a photo of only 1-2 readable lines (one bayt cropped) confirms with one bayt
+    single_score: float = 0.5    # ... if it matches this well
 
 
 @dataclass
@@ -312,6 +320,30 @@ def match_page(readings: list[str], index, st: Settings | None = None) -> tuple[
         own = next((s for s, c in cs if c == e), 0.0) if e is not None else 0.0
         out.append(LineMatch(e, own) if e is not None and own >= st.accept else None)
     return out, vote
+
+
+def confirmed_poems(matches: list[LineMatch | None], vote: dict[str, float], readable: int,
+                    st: Settings | None = None) -> set[str]:
+    """The poems the page as a whole supports: at least one of their abyat matched on the page, and a
+    real share of the vote of all the page's lines (match_page's second result).
+    readable: how many lines of the page had something to match (see readable_count)."""
+    st = st or Settings()
+    best: dict[str, float] = {}
+    count: collections.Counter = collections.Counter()
+    for m in matches:
+        if m and m.entry.kind == "bayt":
+            best[m.entry.poem] = max(best.get(m.entry.poem, 0.0), m.score)
+            count[m.entry.poem] += 1
+    if readable <= st.single_lines:
+        return {p for p, score in best.items() if score >= st.single_score}
+    return {p for p in best
+            if vote.get(p, 0.0) >= st.confirm_vote or (count[p] >= st.run_lines and vote.get(p, 0.0) >= st.run_vote)}
+
+
+def readable_count(readings: list[str], st: Settings | None = None) -> int:
+    """Lines long enough to be matched at all (the same rule as match_page)."""
+    st = st or Settings()
+    return sum(len(normalize_for_search(r or "").replace(" ", "")) >= st.min_chars for r in readings)
 
 
 def poems_of(matches: list[LineMatch | None]) -> list[dict]:

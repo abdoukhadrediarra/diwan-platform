@@ -20,7 +20,7 @@ import urllib.request
 from django.conf import settings
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .image_match import DbIndex, LineMatch, match_page, poems_of
+from .image_match import DbIndex, LineMatch, confirmed_poems, match_page, poems_of, readable_count
 
 ACCEPTED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
@@ -93,11 +93,13 @@ def _points(value) -> list[list[int]]:
 def poem_links(codes: set[str]) -> dict[str, dict]:
     """code -> title, diwan and address of the published poems among `codes`."""
     from .models import Poem, Status
+    from .names import diwan_url_slug, poem_url_slug
 
     out = {}
     for p in Poem.objects.filter(code__in=codes, status=Status.PUBLISHED).select_related("diwan"):
+        # the full readable address, as the website links it: a short one would have to be rewritten
         out[p.code] = {"code": p.code, "title": p.title, "diwan": p.diwan.slug, "slug": p.slug,
-                       "url": f"/diwans/{p.diwan.slug}/{p.slug}"}
+                       "url": f"/diwans/{diwan_url_slug(p.diwan)}/{poem_url_slug(p)}"}
     return out
 
 
@@ -117,15 +119,24 @@ def search_photo(data: bytes, page_type: str = "auto", *, read=read_photo, index
     raw = read(jpeg, page_type)
     lines = [{"polygon": _points(l.get("polygon")), "baseline": _points(l.get("baseline")),
               "read": str(l.get("text") or "")} for l in raw if isinstance(l, dict)]
-    matches, _vote = match_page([l["read"] for l in lines], index or DbIndex())
-    found = poems_of(matches)
-    poems = links({f["code"] for f in found} | {m.entry.poem for m in matches if m})
+    readings = [l["read"] for l in lines]
+    matches, vote = match_page(readings, index or DbIndex())
+    # The page decides, not each line alone: a basmala or a verse of the Qur'an is quoted in many poems,
+    # so a line matching such a quote says nothing until the page's vote supports that poem.
+    confirmed = confirmed_poems(matches, vote, readable_count(readings))
+    found = [f for f in poems_of(matches) if f["code"] in confirmed]
+    poems = links(confirmed)
     for i, (line, m) in enumerate(zip(lines, matches)):
         line["id"] = i
         line["match"] = _line_match(m, poems)
+        # matched, but its poem is not on the page: show the text (with tashkeel) as a quotation, no poem
+        line["quote"] = ({"kind": m.entry.kind, "text": m.entry.text, "score": round(m.score, 3)}
+                         if m is not None and line["match"] is None else None)
+    found = [f for f in found if f["code"] in poems]
     return {
         "image": {"width": width, "height": height},
+        "page": {"poem_found": bool(found)},
         "poems": [{**poems[f["code"]], "abyat": f["abyat"], "lines": f["lines"], "score": f["score"]}
-                  for f in found if f["code"] in poems],
+                  for f in found],
         "lines": lines,
     }
