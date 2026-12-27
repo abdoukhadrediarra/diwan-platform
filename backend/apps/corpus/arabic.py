@@ -75,12 +75,16 @@ _LETTER_NAMES_NORMALIZED = {name.translate(_ACROSTIC_EQUIV): letter for name, le
 
 def header_letter(text: str) -> str | None:
     """The letter a section header names ("اللام" -> "ل"), or None if the text isn't one.
-    Only the first word is read, so "الشين المعجمة" is still recognized as ش."""
+    Only the first word is read, so "الشين المعجمة" is still recognized as ش; "حرف الشين" too."""
     normalized = strip_tashkeel(text).translate(_ACROSTIC_EQUIV).strip()
     if not normalized:
         return None
-    first_word = normalized.split(" ", 1)[0]
-    return _LETTER_NAMES_NORMALIZED.get(first_word)
+    words = normalized.split()
+    if len(words) >= 2 and words[0] == "حرف":      # «حَرْفُ الْأَلِفِ» (diwan 7) names the letter after it
+        if words[1] == "لا":                        # «حَرْفُ لَا»: lam-alif, between waw and ya (D07K85)
+            return "لا"
+        words = words[1:]
+    return _LETTER_NAMES_NORMALIZED.get(words[0])
 
 
 # marks to drop when expanding a phrase letter by letter, but the shadda (U+0651) is kept:

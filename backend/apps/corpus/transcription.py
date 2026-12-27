@@ -128,6 +128,8 @@ def _read_word(word: str, style: Style):
         if i is not None:
             prefix = ""
             for t in tokens[:i]:
+                if t.letter in ("ا", "ٱ"):
+                    continue        # the article's alif, sometimes written with its fatha: اَللَّهُ
                 v = _short_vowel(t)
                 if v:
                     prefix += s[t.letter] + style.short[v[0]]

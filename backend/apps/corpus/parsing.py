@@ -287,7 +287,8 @@ def parse_paragraphs(name: str, raw_paragraphs, warnings: list[str]) -> dict:
             if line["kind"] == "header":
                 current_letter = headers[line["position"] - 1]
             elif line["kind"] == "bayt" and current_letter:
-                initial = bayt_initial(line["hemistichs"][0])
+                # a header may name two letters («حَرْفُ لَا»), so compare as many as it names
+                initial = acrostic_letters(line["hemistichs"][0])[:len(current_letter)]
                 if initial != current_letter:
                     warnings.append(f"bayt {line['bayt_number']}: starts with «{initial}», "
                                     f"expected «{current_letter}» for this group")
