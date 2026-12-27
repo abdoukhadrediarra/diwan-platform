@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import collections
 import copy
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ from docx.enum.text import WD_COLOR_INDEX  # noqa: F401  (kept for readers who c
 BACKEND = Path(__file__).resolve().parents[2] / "backend" / "apps" / "corpus"
 sys.path.insert(0, str(BACKEND))
 from arabic import normalize_for_search  # noqa: E402
-from arabic import acrostic_letters, header_letter  # noqa: E402
+from arabic import acrostic_letters, bayt_initial, header_letter  # noqa: E402
 from parsing import acrostic_match, parse_poem_docx  # noqa: E402
 
 OPEN = ("بسم الله", "اعوذ بالله")
@@ -247,27 +248,73 @@ def find_name(pieces: list[Piece]) -> tuple[int, int, int] | None:
     return None
 
 
+def acrostic_ratio(phrase: str, sadrs: list[str]) -> float:
+    """parsing.acrostic_match without the rounding: «بِلَا إِلَهَ» and «لَا إِلَهَ» both round to 98 %,
+    but only the second has no letter the abyat leave out."""
+    expected = acrostic_letters(phrase)
+    if not expected or not sadrs:
+        return 0.0
+    initials = "".join(bayt_initial(s) for s in sadrs)
+    window = initials[: len(expected) + max(3, len(expected) // 5)]
+    matcher = difflib.SequenceMatcher(None, expected, window, autojunk=False)
+    return sum(b.size for b in matcher.get_matching_blocks()) / len(expected)
+
+
 def find_acrostic_name(pieces: list[Piece], sadrs: list[str]) -> tuple[int, int, int] | None:
     """No mark in the typed text: the words of the opening that the abyat spell with their first letters
     (the user's own way to find a name: «يَوْمَ عَاشُورَاءَ», «صَفَرْ صَفَرْ» at the end of a muqaddima).
-    First the words that end the opening (the longest spelled at 75 %, at least 3 letters), then any
-    span of 2-8 words spelled fully with at least 5 letters (a name inside the muqaddima: bold)."""
+    First the words that end the opening, when they are spelled at 90 % or more (the best spelled, the
+    longer on a tie, at least 3 letters); else the longest span of 2 words or more spelled fully with at
+    least 5 letters (a name inside the muqaddima: bold); else the ending words spelled at 75 %.
+    No limit on the number of words: a whole verse can be the name (D07K75 «لَيْسَ الْبِرَّ …», 286 abyat);
+    the old cap of 8 words cut such names."""
+    initials = len(sadrs)
+    first = bayt_initial(sadrs[0])
+
+    def starts_right(letters: str) -> bool:
+        # the name starts where the abyat start: no stray word in front of it; an attached
+        # preposition is allowed («بِشَوَّالِ عَامِ بَلَسَشْ» spelled from its ش)
+        return letters[:1] == first or (letters[:1] in "بلوفك" and letters[1:2] == first)
+
     last = pieces[-1]
     ws = [(s, e) for s, e in last.para.words() if last.start <= s < last.end]
-    for i in range(max(0, len(ws) - 8), len(ws)):
-        text = last.para.p.text[ws[i][0]:ws[-1][1]]
-        if len(acrostic_letters(text)) >= 3 and acrostic_match(text, sadrs) >= 75:
-            return len(pieces) - 1, ws[i][0], ws[-1][1]
     best = None
+    for i in range(len(ws)):
+        text = last.para.p.text[ws[i][0]:ws[-1][1]]
+        letters = acrostic_letters(text)
+        if not (3 <= len(letters) and len(letters) * 3 <= initials * 4 + 12 and starts_right(letters)):
+            continue
+        score = (acrostic_ratio(text, sadrs), len(letters))
+        if score[0] >= 0.75 and (best is None or score > best[0]):
+            best = (score, (len(pieces) - 1, ws[i][0], ws[-1][1]))
+    if best and best[0][0] >= 0.9:
+        return drop_preposition(pieces, best[1], first)
+    ending, best = best, None               # a weak ending span: a fully spelled inner span is better
     for pi, pc in enumerate(pieces):
         ws = [(s, e) for s, e in pc.para.words() if pc.start <= s < pc.end]
         for i in range(len(ws)):
-            for j in range(i + 1, min(len(ws), i + 8)):
+            for j in range(i + 1, len(ws)):
                 text = pc.para.p.text[ws[i][0]:ws[j][1]]
                 n = len(acrostic_letters(text))
-                if n >= 5 and acrostic_match(text, sadrs) == 100 and (best is None or n > best[0]):
+                if n > initials + 3:
+                    break                   # more letters than abyat: no longer span can be spelled
+                if n >= 5 and (best is None or n > best[0]) and acrostic_match(text, sadrs) == 100:
                     best = (n, (pi, ws[i][0], ws[j][1]))
-    return best[1] if best else None
+    if best:
+        return best[1]
+    return drop_preposition(pieces, ending[1], first) if ending else None
+
+
+def drop_preposition(pieces: list[Piece], span: tuple[int, int, int], first: str) -> tuple[int, int, int]:
+    """«بِلَا إِلَهَ إِلَّا اللَّهُ …» spelled from its ل: the name starts after the attached ب (and its vowel)."""
+    pi, start, end = span
+    text = pieces[pi].para.p.text
+    if acrostic_letters(text[start:end])[:1] == first:
+        return span
+    i = start + 1
+    while i < end and not ("\u0621" <= text[i] <= "\u064A" or text[i] == "\u0671"):
+        i += 1                              # the preposition's own marks (kasra, fatha…)
+    return pi, i, end
 
 
 # ---------------------------------------------------------------- writing
