@@ -118,6 +118,8 @@ def fit_prose(e: Entry, plain: str) -> tuple[Entry, float] | None:
             key = (similarity(q, trigrams(p)), -abs(size - n))
             if best is None or key > best[0]:
                 best = (key, i, size, p)
+    if best is None:                    # the reading has 3+ words more than the whole corpus line: nothing to cut
+        return None
     (score, _), i, size, p = best
     return replace(e, text=" ".join(w for w, _ in words[i:i + size]), plain=p, parts=(p,), grams=trigrams(p)), score
 

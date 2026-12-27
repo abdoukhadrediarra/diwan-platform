@@ -112,6 +112,12 @@ class FitProseTest(SimpleTestCase):
         self.assertEqual(matches[1].entry.text, "عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ")
         self.assertEqual(matches[1].score, 1.0)
 
+    def test_reading_longer_than_the_whole_line(self):
+        # ancient diwans, 27 Dec: a reading 3+ words longer than the corpus prose line has no window to cut
+        from apps.corpus.image_match import fit_prose
+        e = entries_of_line("D09K01", 0, "prose", None, ["حسبنا الله"])[0]
+        self.assertIsNone(fit_prose(e, "حسبنا الله ونعم الوكيل نعم المولى ونعم النصير"))
+
 
 class CatchwordTest(SimpleTestCase):
     BOXES = [(100, 100, 900, 180), (100, 200, 900, 280), (100, 300, 900, 380), (150, 400, 300, 440)]
