@@ -191,9 +191,9 @@ npm run deploy:cloudflare
 
 Then:
 1. Note the address Cloudflare gives (`https://diwan-web.<your-subdomain>.workers.dev`).
-2. In `frontend/wrangler.jsonc` > `vars`, set `NG_ALLOWED_HOSTS` to that exact host (and your own
-   domain later), and redeploy.
-3. Put the same address in the API's `CORS_ALLOWED_ORIGINS` (step 2).
+2. In `frontend/wrangler.jsonc` > `vars`, set `NG_ALLOWED_HOSTS` to that exact host and any
+   custom-domain hostnames, comma-separated, then redeploy.
+3. Add each website origin (including custom domains) to the API's `CORS_ALLOWED_ORIGINS` (step 2).
 
 Settings (`frontend/wrangler.jsonc` > `vars`):
 - `API_URL`: the Django API used while rendering pages on the server.
