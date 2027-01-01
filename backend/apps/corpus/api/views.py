@@ -10,7 +10,7 @@ Read-only API for the website and the mobile app. Only published poems are visib
 import copy
 import logging
 from django.db.models import Count, Exists, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Sum, Value
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -202,8 +202,18 @@ class PoemDetailView(RetrieveAPIView):
         lines = Line.objects.order_by("position").prefetch_related(
             Prefetch("transcriptions", queryset=LineTranscription.objects.all()))
         queryset = Poem.objects.select_related("diwan").prefetch_related(Prefetch("lines", queryset=lines))
-        return get_object_or_404(queryset, diwan__slug=self.kwargs["diwan"], slug=self.kwargs["poem"],
-                                 status=Status.PUBLISHED)
+        poem = queryset.filter(diwan__slug=self.kwargs["diwan"], slug=self.kwargs["poem"],
+                               status=Status.PUBLISHED).first()
+        if poem is None and self.kwargs["poem"].isdigit():
+            # an ancient diwan's address (/diwans/diwan-105/005): the 5th poem there is a recent poem,
+            # returned as such, so the page moves on to its single address in its recent diwan
+            appearance = Appearance.objects.filter(diwan__slug=self.kwargs["diwan"],
+                                                   order=int(self.kwargs["poem"])).first()
+            if appearance is not None:
+                poem = queryset.filter(code=appearance.code, status=Status.PUBLISHED).first()
+        if poem is None:
+            raise Http404
+        return poem
 
 
 class DiwanBundleView(APIView):
