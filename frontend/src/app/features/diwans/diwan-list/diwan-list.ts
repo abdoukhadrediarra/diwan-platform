@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject } from '@angular/core';
-import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DiwanApi } from '../../../core/services/diwan-api.service';
@@ -14,7 +14,7 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 
 @Component({
   selector: 'app-diwan-list',
-  imports: [DecimalPipe, NgTemplateOutlet, RouterLink, Breadcrumb],
+  imports: [DecimalPipe, RouterLink, Breadcrumb],
   templateUrl: './diwan-list.html',
   styleUrl: './diwan-list.scss',
 })
@@ -26,34 +26,20 @@ export class DiwanList {
     initialValue: { state: 'loading' } as Loadable<DiwanSummary[]>,
   });
 
-  /** Titles and full-text figures are always known; poem counts come from the API when it answers. */
-  protected readonly diwans = computed(() => {
+  /** Every diwan and book, with the figures of its complete text (always known) and its poems online (API). */
+  protected readonly all = computed(() => {
     const r = this.remote();
-    const byNumber = r.state === 'ready' ? new Map(r.data.map((d) => [d.number, d])) : null;
-    return this.corpus.diwans().filter((d) => d.number < 100).map((d) => ({
+    const online = r.state === 'ready' ? new Map(r.data.map((d) => [d.number, d.poem_count])) : null;
+    return this.corpus.diwans().map((d) => ({
       ...d,
       slug: `diwan-${String(d.number).padStart(2, '0')}`,
       urlSlug: diwanUrlSlug(d.number),   // readable address (core/paths.ts)
-      poemCount: byNumber ? byNumber.get(d.number)?.poem_count ?? 0 : null,
-      poemsTotal: byNumber?.get(d.number)?.corpus_poems ?? null,
+      label: diwanLabel(d.number),
+      poemCount: online ? online.get(d.number) ?? 0 : null,
     }));
   });
-
-  /** The books of the recent series (7, 11) and the ancient diwans and books: listed with their figures;
-   *  their text follows after manual review. Only diwans whose names the site knows get a page link. */
-  protected readonly recentBooks = computed(() => this.fromApi((d) => d.collection === '2007' && d.kind === 'book'));
-  protected readonly ancient = computed(() => this.fromApi((d) => d.collection === 'ancient'));
-
-  private fromApi(keep: (d: DiwanSummary) => boolean) {
-    const r = this.remote();
-    if (r.state !== 'ready') return [];
-    const known = new Set(this.corpus.diwans().map((d) => d.number));
-    return r.data.filter(keep).map((d) => ({
-      ...d,
-      label: diwanLabel(d.number),
-      link: known.has(d.number) ? diwanUrlSlug(d.number) : null,
-    }));
-  }
+  protected readonly diwans = computed(() => this.all().filter((d) => d.collection === '2007'));
+  protected readonly ancient = computed(() => this.all().filter((d) => d.collection === 'ancient'));
 
   constructor() {
     const seo = inject(SeoService);
@@ -66,7 +52,7 @@ export class DiwanList {
         jsonLd: {
           '@type': 'ItemList',
           name: this.i18n.t('diwans.title'),
-          itemListElement: this.diwans().map((d) => ({
+          itemListElement: this.all().map((d) => ({
             '@type': 'ListItem',
             position: d.number,
             name: d.title,

@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { DecimalPipe, PercentPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CorpusService } from '../../../core/services/corpus.service';
@@ -7,11 +7,11 @@ import { DiwanApi } from '../../../core/services/diwan-api.service';
 import { Loadable, loadable } from '../../../core/api';
 import { CorpusOverview } from '../../../core/models/api.model';
 import { LanguageService } from '../../../core/services/language.service';
-import { diwanUrlSlug } from '../../../core/paths';
+import { diwanLabel, diwanUrlSlug } from '../../../core/paths';
 
 @Component({
   selector: 'app-corpus',
-  imports: [DecimalPipe, PercentPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './corpus.html',
   styleUrl: './corpus.scss',
 })
@@ -41,8 +41,11 @@ export class Corpus {
 
   protected slug(n: number): string { return diwanUrlSlug(n); }   // readable address (core/paths.ts)
 
-  /** Bar length relative to the largest diwan, so differences stay visible. */
-  protected barWidth(abyat: number): string {
-    return `${(abyat / this.corpus.largestDiwanAbyat()) * 100}%`;
-  }
+  /** The tables: the recent diwans, then the ancient ones (all with their figures; poems online as reviewed). */
+  protected readonly groups = [
+    { key: '2007', title: 'diwans.mainTitle', diwans: computed(() => this.corpus.diwans().filter((d) => d.collection === '2007')) },
+    { key: 'ancient', title: 'diwans.ancientTitle', diwans: computed(() => this.corpus.diwans().filter((d) => d.collection === 'ancient')) },
+  ];
+
+  protected label(n: number): string { return diwanLabel(n); }
 }

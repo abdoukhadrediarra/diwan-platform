@@ -1,9 +1,7 @@
 <section id="corpus" class="section corpus" aria-labelledby="corpus-title">
   <div class="container">
     <h2 id="corpus-title" class="section-title">{{ i18n.t('home.corpusTitle') }}</h2>
-    <p class="section-intro">
-      Sept diwans sont en ligne aujourd’hui ; les chiffres ci-dessous sont calculés sur leur texte intégral. Les diwans anciens réunis par Serigne Abdoul Ahad, les recueils de salawat et les livres de savoir sont listés sur la page des diwans ; leurs poèmes paraîtront dès qu’ils auront été relus.
-    </p>
+    <p class="section-intro">{{ i18n.t('corpus.intro') }}</p>
 
     <dl class="figures">
       <div class="figure-card">
@@ -14,7 +12,15 @@
           </svg>
         </span>
         <dt>{{ i18n.t('figure.diwans') }}</dt>
-        <dd>{{ corpus.diwans().length }}</dd>
+        <dd>{{ corpus.totals().diwans }}</dd>
+      </div>
+      <div class="figure-card">
+        <dt>{{ i18n.t('figure.books') }}</dt>
+        <dd>{{ corpus.totals().books }}</dd>
+      </div>
+      <div class="figure-card">
+        <dt>{{ i18n.t('figure.poems') }}</dt>
+        <dd>{{ corpus.totals().poems | number }}</dd>
       </div>
       <div class="figure-card">
         <span class="figure-icon" aria-hidden="true">
@@ -25,7 +31,7 @@
           </svg>
         </span>
         <dt>{{ i18n.t('figure.abyat') }}</dt>
-        <dd>{{ (poems()?.abyat ?? corpus.totals().abyat) | number }}</dd>
+        <dd>{{ corpus.totals().abyat | number }}</dd>
       </div>
       <div class="figure-card">
         <span class="figure-icon" aria-hidden="true">
@@ -59,61 +65,58 @@
       </div>
     </dl>
 
-    @if (online(); as o) {
-      <p class="online-line">
-        <strong>{{ o.total | number }}</strong> {{ o.total > 1 ? 'khassaïdes sont' : 'khassida est' }} déjà en ligne.
-        Chaque poème relu et importé paraît aussitôt dans son diwan.
-      </p>
-    }
-    @if (poems(); as p) {
-      <p class="online-line">
-        {{ i18n.t('corpus.poemsSummary').replace('{total}', (p.total | number) ?? '').replace('{after}', (p.after | number) ?? '').replace('{before}', (p.before | number) ?? '') }}
-      </p>
+    <p class="online-line">
+      {{ i18n.t('corpus.poemsSummary').replace('{total}', (corpus.totals().poems | number) ?? '').replace('{after}', (corpus.totals().poemsAfter | number) ?? '').replace('{before}', (corpus.totals().poemsBefore | number) ?? '') }}
+      @if (online(); as o) { {{ i18n.t('corpus.onlineNow').replace('{n}', (o.total | number) ?? '') }} }
+    </p>
+
+    @for (group of groups; track group.key) {
+      <h3 class="sub-title mt-4">{{ i18n.t(group.title) }}</h3>
+      <div class="table-responsive">
+        <table class="table ledger align-middle">
+          <caption class="visually-hidden">{{ i18n.t(group.title) }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('diwan.label') }}</th>
+              <th scope="col" class="num">{{ i18n.t('figure.poems') }}</th>
+              <th scope="col" class="num">{{ i18n.t('corpus.beforeCol') }}</th>
+              <th scope="col" class="num">{{ i18n.t('figure.abyat') }}</th>
+              <th scope="col" class="num">{{ i18n.t('home.online') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (diwan of group.diwans(); track diwan.number) {
+              <tr>
+                <th scope="row">
+                  <span class="diwan-cell">
+                  <span class="diwan-number">{{ label(diwan.number) }}</span>
+                  <span class="diwan-name">
+                    <a class="ar diwan-link" lang="ar" [routerLink]="['/diwans', slug(diwan.number)]">{{ diwan.title }}</a>
+                    <span class="diwan-label">{{ i18n.t(diwan.kind === 'book' ? 'diwan.book' : 'diwan.label') }} {{ label(diwan.number) }}</span>
+                  </span>
+                  </span>
+                </th>
+                <td class="num">{{ diwan.poems ? (diwan.poems | number) : '–' }}</td>
+                <td class="num">{{ diwan.poems ? (diwan.poemsBefore | number) : '–' }}</td>
+                <td class="num">{{ diwan.abyat ? (diwan.abyat | number) : '–' }}</td>
+                <td class="num">{{ online() ? (online()!.byDiwan.get(diwan.number) ?? 0 | number) : '–' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     }
 
     <div class="table-responsive">
       <table class="table ledger align-middle">
-        <caption class="visually-hidden">Nombre d’abyat et de mots dans chacun des diwans en ligne</caption>
-        <thead>
-          <tr>
-            <th scope="col">{{ i18n.t('diwan.label') }}</th>
-            <th scope="col" class="num">{{ i18n.t('figure.abyat') }}</th>
-            <th scope="col" class="num words-col">{{ i18n.t('figure.words') }}</th>
-            <th scope="col" class="num">{{ i18n.t('home.online') }}</th>
-            <th scope="col" class="share-col">Part des abyat du corpus</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (diwan of corpus.diwans(); track diwan.number) {
-            <tr>
-              <th scope="row">
-                <span class="diwan-cell">
-                <span class="diwan-number">{{ diwan.number }}</span>
-                <span class="diwan-name">
-                  <a class="ar diwan-link" lang="ar" [routerLink]="['/diwans', slug(diwan.number)]">{{ diwan.title }}</a>
-                  <span class="diwan-label">{{ i18n.t('diwan.label') }} {{ diwan.number }}</span>
-                </span>
-                </span>
-              </th>
-              <td class="num">{{ diwan.abyat | number }}</td>
-              <td class="num words-col">{{ diwan.words | number }}</td>
-              <td class="num">{{ online() ? (online()!.byDiwan.get(diwan.number) ?? 0 | number) : '–' }}</td>
-              <td class="share-col">
-                <span class="share">
-                  <span class="bar" [style.width]="barWidth(diwan.abyat)"></span>
-                  <span class="pct">{{ diwan.abyat / corpus.totals().abyat | percent: '1.0-1' }}</span>
-                </span>
-              </td>
-            </tr>
-          }
-        </tbody>
+        <caption class="visually-hidden">{{ i18n.t('corpus.totalTitle') }}</caption>
         <tfoot>
           <tr>
-            <th scope="row">Total</th>
-            <td class="num">{{ corpus.totals().abyat | number }}</td>
-            <td class="num words-col">{{ corpus.totals().words | number }}</td>
-            <td class="num">{{ online() ? (online()!.total | number) : '–' }}</td>
-            <td class="share-col"></td>
+            <th scope="row">{{ i18n.t('corpus.totalTitle') }}</th>
+            <td class="num">{{ corpus.totals().poems | number }} {{ i18n.t('diwan.poems') }}</td>
+            <td class="num">{{ corpus.totals().poemsBefore | number }} {{ i18n.t('diwan.before') }}</td>
+            <td class="num">{{ corpus.totals().abyat | number }} {{ i18n.t('poem.abyat') }}</td>
+            <td class="num">{{ online() ? (online()!.total | number) : '–' }} {{ i18n.t('home.online') }}</td>
           </tr>
         </tfoot>
       </table>

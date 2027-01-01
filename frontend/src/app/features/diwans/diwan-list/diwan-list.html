@@ -11,94 +11,74 @@
     <p class="section-intro">{{ i18n.t('diwans.mainIntro') }}</p>
     <ol class="diwan-index">
       @for (d of diwans(); track d.number) {
-        <li>
-          <a class="diwan-row" [routerLink]="['/diwans', d.urlSlug]">
-            <span class="num" aria-hidden="true">{{ d.number }}</span>
-            <span class="names">
-              <span class="ar title" lang="ar">{{ d.title }}</span>
-              <span class="meta">{{ i18n.t('diwan.label') }} {{ d.number }}, {{ d.abyat | number }} {{ i18n.t('poem.abyat') }}@if (d.poemsTotal) {, {{ d.poemsTotal | number }} {{ i18n.t('diwan.poems') }}}</span>
-            </span>
-            <span class="online">
-              @if (d.poemCount === null) {
-                <span class="muted">…</span>
-              } @else if (d.poemCount === 0) {
-                <span class="muted">{{ i18n.t('diwan.none') }}</span>
-              } @else {
-                <strong>{{ d.poemCount | number }}</strong>
-                {{ i18n.t(d.poemCount > 1 ? 'diwan.poemsOnline' : 'diwan.poemOnline') }}
-              }
-              @if (offline.cachedCountForDiwan(d.slug) > 0) {
-                <span class="offline-badge ms-2">
-                  {{ i18n.t('offline.diwanSavedBadge').replace('{count}', '' + offline.cachedCountForDiwan(d.slug)) }}
+          <li>
+            <a class="diwan-row" [routerLink]="['/diwans', d.urlSlug]">
+              <span class="num" aria-hidden="true">{{ d.label }}</span>
+              <span class="names">
+                <span class="ar title" lang="ar">{{ d.title }}</span>
+                <span class="meta">
+                  {{ i18n.t(d.kind === 'book' ? 'diwan.book' : 'diwan.label') }} {{ d.label }}
+                  @if (d.poems) { · {{ d.poems | number }} {{ i18n.t('diwan.poems') }} }
+                  @if (d.abyat) { · {{ d.abyat | number }} {{ i18n.t('poem.abyat') }} }
+                  @if (d.poemsBefore) { · {{ d.poemsBefore | number }} {{ i18n.t('diwan.before') }} }
+                  @if (!d.poems && !d.abyat) { · {{ d.latin }} }
                 </span>
-              }
-            </span>
-          </a>
-        </li>
+              </span>
+              <span class="online">
+                @if (d.poemCount === null) {
+                  <span class="muted">…</span>
+                } @else if (d.poemCount > 0) {
+                  <strong>{{ d.poemCount | number }}</strong>
+                  {{ i18n.t(d.poemCount > 1 ? 'diwan.poemsOnline' : 'diwan.poemOnline') }}
+                } @else {
+                  <span class="muted">{{ i18n.t(d.kind === 'book' ? 'diwan.inPreparation' : 'diwan.inReview') }}</span>
+                }
+                @if (offline.cachedCountForDiwan(d.slug) > 0) {
+                  <span class="offline-badge ms-2">
+                    {{ i18n.t('offline.diwanSavedBadge').replace('{count}', '' + offline.cachedCountForDiwan(d.slug)) }}
+                  </span>
+                }
+              </span>
+            </a>
+          </li>
       }
     </ol>
 
-    @if (recentBooks().length) {
-      <ol class="diwan-index">
-        @for (d of recentBooks(); track d.number) {
+    <h2 class="sub-title mt-5">{{ i18n.t('diwans.ancientTitle') }}</h2>
+    <p class="section-intro">{{ i18n.t('diwans.ancientIntro') }}</p>
+    <ol class="diwan-index">
+      @for (d of ancient(); track d.number) {
           <li>
-            @if (d.link) {
-              <a class="diwan-row" [routerLink]="['/diwans', d.link]">
-                <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: d }" />
-              </a>
-            } @else {
-              <div class="diwan-row">
-                <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: d }" />
-              </div>
-            }
+            <a class="diwan-row" [routerLink]="['/diwans', d.urlSlug]">
+              <span class="num" aria-hidden="true">{{ d.label }}</span>
+              <span class="names">
+                <span class="ar title" lang="ar">{{ d.title }}</span>
+                <span class="meta">
+                  {{ i18n.t(d.kind === 'book' ? 'diwan.book' : 'diwan.label') }} {{ d.label }}
+                  @if (d.poems) { · {{ d.poems | number }} {{ i18n.t('diwan.poems') }} }
+                  @if (d.abyat) { · {{ d.abyat | number }} {{ i18n.t('poem.abyat') }} }
+                  @if (d.poemsBefore) { · {{ d.poemsBefore | number }} {{ i18n.t('diwan.before') }} }
+                  @if (!d.poems && !d.abyat) { · {{ d.latin }} }
+                </span>
+              </span>
+              <span class="online">
+                @if (d.poemCount === null) {
+                  <span class="muted">…</span>
+                } @else if (d.poemCount > 0) {
+                  <strong>{{ d.poemCount | number }}</strong>
+                  {{ i18n.t(d.poemCount > 1 ? 'diwan.poemsOnline' : 'diwan.poemOnline') }}
+                } @else {
+                  <span class="muted">{{ i18n.t(d.kind === 'book' ? 'diwan.inPreparation' : 'diwan.inReview') }}</span>
+                }
+                @if (offline.cachedCountForDiwan(d.slug) > 0) {
+                  <span class="offline-badge ms-2">
+                    {{ i18n.t('offline.diwanSavedBadge').replace('{count}', '' + offline.cachedCountForDiwan(d.slug)) }}
+                  </span>
+                }
+              </span>
+            </a>
           </li>
-        }
-      </ol>
-    }
-
-    @if (ancient().length) {
-      <h2 class="sub-title mt-5">{{ i18n.t('diwans.ancientTitle') }}</h2>
-      <p class="section-intro">{{ i18n.t('diwans.ancientIntro') }}</p>
-      <ol class="diwan-index">
-        @for (d of ancient(); track d.number) {
-          <li>
-            @if (d.link) {
-              <a class="diwan-row" [routerLink]="['/diwans', d.link]">
-                <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: d }" />
-              </a>
-            } @else {
-              <div class="diwan-row">
-                <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: d }" />
-              </div>
-            }
-          </li>
-        }
-      </ol>
-    }
-
-    <ng-template #rowBody let-d>
-      <span class="num" aria-hidden="true">{{ d.label }}</span>
-      <span class="names">
-        <span class="ar title" lang="ar">{{ d.title }}</span>
-        <span class="meta">
-          @if (d.kind === 'book') {
-            {{ i18n.t('diwan.book') }} · {{ d.title_latin }}@if (d.corpus_poems) { · {{ d.corpus_poems | number }} {{ i18n.t('diwan.poems') }}, {{ d.poems_before | number }} {{ i18n.t('diwan.before') }}}
-          } @else if (d.poems_before) {
-            {{ d.corpus_poems | number }} {{ i18n.t('diwan.poems') }} :
-            {{ d.poems_after | number }} {{ i18n.t('diwan.after') }},
-            {{ d.poems_before | number }} {{ i18n.t('diwan.before') }}
-          } @else {
-            {{ d.corpus_poems | number }} {{ i18n.t('diwan.poems') }}, {{ i18n.t('diwan.allAfter') }}
-          }
-        </span>
-      </span>
-      <span class="online">
-        @if (d.poem_count > 0) {
-          <strong>{{ d.poem_count | number }}</strong> {{ i18n.t(d.poem_count > 1 ? 'diwan.poemsOnline' : 'diwan.poemOnline') }}
-        } @else {
-          <span class="muted">{{ i18n.t(d.kind === 'book' ? 'diwan.inPreparation' : 'diwan.inReview') }}</span>
-        }
-      </span>
-    </ng-template>
+      }
+    </ol>
   </div>
 </section>

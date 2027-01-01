@@ -9,6 +9,12 @@ export interface DiwanStats {
   hemistichs: number;
   words: number;
   letters: number;
+  collection: '2007' | 'ancient';   // the recent diwans (Daaray Kamil) or the ancient ones (Serigne Abdoul Ahad)
+  kind: 'poems' | 'book';
+  poems: number;           // poems of the complete text, online or in review
+  poemsBefore: number;     // of which from before the exile (found only in the ancient diwans)
+  poemsBeforeNew: number;  // of those, not already in an earlier ancient diwan
+  abyatBeforeNew: number;
 }
 
 export interface CorpusStats {

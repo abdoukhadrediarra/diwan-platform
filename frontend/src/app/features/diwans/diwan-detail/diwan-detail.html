@@ -9,12 +9,18 @@
   <section class="section diwan-page" [attr.aria-busy]="d.state === 'loading'">
     <div class="container">
       @if (d.state === 'ready') {
-        <app-breadcrumb [items]="[{ label: i18n.t('nav.home'), link: '/' }, { label: i18n.t('diwans.title'), link: '/diwans' }, { label: i18n.t('diwan.label') + ' ' + d.data.number }]" />
+        <app-breadcrumb [items]="[{ label: i18n.t('nav.home'), link: '/' }, { label: i18n.t('diwans.title'), link: '/diwans' }, { label: i18n.t('diwan.label') + ' ' + label(d.data.number) }]" />
 
         <header class="diwan-head">
-          <p class="diwan-kicker"><span class="num">{{ d.data.number }}</span> {{ i18n.t('diwan.label') }} {{ d.data.number }}</p>
+          <p class="diwan-kicker"><span class="num">{{ label(d.data.number) }}</span> {{ i18n.t(stats(d.data.number)?.kind === 'book' ? 'diwan.book' : 'diwan.label') }} {{ label(d.data.number) }}</p>
           <h1 class="ar diwan-title" lang="ar">{{ d.data.title }}</h1>
           <dl class="facts">
+            @if (stats(d.data.number)?.poems; as total) {
+              <div><dt>{{ i18n.t('diwan.poemsTotal') }}</dt><dd>{{ total | number }}</dd></div>
+            }
+            @if (stats(d.data.number)?.poemsBefore; as before) {
+              <div><dt>{{ i18n.t('corpus.beforeCol') }}</dt><dd>{{ before | number }}</dd></div>
+            }
             <div><dt>{{ i18n.t('diwan.poemsOnline') }}</dt><dd>{{ d.data.poem_count | number }}</dd></div>
             <div><dt>{{ i18n.t('diwan.abyatOnline') }}</dt><dd>{{ d.data.published_abyat | number }}</dd></div>
             <div><dt>{{ i18n.t('diwan.abyatTotal') }}</dt><dd>{{ d.data.corpus_abyat | number }}</dd></div>

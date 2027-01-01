@@ -9,7 +9,8 @@ import { DiwanDetail, PoemSummary } from '../../../core/models/api.model';
 import { FavoritesService } from '../../../core/services/favorites.service';
 import { OfflineCacheService } from '../../../core/services/offline-cache.service';
 import { normalizeArabic } from '../../../core/arabic';
-import { apiDiwanSlug, diwanNames, diwanPath, poemPath } from '../../../core/paths';
+import { apiDiwanSlug, diwanLabel, diwanNames, diwanPath, poemPath } from '../../../core/paths';
+import { CORPUS_STATS } from '../../../core/data/corpus-stats';
 import { LanguageService } from '../../../core/services/language.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
@@ -31,6 +32,9 @@ export class DiwanDetailPage {
     inject(ActivatedRoute).paramMap.pipe(switchMap((p) => loadable(this.api.diwan(apiDiwanSlug(p.get('diwan')))))),
     { initialValue: { state: 'loading' } as Loadable<DiwanDetail> },
   );
+
+  protected label(n: number): string { return diwanLabel(n); }
+  protected stats(n: number) { return CORPUS_STATS.diwans.find((x) => x.number === n); }
 
   protected readonly query = signal('');
   protected readonly activeFilter = signal<'all' | 'acrostic' | 'short' | 'medium' | 'long' | 'offline'>('all');
