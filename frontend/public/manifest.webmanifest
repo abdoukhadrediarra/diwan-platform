@@ -1,7 +1,7 @@
 {
   "name": "Addiwaan — L'œuvre de Cheikh Ahmadou Bamba",
   "short_name": "Addiwaan",
-  "description": "Les sept diwans de Cheikh Ahmadou Bamba, vocalisés, transcrits et disponibles hors-ligne.",
+  "description": "L'œuvre de Cheikh Ahmadou Bamba, ses diwans et ses livres, vocalisés, transcrits et disponibles hors-ligne.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f6f1",

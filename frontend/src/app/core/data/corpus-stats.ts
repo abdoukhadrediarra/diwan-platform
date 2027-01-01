@@ -14,7 +14,7 @@ export const CORPUS_STATS: CorpusStats = {
     { number: 4, title: 'الفيوضات الربانية بالأعوام والشهور', latin: 'Al-Fouyoudât ar-Rabbâniyya bil-A\'wâm wa-ch-Chouhoûr', abyat: 5523, hemistichs: 11046, words: 67682, letters: 278807 },
     { number: 5, title: 'القصائد المطرزة بغير الآيات القرآنية', latin: 'Al-Qasâ\'id al-Moutarraza bi-Ghayr al-Âyât al-Qour\'âniyya', abyat: 5387, hemistichs: 10774, words: 69448, letters: 287667 },
     { number: 6, title: 'الفيوضات الربانية في الذكر والشكر والتحدث بالنعم الإلهية', latin: 'Al-Fouyoudât ar-Rabbâniyya fî-z-Zikr wa-ch-Choukr wa-t-Tahaddous bin-Ni\'am al-Ilâhiyya', abyat: 4857, hemistichs: 9714, words: 57324, letters: 236171 },
-    { number: 7, title: 'الفلك المشحون', latin: 'Al-Foulk al-Mach\'hoûn', abyat: 8994, hemistichs: 17988, words: 85164, letters: 341688 },
+    { number: 109, title: 'الفلك المشحون', latin: 'Al-Foulk al-Mach\'hoûn', abyat: 8994, hemistichs: 17988, words: 85164, letters: 341688 },
   ],
 };
 

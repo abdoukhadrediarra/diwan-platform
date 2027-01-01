@@ -22,7 +22,7 @@ from rest_framework.views import APIView
 logger = logging.getLogger(__name__)
 
 from ..arabic import normalize_for_search
-from ..models import Diwan, Line, LineTranscription, Poem, Status
+from ..models import Collection, Diwan, WorkKind, Line, LineTranscription, Poem, Status
 from ..names import diwan_url_slug, poem_url_slug
 from ..search_utils import (
     AUTHOR_KEYWORDS,
@@ -121,15 +121,38 @@ class ApiRootView(APIView):
 
 class CorpusView(APIView):
     def get(self, request):
-        diwans = list(diwans_with_counts())
+        diwans = list(diwans_with_counts().select_related("same_as"))
+        # diwans whose whole text is typed (1-6 and al-Foulk, 109): they hold every poem from after the exile
+        typed = [d for d in diwans if d.corpus_words > 0]
+        recent = [d for d in diwans if d.collection == Collection.KHIDMA]
+        ancient = [d for d in diwans if d.collection == Collection.ANCIENT]
+        poems_after = sum(d.corpus_poems for d in typed)
+        poems_before = sum(d.poems_before_new for d in ancient)          # each counted once
         return Response({
-            "diwan_count": len(diwans),
-            "poem_count": sum(d.poem_count for d in diwans),
+            "diwan_count": len(typed),                                   # diwans of poems with their full text
+            "poem_count": sum(d.poem_count for d in diwans),             # online (reviewed and published)
             "published_abyat": sum(d.published_abyat for d in diwans),
-            "corpus_abyat": sum(d.corpus_abyat for d in diwans),
-            "corpus_hemistichs": sum(d.corpus_hemistichs for d in diwans),
-            "corpus_words": sum(d.corpus_words for d in diwans),
-            "diwans": DiwanSummarySerializer(diwans, many=True).data,
+            # the typed text, plus the abyat of the poems found only in the ancient diwans
+            "corpus_abyat": sum(d.corpus_abyat for d in typed) + sum(d.abyat_before_new for d in ancient),
+            "abyat_after": sum(d.corpus_abyat for d in typed),
+            "abyat_before": sum(d.abyat_before_new for d in ancient),
+            "corpus_hemistichs": sum(d.corpus_hemistichs for d in typed),
+            "corpus_words": sum(d.corpus_words for d in typed),
+            # every poem known to the platform, online or still in review
+            "corpus_poems": poems_after + poems_before,
+            "poems_after": poems_after,
+            "poems_before": poems_before,
+            "collections": {
+                "2007": {"diwans": sum(d.kind == WorkKind.POEMS for d in recent),
+                         "books": sum(d.kind == WorkKind.BOOK for d in recent)},
+                "ancient": {"diwans": sum(d.kind == WorkKind.POEMS for d in ancient),
+                            "books": sum(d.kind == WorkKind.BOOK for d in ancient),
+                            "poems": sum(d.corpus_poems for d in ancient),
+                            "poems_after": sum(d.poems_after for d in ancient),
+                            "poems_before": sum(d.poems_before for d in ancient),
+                            "poems_before_distinct": poems_before},
+            },
+            "diwans": DiwanSummarySerializer(typed, many=True).data,  # the diwans of the home page table
         })
 
 

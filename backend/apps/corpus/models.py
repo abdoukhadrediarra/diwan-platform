@@ -30,8 +30,19 @@ class Status(models.TextChoices):
     PUBLISHED = "published", "Published"
 
 
+class Collection(models.TextChoices):
+    KHIDMA = "2007", "The 7 diwans (2007 edition: poems after the exile)"
+    ANCIENT = "ancient", "Ancient diwans (Serigne Abdoul Ahad, 1970s: poems before and after the exile)"
+    BOOKS = "books", "Salawat and knowledge books"
+
+
+class WorkKind(models.TextChoices):
+    POEMS = "poems", "Diwan of poems"
+    BOOK = "book", "Book (prose, salawat, knowledge)"
+
+
 class Diwan(models.Model):
-    number = models.PositiveSmallIntegerField(unique=True)          # 1, 2, 3 ...
+    number = models.PositiveSmallIntegerField(unique=True)          # 1-7 the 2007 diwans, 101+ ancient, 201+ books
     slug = models.SlugField(unique=True)                            # "diwan-01"
     title = models.CharField(max_length=300)                        # with tashkeel, for display
     title_plain = models.CharField(max_length=300, blank=True)      # normalized, for search
@@ -42,6 +53,15 @@ class Diwan(models.Model):
     corpus_abyat = models.PositiveIntegerField(default=0)
     corpus_hemistichs = models.PositiveIntegerField(default=0)
     corpus_words = models.PositiveIntegerField(default=0)
+    # which series the diwan belongs to, and its poem counts (set by `manage.py seed_diwans`)
+    collection = models.CharField(max_length=10, choices=Collection.choices, default=Collection.KHIDMA)
+    kind = models.CharField(max_length=10, choices=WorkKind.choices, default=WorkKind.POEMS)
+    corpus_poems = models.PositiveIntegerField(default=0)   # poems of the complete text (segmented), online or in review
+    poems_after = models.PositiveIntegerField(default=0)    # poems that are in the 7 diwans: written after the exile
+    poems_before = models.PositiveIntegerField(default=0)   # poems found only in the ancient diwans: written before it
+    poems_before_new = models.PositiveIntegerField(default=0)  # of those, not already counted in an earlier ancient diwan
+    abyat_before_new = models.PositiveIntegerField(default=0)  # the abyat of those new poems (read from the pages)
+    same_as = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

@@ -13,7 +13,10 @@ class DiwanSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = Diwan
         fields = ["number", "slug", "url_slug", "title", "title_latin", "poem_count", "published_abyat",
-                  "corpus_abyat", "corpus_hemistichs", "corpus_words"]
+                  "corpus_abyat", "corpus_hemistichs", "corpus_words",
+                  "collection", "kind", "corpus_poems", "poems_after", "poems_before", "same_as_number"]
+
+    same_as_number = serializers.IntegerField(source="same_as.number", read_only=True, default=None)
 
     def get_url_slug(self, diwan) -> str:
         return diwan_url_slug(diwan)

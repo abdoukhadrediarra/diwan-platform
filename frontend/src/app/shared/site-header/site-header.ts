@@ -6,7 +6,7 @@ import { CorpusService } from '../../core/services/corpus.service';
 import { FavoritesService } from '../../core/services/favorites.service';
 import { LanguageService } from '../../core/services/language.service';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
-import { diwanUrlSlug } from '../../core/paths';
+import { diwanLabel, diwanUrlSlug } from '../../core/paths';
 
 @Component({
   selector: 'app-site-header',
@@ -27,6 +27,7 @@ export class SiteHeader {
       .subscribe(() => this.close());
   }
 
+  protected label(n: number): string { return diwanLabel(n); }
   protected slug(n: number): string { return diwanUrlSlug(n); }   // readable address (core/paths.ts)
   protected toggle(): void { this.open.update((v) => !v); }
   protected toggleDiwans(): void {

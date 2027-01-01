@@ -11,6 +11,12 @@ export interface DiwanSummary {
   corpus_abyat: number;      // figures of the diwan's complete text
   corpus_hemistichs: number;
   corpus_words: number;
+  collection?: '2007' | 'ancient' | 'books';   // the 7 diwans (after the exile), the ancient diwans, the books
+  kind?: 'poems' | 'book';
+  corpus_poems?: number;     // poems of the complete text, online or still in review
+  poems_after?: number;      // of which also in the 7 diwans: written after the exile
+  poems_before?: number;     // of which found only in the ancient diwans: written before it
+  same_as_number?: number | null;   // the same diwan in the other series (al-Foulk al-Mach'houn = 7)
 }
 
 export interface PoemSummary {
@@ -65,5 +71,10 @@ export interface CorpusOverview {
   corpus_abyat: number;
   corpus_hemistichs: number;
   corpus_words: number;
+  corpus_poems?: number;     // every poem known to the platform, each counted once
+  abyat_after?: number;      // abyat of the typed text (diwans 1-6 and al-Foulk)
+  abyat_before?: number;     // abyat of the poems found only in the ancient diwans
+  poems_after?: number;
+  poems_before?: number;
   diwans: DiwanSummary[];
 }

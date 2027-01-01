@@ -2,7 +2,7 @@
   <div class="container">
     <h2 id="corpus-title" class="section-title">{{ i18n.t('home.corpusTitle') }}</h2>
     <p class="section-intro">
-      Sept diwans réunissent l’essentiel des khassaïdes. Les chiffres ci-dessous sont calculés sur leur texte intégral.
+      Sept diwans sont en ligne aujourd’hui ; les chiffres ci-dessous sont calculés sur leur texte intégral. Les diwans anciens réunis par Serigne Abdoul Ahad, les recueils de salawat et les livres de savoir sont listés sur la page des diwans ; leurs poèmes paraîtront dès qu’ils auront été relus.
     </p>
 
     <dl class="figures">
@@ -25,7 +25,7 @@
           </svg>
         </span>
         <dt>{{ i18n.t('figure.abyat') }}</dt>
-        <dd>{{ corpus.totals().abyat | number }}</dd>
+        <dd>{{ (poems()?.abyat ?? corpus.totals().abyat) | number }}</dd>
       </div>
       <div class="figure-card">
         <span class="figure-icon" aria-hidden="true">
@@ -65,10 +65,15 @@
         Chaque poème relu et importé paraît aussitôt dans son diwan.
       </p>
     }
+    @if (poems(); as p) {
+      <p class="online-line">
+        {{ i18n.t('corpus.poemsSummary').replace('{total}', (p.total | number) ?? '').replace('{after}', (p.after | number) ?? '').replace('{before}', (p.before | number) ?? '') }}
+      </p>
+    }
 
     <div class="table-responsive">
       <table class="table ledger align-middle">
-        <caption class="visually-hidden">Nombre d’abyat et de mots dans chacun des sept diwans</caption>
+        <caption class="visually-hidden">Nombre d’abyat et de mots dans chacun des diwans en ligne</caption>
         <thead>
           <tr>
             <th scope="col">{{ i18n.t('diwan.label') }}</th>

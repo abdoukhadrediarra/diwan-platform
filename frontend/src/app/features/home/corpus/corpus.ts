@@ -30,6 +30,15 @@ export class Corpus {
       : null;
   });
 
+  /** Every poem known to the platform (online or in review): after the exile (the 7 diwans) and before it. */
+  protected readonly poems = computed(() => {
+    const l = this.live();
+    return l.state === 'ready' && l.data.corpus_poems
+      ? { total: l.data.corpus_poems, after: l.data.poems_after ?? 0, before: l.data.poems_before ?? 0,
+          abyat: l.data.corpus_abyat, abyatBefore: l.data.abyat_before ?? 0 }
+      : null;
+  });
+
   protected slug(n: number): string { return diwanUrlSlug(n); }   // readable address (core/paths.ts)
 
   /** Bar length relative to the largest diwan, so differences stay visible. */

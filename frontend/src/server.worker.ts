@@ -68,9 +68,29 @@ async function sitemapXml(origin: string, env: Env): Promise<Response> {
   });
 }
 
+/**
+ * al-Foulk al-Mach'houn was diwan 7 until 1 Jan 2027; it is now the 9th ancient diwan, number 109, and
+ * diwan 7 is the prose book al-Majmou'a. Its old addresses (the diwan page, with or without the Latin
+ * words, and every poem under it) are sent on for good to the new ones.
+ */
+// the diwan page with its Latin words, any poem under it, and old short poem links (/diwans/diwan-07/005);
+// the bare /diwans/diwan-07 now belongs to al-Majmou'a
+const OLD_FOULK = /^\/diwans\/diwan-07(?:-al-foulk[a-z0-9-]*(\/[^?#]*)?|(\/[^?#]+))$/;
+
+function foulkRedirect(url: URL): Response | null {
+  const match = OLD_FOULK.exec(url.pathname);
+  if (!match) return null;
+  const poem = match[1] ?? match[2] ?? '';
+  const rest = poem && poem !== '/' ? poem : '';
+  const target = new URL(`/diwans/diwan-109-al-foulk-al-machhoun${rest}${url.search}`, url);
+  return Response.redirect(target.toString(), 301);
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const { pathname } = url;
+  const moved = foulkRedirect(url);
+  if (moved) return moved;
   if (pathname === '/api' || pathname.startsWith('/api/')) {
     return forwardToApi(request, env);
   }

@@ -23,4 +23,4 @@ class LatinSlugTests(SimpleTestCase):
         self.assertEqual(diwan_url_slug(diwan), "diwan-01-diwan-al-qouraniyya")
 
     def test_every_diwan_has_a_latin_name(self):
-        self.assertEqual(sorted(DIWAN_LATIN), [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual([n for n in sorted(DIWAN_LATIN) if n < 100], [1, 2, 3, 4, 5, 6, 7, 11])

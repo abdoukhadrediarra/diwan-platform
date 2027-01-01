@@ -26,7 +26,7 @@
             @for (d of diwans(); track d.number) {
               <li>
                 <a [routerLink]="['/diwans', slug(d.number)]" routerLinkActive="active">
-                  <span class="n">{{ d.number }}</span>
+                  <span class="n">{{ label(d.number) }}</span>
                   <span class="ar" lang="ar">{{ d.title }}</span>
                 </a>
               </li>

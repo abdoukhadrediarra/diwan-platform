@@ -16,7 +16,7 @@ from django.db import transaction
 from .arabic import normalize_for_search
 from .exporting import write_poem_json_quietly
 from .models import Diwan, Line, LineTranscription, Poem, Status
-from .names import poem_title_latin
+from .names import platform_diwan_number, poem_title_latin
 from .transcription import STYLES, transcribe_hemistichs
 
 
@@ -38,9 +38,10 @@ def save_poem(data: dict, refresh_transcriptions: bool = False, database: str = 
 
 
 def _save_poem(data: dict, refresh_transcriptions: bool, database: str) -> ImportResult:
+    number = platform_diwan_number(data["diwan"])   # D07K.. poems belong to al-Foulk, diwan 109
     diwan, _ = Diwan.objects.using(database).get_or_create(
-        number=data["diwan"],
-        defaults={"slug": f"diwan-{data['diwan']:02d}", "title": f"Diwan {data['diwan']}"},  # run seed_diwans for real titles
+        number=number,
+        defaults={"slug": f"diwan-{number:02d}", "title": f"Diwan {number}"},  # run seed_diwans for real titles
     )
 
     poem = Poem.objects.using(database).select_for_update().filter(diwan=diwan, number=data["number"]).first()

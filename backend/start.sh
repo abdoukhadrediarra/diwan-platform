@@ -4,7 +4,7 @@
 set -e
 
 python manage.py migrate --no-input           # create or update the tables
-python manage.py seed_diwans                   # the 7 diwans with their titles and figures
+python manage.py seed_diwans                   # every diwan and book with its titles and figures
 python manage.py ensure_superuser              # only if the DJANGO_SUPERUSER_* variables are set
 
 # search by photo waits up to INFERENCE_TIMEOUT for the reader: gunicorn's default 30 s would cut it,

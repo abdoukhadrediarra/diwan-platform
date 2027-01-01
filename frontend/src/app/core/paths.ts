@@ -63,6 +63,11 @@ export function apiPoemSlug(param: string | null): string {
 }
 
 /** The diwan's full names: Arabic and Latin. */
+/** Number shown to readers: 1-11 for the recent diwans, «A1»-«A13» for the ancient ones (101-113). */
+export function diwanLabel(n: number): string {
+  return n > 100 ? `A${n - 100}` : String(n);
+}
+
 export function diwanNames(n: number): { arabic: string; latin: string } {
   const d = CORPUS_STATS.diwans.find((x) => x.number === n);
   return { arabic: d?.title ?? `Diwan ${n}`, latin: d?.latin ?? `Diwan ${n}` };
