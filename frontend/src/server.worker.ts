@@ -13,6 +13,10 @@
  */
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
 
+/** The parts of the Workers runtime used here (no @cloudflare/workers-types in this project). */
+interface ExecutionContext { waitUntil(promise: Promise<unknown>): void; }
+interface EdgeCache { match(request: Request): Promise<Response | undefined>; put(request: Request, response: Response): Promise<void>; }
+
 interface Env {
   API_URL?: string;
   NG_ALLOWED_HOSTS?: string;
@@ -86,7 +90,7 @@ function foulkRedirect(url: URL): Response | null {
   return Response.redirect(target.toString(), 301);
 }
 
-async function handle(request: Request, env: Env): Promise<Response> {
+async function handle(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const url = new URL(request.url);
   const { pathname } = url;
   const moved = foulkRedirect(url);
@@ -98,7 +102,39 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const origin = `${local ? url.protocol : 'https:'}//${url.host}`;
   if (pathname === '/robots.txt') return robotsTxt(origin);
   if (pathname === '/sitemap.xml') return sitemapXml(origin, env);
-  return (await angularApp(env).handle(request)) ?? new Response('Page not found.', { status: 404 });
+  return renderPage(request, env, ctx);
+}
+
+/**
+ * Pages rendered by Angular are kept in Cloudflare's edge cache (added 1 Jan 2027). Rendering one page
+ * costs about half a second of CPU, far above the free plan's limit per request, and crawlers ask for
+ * hundreds of poem pages in bursts. The HTML is the same for every visitor (the language is chosen in
+ * the browser), so a page is rendered once and then served from the cache: an hour for pages, ten
+ * minutes for "not found". Local addresses (development) are never cached.
+ */
+const PAGE_TTL = 3600;
+const NOT_FOUND_TTL = 600;
+
+async function renderPage(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+  const url = new URL(request.url);
+  const cacheable = request.method === 'GET' && ctx !== undefined && !['localhost', '127.0.0.1'].includes(url.hostname)
+    && typeof caches !== 'undefined';
+  const cache = cacheable ? (caches as unknown as { default: EdgeCache }).default : undefined;
+  const key = cache ? new Request(url.toString(), { method: 'GET' }) : undefined;
+  if (cache && key) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }
+  const rendered = (await angularApp(env).handle(request)) ?? new Response('Page not found.', { status: 404 });
+  const type = rendered.headers.get('content-type') ?? '';
+  if (cache && key && ctx && (rendered.status === 200 || rendered.status === 404) && type.includes('text/html')) {
+    const ttl = rendered.status === 200 ? PAGE_TTL : NOT_FOUND_TTL;
+    const stored = new Response(rendered.body, rendered);
+    stored.headers.set('cache-control', `public, max-age=0, s-maxage=${ttl}`);
+    ctx.waitUntil(cache.put(key, stored.clone()));
+    return stored;
+  }
+  return rendered;
 }
 
 /** Used by the Angular CLI (dev server and build). */
@@ -108,5 +144,5 @@ export const reqHandler = createRequestHandler((request) =>
 
 /** Cloudflare Workers entry. */
 export default {
-  fetch: (request: Request, env: Env) => handle(request, env),
+  fetch: (request: Request, env: Env, ctx: ExecutionContext) => handle(request, env, ctx),
 };
