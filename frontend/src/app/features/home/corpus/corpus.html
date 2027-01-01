@@ -12,11 +12,7 @@
           </svg>
         </span>
         <dt>{{ i18n.t('figure.diwans') }}</dt>
-        <dd>{{ corpus.totals().diwans }}</dd>
-      </div>
-      <div class="figure-card">
-        <dt>{{ i18n.t('figure.books') }}</dt>
-        <dd>{{ corpus.totals().books }}</dd>
+        <dd>{{ corpus.totals().diwans + corpus.totals().books }}</dd>
       </div>
       <div class="figure-card">
         <dt>{{ i18n.t('figure.poems') }}</dt>
@@ -52,16 +48,6 @@
         </span>
         <dt>{{ i18n.t('figure.words') }}</dt>
         <dd>{{ corpus.totals().words | number }}</dd>
-      </div>
-      <div class="figure-card">
-        <span class="figure-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
-        </span>
-        <dt>{{ i18n.t('figure.pages') }}</dt>
-        <dd>{{ corpus.pages() | number }}</dd>
       </div>
     </dl>
 

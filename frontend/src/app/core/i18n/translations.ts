@@ -92,6 +92,7 @@ export const TRANSLATIONS: Record<string, Entry> = {
   'home.online': { fr: 'en ligne', en: 'online', ar: 'متاحة', wo: 'jàppandi ci internet' },
 
   // ---------------------------------------------------------------- figures
+  'figure.diwansBooks': { fr: 'Diwans et livres', en: 'Diwans and books', ar: 'الدواوين والكتب', wo: 'Diwan ak téere yi' },
   'figure.diwans': { fr: 'Diwans', en: 'Diwans', ar: 'الدواوين', wo: 'Diwan yi' },
   'figure.abyat': { fr: 'Abyat', en: 'Abyat', ar: 'الأبيات', wo: 'Bayyit yi' },
   'figure.hemistichs': { fr: 'Hémistiches', en: 'Hemistichs', ar: 'الأشطر', wo: 'Xaaj-bayyit yi' },
