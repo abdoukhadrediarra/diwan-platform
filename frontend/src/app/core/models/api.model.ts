@@ -30,6 +30,9 @@ export interface PoemSummary {
   is_acrostic: boolean;
   bayt_count: number;
   hemistichs_per_bayt: number;
+  diwan_number?: number;     // the poem's own (recent) diwan: in an ancient diwan the poem links to its page there
+  bayt_from?: number | null; // in an ancient diwan: only these abyat of the poem stand there
+  bayt_to?: number | null;
 }
 
 export interface DiwanDetail extends DiwanSummary {
@@ -72,6 +75,7 @@ export interface CorpusOverview {
   corpus_hemistichs: number;
   corpus_words: number;
   corpus_poems?: number;     // every poem known to the platform, each counted once
+  online_by_diwan?: Record<string, number>;  // poems online in each diwan, ancient ones included
   abyat_after?: number;      // abyat of the typed text (diwans 1-6 and al-Foulk)
   abyat_before?: number;     // abyat of the poems found only in the ancient diwans
   poems_after?: number;

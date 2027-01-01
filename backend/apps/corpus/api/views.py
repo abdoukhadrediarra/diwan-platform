@@ -7,8 +7,9 @@ Read-only API for the website and the mobile app. Only published poems are visib
     GET /api/v1/diwans/diwan-01/poems/008/                one poem with all its lines and transcriptions
     POST /api/v1/search/image/                            the abyat written on a photo (ImageSearchView)
 """
+import copy
 import logging
-from django.db.models import Count, IntegerField, Prefetch, Q, Sum, Value
+from django.db.models import Count, Exists, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Sum, Value
 from django.http import HttpResponse
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
@@ -22,7 +23,7 @@ from rest_framework.views import APIView
 logger = logging.getLogger(__name__)
 
 from ..arabic import normalize_for_search
-from ..models import Collection, Diwan, WorkKind, Line, LineTranscription, Poem, Status
+from ..models import Appearance, Collection, Diwan, WorkKind, Line, LineTranscription, Poem, Status
 from ..names import diwan_url_slug, poem_url_slug
 from ..search_utils import (
     AUTHOR_KEYWORDS,
@@ -37,10 +38,15 @@ PUBLISHED = Q(poems__status=Status.PUBLISHED)
 
 
 def diwans_with_counts():
+    # an ancient diwan also counts the published recent poems it contains (Appearance, linked by code)
+    published_code = Poem.objects.filter(code=OuterRef("code"), status=Status.PUBLISHED)
+    shown = (Appearance.objects.filter(diwan=OuterRef("pk")).filter(Exists(published_code))
+             .order_by().values("diwan").annotate(c=Count("pk")).values("c"))
     return Diwan.objects.annotate(
-        poem_count=Count("poems", filter=PUBLISHED),
+        own_count=Count("poems", filter=PUBLISHED),
+        shown_count=Coalesce(Subquery(shown, output_field=IntegerField()), Value(0)),
         published_abyat=Coalesce(Sum("poems__bayt_count", filter=PUBLISHED), Value(0), output_field=IntegerField()),
-    ).order_by("number")
+    ).annotate(poem_count=F("own_count") + F("shown_count")).order_by("number")
 
 
 def robots_txt(request):
@@ -130,7 +136,8 @@ class CorpusView(APIView):
         poems_before = sum(d.poems_before_new for d in ancient)          # each counted once
         return Response({
             "diwan_count": len(typed),                                   # diwans of poems with their full text
-            "poem_count": sum(d.poem_count for d in diwans),             # online (reviewed and published)
+            # online (reviewed and published), each poem once even when it also stands in ancient diwans
+            "poem_count": Poem.objects.filter(status=Status.PUBLISHED).count(),
             "published_abyat": sum(d.published_abyat for d in diwans),
             # the typed text, plus the abyat of the poems found only in the ancient diwans
             "corpus_abyat": sum(d.corpus_abyat for d in typed) + sum(d.abyat_before_new for d in ancient),
@@ -152,6 +159,7 @@ class CorpusView(APIView):
                             "poems_before": sum(d.poems_before for d in ancient),
                             "poems_before_distinct": poems_before},
             },
+            "online_by_diwan": {d.number: d.poem_count for d in diwans},  # every diwan, ancient ones included
             "diwans": DiwanSummarySerializer(typed, many=True).data,  # the diwans of the home page table
         })
 
@@ -168,9 +176,23 @@ class DiwanDetailView(RetrieveAPIView):
     serializer_class = DiwanDetailSerializer
 
     def get_object(self):
-        published = Poem.objects.filter(status=Status.PUBLISHED).order_by("number")
+        published = Poem.objects.filter(status=Status.PUBLISHED).select_related("diwan").order_by("number")
         queryset = diwans_with_counts().prefetch_related(Prefetch("poems", queryset=published, to_attr="published_poems"))
-        return get_object_or_404(queryset, slug=self.kwargs["diwan"])
+        diwan = get_object_or_404(queryset, slug=self.kwargs["diwan"])
+        appearances = list(Appearance.objects.filter(diwan=diwan).order_by("order"))
+        if appearances:
+            # the recent poems this ancient diwan contains, in its own order, then its own poems
+            by_code = {p.code: p for p in published.filter(code__in={a.code for a in appearances})}
+            shown = []
+            for a in appearances:
+                poem = by_code.get(a.code)
+                if poem is None:
+                    continue
+                poem = copy.copy(poem)
+                poem.appearance_order, poem.appearance_from, poem.appearance_to = a.order, a.bayt_from, a.bayt_to
+                shown.append(poem)
+            diwan.published_poems = shown + list(diwan.published_poems)
+        return diwan
 
 
 class PoemDetailView(RetrieveAPIView):

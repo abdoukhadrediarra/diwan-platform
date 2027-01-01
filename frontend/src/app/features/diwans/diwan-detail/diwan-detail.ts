@@ -121,7 +121,7 @@ export class DiwanDetailPage {
             '@type': 'CreativeWork',
             name: poem.title,
             ...(poem.title_latin ? { alternateName: poem.title_latin } : {}),
-            url: origin + poemPath(d.data.number, poem),
+            url: origin + poemPath(poem.diwan_number ?? d.data.number, poem),
             position: poem.number,
           })),
         },

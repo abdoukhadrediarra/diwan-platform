@@ -26,7 +26,10 @@ export class Corpus {
   protected readonly online = computed(() => {
     const l = this.live();
     return l.state === 'ready'
-      ? { total: l.data.poem_count, byDiwan: new Map(l.data.diwans.map((d) => [d.number, d.poem_count])) }
+      ? { total: l.data.poem_count,
+          byDiwan: l.data.online_by_diwan
+            ? new Map(Object.entries(l.data.online_by_diwan).map(([n, c]) => [Number(n), c]))
+            : new Map(l.data.diwans.map((d) => [d.number, d.poem_count])) }
       : null;
   });
 

@@ -71,6 +71,25 @@ class Diwan(models.Model):
         return f"{self.number:02d} - {self.title}"
 
 
+class Appearance(models.Model):
+    """A poem of the recent diwans that also stands in an ancient diwan (decided 1 Jan 2027).
+    The poem is stored once; the ancient diwan only records where it appears, by code, so a poem
+    imported or re-imported into its recent diwan shows at once, in its latest version, in every
+    ancient diwan that contains it. Filled by `manage.py seed_appearances`."""
+    diwan = models.ForeignKey("Diwan", on_delete=models.CASCADE, related_name="appearances")
+    order = models.PositiveIntegerField()                       # 1, 2, 3 ... order inside the ancient diwan
+    code = models.CharField(max_length=12, db_index=True)       # "D04K214": the poem, whether imported yet or not
+    bayt_from = models.PositiveIntegerField(null=True, blank=True)   # only these abyat (None = the whole poem)
+    bayt_to = models.PositiveIntegerField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["diwan__number", "order"]
+        constraints = [models.UniqueConstraint(fields=["diwan", "order"], name="appearance_unique_order")]
+
+    def __str__(self):
+        return f"{self.diwan.number} #{self.order}: {self.code}"
+
+
 class TitleSource(models.TextChoices):
     NAME_LINE = "name_line", "Own name (line before the abyat)"
     BOLD = "bold", "Own name (marked in bold, inside the opening text)"

@@ -24,14 +24,34 @@ class DiwanSummarySerializer(serializers.ModelSerializer):
 
 class PoemSummarySerializer(serializers.ModelSerializer):
     url_slug = serializers.SerializerMethodField()               # "008-aouzou-billahi-...": the website address
+    # the poem's own (recent) diwan: in an ancient diwan the poems link to their single page there
+    diwan_number = serializers.IntegerField(source="diwan.number", read_only=True)
+    # in an ancient diwan: the poem's place there, and the abyat it holds when it is only a part
+    number = serializers.SerializerMethodField()
+    bayt_count = serializers.SerializerMethodField()
+    bayt_from = serializers.SerializerMethodField()
+    bayt_to = serializers.SerializerMethodField()
 
     class Meta:
         model = Poem
         fields = ["code", "number", "slug", "url_slug", "title", "title_latin", "title_source", "is_acrostic",
-                  "bayt_count", "hemistichs_per_bayt"]
+                  "bayt_count", "hemistichs_per_bayt", "diwan_number", "bayt_from", "bayt_to"]
 
     def get_url_slug(self, poem) -> str:
         return poem_url_slug(poem)
+
+    def get_number(self, poem) -> int:
+        return getattr(poem, "appearance_order", poem.number)
+
+    def get_bayt_from(self, poem):
+        return getattr(poem, "appearance_from", None)
+
+    def get_bayt_to(self, poem):
+        return getattr(poem, "appearance_to", None)
+
+    def get_bayt_count(self, poem) -> int:
+        a, b = getattr(poem, "appearance_from", None), getattr(poem, "appearance_to", None)
+        return (b - a + 1) if a and b else poem.bayt_count
 
 
 class DiwanDetailSerializer(DiwanSummarySerializer):

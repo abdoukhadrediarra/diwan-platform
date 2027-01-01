@@ -115,7 +115,7 @@
           <ol class="poem-list">
             @for (p of poems(); track p.code) {
               <li>
-                <a class="poem-card" [routerLink]="poemPath(d.data.number, p)">
+                <a class="poem-card" [routerLink]="poemPath(p.diwan_number ?? d.data.number, p)">
                   <span class="poem-card-head">
                     <span class="poem-num">{{ p.number }}</span>
                     <span class="head-right">
@@ -125,6 +125,7 @@
                         }
                         @if (p.is_acrostic) { <span class="tag">{{ i18n.t('poem.acrostic') }}</span> }
                         {{ p.bayt_count | number }} {{ i18n.t('poem.abyat') }}
+                        @if (p.bayt_from) { ({{ p.bayt_from }}–{{ p.bayt_to }}) }
                       </span>
                       <button type="button" class="card-fav-btn"
                               [class.is-fav]="favorites.isFavorite(p.code)"
