@@ -16,7 +16,7 @@ export interface PageSeo {
   index?: boolean;
 }
 
-const SITE_NAME = 'Diwan';
+const SITE_NAME = 'Addiwaan';
 
 function safeDecode(s: string): string {
   try {

@@ -43,7 +43,7 @@ export class DiwanList {
     effect(() => {
       const origin = seo.origin();
       seo.set({
-        title: `${this.i18n.t('diwans.title')} | Diwan`,
+        title: `${this.i18n.t('diwans.title')} | Addiwaan`,
         description: `${this.i18n.t('diwans.intro')} ${this.i18n.t('meta.description')}`,
         path: '/diwans',
         jsonLd: {

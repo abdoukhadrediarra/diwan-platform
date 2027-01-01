@@ -31,7 +31,7 @@ export class NotFound {
     effect(() => {
       if (response) response.status = this.status();
       seo.set({
-        title: `${this.heading()} | Diwan`,
+        title: `${this.heading()} | Addiwaan`,
         description: this.text(),
         path: seo.currentPath(),
         index: false,

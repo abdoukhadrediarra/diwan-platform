@@ -54,7 +54,7 @@ export class FavoritesPage {
     const seo = inject(SeoService);
     effect(() => {
       seo.set({
-        title: `${this.lang.t('fav.title')} | Diwan`,
+        title: `${this.lang.t('fav.title')} | Addiwaan`,
         description: this.lang.t('meta.description'),
         path: '/favoris',
         index: false,

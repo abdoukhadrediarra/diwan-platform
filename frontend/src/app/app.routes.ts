@@ -4,12 +4,12 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
-    title: 'Diwan | Les khassaïdes de Cheikh Ahmadou Bamba',
+    title: "Addiwaan | L'œuvre de Cheikh Ahmadou Bamba",
   },
   {
     path: 'diwans',
     loadComponent: () => import('./features/diwans/diwan-list/diwan-list').then((m) => m.DiwanList),
-    title: 'Les diwans | Diwan',
+    title: 'Les diwans | Addiwaan',
   },
   {
     path: 'diwans/:diwan',
@@ -22,21 +22,21 @@ export const routes: Routes = [
   {
     path: 'favoris',
     loadComponent: () => import('./features/favorites/favorites').then((m) => m.FavoritesPage),
-    title: 'Mes favoris | Diwan',
+    title: 'Mes favoris | Addiwaan',
   },
   {
     path: 'recherche',
     loadComponent: () => import('./features/search/search').then((m) => m.SearchPage),
-    title: 'Recherche | Diwan',
+    title: 'Recherche | Addiwaan',
   },
   {
     path: 'photo',
     loadComponent: () => import('./features/photo/photo').then((m) => m.PhotoPage),
-    title: 'Recherche par photo | Diwan',
+    title: 'Recherche par photo | Addiwaan',
   },
   {
     path: '**',
     loadComponent: () => import('./shared/not-found/not-found').then((m) => m.NotFound),
-    title: 'Page introuvable | Diwan',
+    title: 'Page introuvable | Addiwaan',
   },
 ];

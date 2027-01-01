@@ -93,7 +93,7 @@ export class DiwanDetailPage {
       const origin = seo.origin();
       const names = diwanNames(d.data.number);
       seo.set({
-        title: `${names.arabic} (${names.latin}) – Cheikh Ahmadou Bamba | Diwan`,
+        title: `${names.arabic} (${names.latin}) – Cheikh Ahmadou Bamba | Addiwaan`,
         description: this.i18n.t('meta.diwanDescription')
           .replace('{title}', `${names.arabic} (${names.latin})`)
           .replace('{n}', String(d.data.number))

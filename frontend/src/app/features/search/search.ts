@@ -49,7 +49,7 @@ export class SearchPage implements OnInit {
     const seo = inject(SeoService);
     effect(() => {
       seo.set({
-        title: `${this.lang.t('search.title')} | Diwan`,
+        title: `${this.lang.t('search.title')} | Addiwaan`,
         description: this.lang.t('meta.description'),
         path: '/recherche',
         index: false,

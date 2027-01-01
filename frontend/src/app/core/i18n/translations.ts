@@ -36,10 +36,10 @@ export const TRANSLATIONS: Record<string, Entry> = {
   'footer.sources': { fr: 'Sources', en: 'Sources', ar: 'المصادر', wo: 'Ballu waay' },
   'footer.xidma': { fr: 'Xidma', en: 'Xidma', ar: 'الخدمة', wo: 'Xidma' },
   'footer.subtitle': {
-    fr: 'Khassida Serigne Touba · Service et Héritage Spirituel',
-    en: 'Khassida Serigne Touba · Service and Spiritual Heritage',
-    ar: 'قصائد الشيخ أحمد بمب · خدمة وتراث روحي',
-    wo: 'Xasida yu Sëriñ Tuubaa · Nliggéey ak Càmm gu sell',
+    fr: "L'œuvre de Cheikh Ahmadou Bamba · Service et Héritage Spirituel",
+    en: 'The works of Cheikh Ahmadou Bamba · Service and Spiritual Heritage',
+    ar: 'تراث الشيخ أحمد بمب · خدمة وتراث روحي',
+    wo: 'Ndono Sëriñ Ahmadu Bamba · Nliggéey ak Càmm gu sell',
   },
   'footer.xidmaText': {
     fr: "Ce projet est mené dans l'esprit du xidma : travailler et servir sans rien attendre en retour, pour l'amour de Dieu et au service de l'œuvre de Cheikh Ahmadou Bamba.",
@@ -156,10 +156,10 @@ export const TRANSLATIONS: Record<string, Entry> = {
   },
 
   'meta.title': {
-    fr: 'Diwan | Les khassaïdes de Cheikh Ahmadou Bamba',
-    en: 'Diwan | The khassaïdes of Cheikh Ahmadou Bamba',
-    ar: 'ديوان | قصائد الشيخ أحمد بمب',
-    wo: 'Diwan | Xasida yu Sëriñ Ahmadu Bamba',
+    fr: "Addiwaan | L'œuvre de Cheikh Ahmadou Bamba",
+    en: 'Addiwaan | The works of Cheikh Ahmadou Bamba',
+    ar: 'الديوان | تراث الشيخ أحمد بمب',
+    wo: 'Addiwaan | Ndono Sëriñ Ahmadu Bamba',
   },
   'meta.description': {
     fr: 'Les sept diwans de Cheikh Ahmadou Bamba : poèmes vocalisés, transcrits en caractères latins et consultables un par un.',

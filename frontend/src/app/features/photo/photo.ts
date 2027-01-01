@@ -90,7 +90,7 @@ export class PhotoPage {
     const seo = inject(SeoService);
     effect(() => {
       seo.set({
-        title: `${this.lang.t('photo.title')} | Diwan`,
+        title: `${this.lang.t('photo.title')} | Addiwaan`,
         description: this.lang.t('photo.desc'),
         path: '/photo',
       }, this.lang.language());

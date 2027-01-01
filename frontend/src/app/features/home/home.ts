@@ -32,7 +32,8 @@ export class Home {
         path: '/',
         jsonLd: {
           '@type': 'WebSite',
-          name: 'Diwan',
+          name: 'Addiwaan',
+          alternateName: 'الديوان',
           url: origin + '/',
           inLanguage: ['ar', 'fr', 'en', 'wo'],
           potentialAction: {

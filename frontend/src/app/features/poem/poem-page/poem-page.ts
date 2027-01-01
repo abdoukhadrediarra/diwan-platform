@@ -185,7 +185,7 @@ export class PoemPage {
       const firstAbyat = p.data.lines.filter((l) => l.kind === 'bayt').slice(0, 3)
         .map((l) => l.hemistichs.join(' ')).join('\n');
       seo.set({
-        title: `${p.data.title}${latin} – Cheikh Ahmadou Bamba | Diwan`,
+        title: `${p.data.title}${latin} – Cheikh Ahmadou Bamba | Addiwaan`,
         description,
         path,
         type: 'article',
@@ -214,7 +214,7 @@ export class PoemPage {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Diwan', item: origin + '/' },
+                { '@type': 'ListItem', position: 1, name: 'Addiwaan', item: origin + '/' },
                 { '@type': 'ListItem', position: 2, name: this.i18n.t('diwans.title'), item: origin + '/diwans' },
                 { '@type': 'ListItem', position: 3, name: diwan.arabic, item: origin + dPath },
                 { '@type': 'ListItem', position: 4, name: p.data.title, item: origin + path },
