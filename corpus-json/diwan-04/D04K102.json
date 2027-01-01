@@ -1,0 +1,171 @@
+{
+  "code": "D04K102",
+  "diwan": 4,
+  "number": 102,
+  "source_file": "D04K102_رَبِيعُ الْآخِرِ لِيَ.docx",
+  "incipit": "رَحَّبْتُ حُبًّا بِرَبِيعِ الْآخِرِ",
+  "title": "رَبِيعُ الْآخِرِ لِيَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "332d59586d281e0e56f6e4d66ae54d5d284f7f3d8b891d0446a94508b12de71d",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى مَنْ أُرْضِعَ فِي هَذَا الشَّهْرِ الْمُبَارَكِ الَّذِي قُلْتُ فِيهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "رَبِيعُ الْآخِرِ لِيَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "رَحَّبْتُ حُبًّا بِرَبِيعِ الْآخِرِ",
+        "الْمُرْضِعِ الْمَحْبُوبِ ذِي الْمَفَاخِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَارَكَ خَالِقُ الْوَرَى فِي ظَاهِرِ",
+        "وَبَاطِنٍ فِيكَ بِجَاهِ الْبَاهِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "يَا خَيْرَ شَهْرٍ مُرْضِعٍ بِالطَّاهِرِ",
+        "لِطَاهِرِ الْقَلْبِ جَمِيلِ الظَّاهِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "عُدْتَ لَنَا بِبِشْرِ بَاقٍ فَاطِرِ",
+        "قَادَ لَنَا مُخْجِلَ كُلِّ مَاطِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "إِلَيَّ قُدْتَ أَجْرَ بَاقٍ قَادِرِ",
+        "لِغَيْرِ نَحْوِي سَاقَ كُلَّ غَادِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لِي جُدْتَ بِالْمَاحِي الْبَشِيرِ النَّاصِرِ",
+        "مَنْ بِي يُنِيرُ كَلْكَلَ الْمُعَاصِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "آيَاتُ ذِي الْعَرْشِ غَدَتْ ذَخَائِرِي",
+        "وَظَاهِرًا أَبْدَتْ وَكُلَّ غَائِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "إِلَيَّ قُدْتَ بَرَكَاتِ الْحَاشِرِ",
+        "وَإِنَّهُ فِي أَبَدٍ مُبَاشِرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "خِدْمَةُ مَنْ أَرْضَعْتَ صَفَّتْ خَاطِرِي",
+        "وَأَوْصَلَتْنِيَ لِرَبِّي الْفَاطِرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "رَدَّ إِلَهِي فِيكَ كُلَّ ضَائِرِي",
+        "إِلَى سِوَايَ مُصْلِحًا سَرَائِرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لِي قَادَ فِيكَ ثَمَنَ الضَّمَائِرِ",
+        "مَنِ اشْتَرَاهَا نِعْمَ خَيْرُ مَائِرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَا مُرْضِعَ الْمَحْبُوبِ ذِي الْمَفَاخِرِ",
+        "شُكْرِي ارْفَعَنْ إِلَى الْقَدِيمِ الْآخِرِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "code": "D04K106",
+  "diwan": 4,
+  "number": 106,
+  "source_file": "D04K106_فِي جُمَادَى الْأُولَى.docx",
+  "incipit": "فَرَّحْتُ قَبْلُ فِي جُمَادَى الْأُولَى",
+  "title": "فِي جُمَادَى الْأُولَى",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 77,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "0894c956dc6ca34e712b76808d2ec609f9e74ad4ba2fa14c4970feb271c3c29b",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى مَنْ فَرَّحْتُهُ بِخِدْمَتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "فِي جُمَادَى الْأُولَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "فَرَّحْتُ قَبْلُ فِي جُمَادَى الْأُولَى",
+        "خَيْرَ الْبَرَايَا حُجَّةً دَلِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "يَسُرُّهُ خَطِّي وَلَنْ أَقُولَا",
+        "إِلَّا الَّذِي حَقًّا بَدَا مَعْقُولَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "جَمِيلُ تَرْحِيبٍ يَفِي مَقْبُولَا",
+        "لِخَيْرِ شَهْرٍ وَهَبَ الْقَبُولَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "مَحَا ضَلَالًا وَمَحَا خُمُولَا",
+        "شَهْرٌ لِنَحْوِي بَسَطَ الْجَمِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "دَعَانِيَ الَّذِي أَرَى الدَّلِيلَا",
+        "لِبَثِّ عِلْمٍ يُكْثِرُ الْقَلِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "أُرِي لِوَجْهِ مَالِكِي السَّبِيلَا",
+        "كُلَّ مُرِيدٍ صَادِقٍ نَبِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِنْ شَاءَ هَادٍ كَانَ لِي الْوَكِيلَا",
+        "وَقَادَ لِي مَا أَخْجَلَ الْمَكِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "لَهُ خِطَابِي وَلِيَ الْعُقُولَا",
+        "قَادَ بِحُبٍّ وَأُرِي النُّقُولَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "أَنْتَ الْجَمِيلُ جَمِّلِ الْمَقِيلَا",
+        "مَعَ الْمَبِيتِ لِيَ وَاهْدِ الْقِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "وَقَيْتَنِي الضَّلَالَ وَالْغُفُولَا",
+        "فَلْتَقِ شَمْسِي أَبَدًا أُفُولَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لِوَجْهِكَ الْكَرِيمِ قُدْ بِي الْجِيلَا",
+        "إِلَيْكَ قَوْدًا يُورِثُ التَّبْجِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "أَدْعُو بِعِلْمٍ مِنْ جُمَادَى الْأُولَى",
+        "بِكَ إِلَيْكَ حُجَّةً دَلِيلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَفِي غَيْرِهَا مِنَ الشُّهُورِ سَيِّدَنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَاجْعَلْ قَلْبِي أَحَبَّ إِلَيْكَ وَإِلَيْهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ مِنْ كَثِيرٍ مِنَ الْكُتُبِ آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

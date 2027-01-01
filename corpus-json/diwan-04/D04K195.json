@@ -1,0 +1,130 @@
+{
+  "code": "D04K195",
+  "diwan": 4,
+  "number": 195,
+  "source_file": "D04K195_يَوْمَ الِاثْنَيْنِ.docx",
+  "incipit": "يَقُودُ لِي الْبَدِيعُ طُولَ الْأَبَدِ",
+  "title": "يَوْمَ الِاثْنَيْنِ",
+  "title_source": "bold",
+  "is_acrostic": true,
+  "acrostic_match": 90,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 9,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "10a301e02ea637dd7f1ed7e903ab6b33486385e10ee02838cb7e2c8964fa32dd",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ إِنَّكَ صَرَفْتَ ضَرَرَ الدَّارَيْنِ عَنِّي أَبَدًا يَوْمَ الِاثْنَيْنِ سَادِسَ أَوَاسِطِ صَفَرٍ فَشَكَرْتُكَ بِحُرُوفِهِ رَاجِيًا مِنْكَ يَا كَرِيمُ يَا مُكَرِّمُ كَوْنَ هَذِهِ الْأَبْيَاتِ مِنَ الْمُكَلّّمِ الطَّيِّبِ وَمِنَ الْعَمَلِ الصَّالِحِ وَارْفَعْهَا إِلَيْكَ يَا رَافِعُ فِي هَذَا الْيَوْمِ وَتَقَبَّلْهَا مِنِّي بِقَبُولٍ حَسَنٍ بِلَا رَدٍّ أَبَدًا"
+      ],
+      "acrostic_spans": [
+        "يَوْمَ الِاثْنَيْنِ"
+      ]
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَقُودُ لِي الْبَدِيعُ طُولَ الْأَبَدِ",
+        "مَا شِئْتُهُ مِنْهُ بِغَيْرِ كَبَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وَقَانِيَ الضَّرَرَ سَاقَ لِي الرَّغَبْ",
+        "وَكَفَّ عَنِّي كُلَّ عُرْيٍ وَسَغَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَدَّ إِلَيَّ النَّفْعَ فِي الْكَوْنَيْنِ",
+        "بِجَاهِ مَنْ وُلِدَ فِي الِاثْنَيْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "أَزْكَى سَلَامَيِ الْحَفِيظِ الْبَاقِي",
+        "عَلَى الشَّفِيعِ زِينَةِ السُّبَّاقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "للهِ حَمْدِيَ وَشُكْرِي سَرْمَدَا",
+        "عَلَى بَقَائِهِ وَفَضْلِ أَحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "أَزْكَى سَلَامَيْ خَالِقٍ يُفَضِّلُ",
+        "عَلَى الَّذِي فَاقَ الَّذِينَ فُضِّلُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "ثُمَّ عَلَى الرُّسْلِ سَلَامَا الْأَكْرَمِ",
+        "مَنْ لِيَ كَانَ فِي الْعِدَى وَحَرَمِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "نَافِعُ رِضْوَانٍ عَلَى الصَّحَابَهْ",
+        "مِنْ بَعْدِ آلِهِمْ ذَوِي النَّجَابَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "يَا مَنْ يَقُودُ لِي بِغَيْرِ كَبَدِ",
+        "سُؤْلِيَ حَمْدِي لَكَ طُولَ الْأَبَدِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

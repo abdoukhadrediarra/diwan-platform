@@ -1,0 +1,137 @@
+{
+  "code": "D04K129",
+  "diwan": 4,
+  "number": 129,
+  "source_file": "D04K129_شَهْرُ رَمَضَانَ.docx",
+  "incipit": "شُكْرُ الْإِلَهِ بِالْفُؤَادِ وَالْجَسَدْ",
+  "title": "شَهْرُ رَمَضَانَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 8,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "e9fecca9ec8caa54bd2c5ddc82ba9246df6acf98e549927f5e79bb82ea1dba3e",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَهَبْ لَنَا فِي هَذَا الْيَوْمِ بَرَكَاتِ شَهْرِ رَمَضَانَ وَافْتَحْ لَنَا أَبْوَابَ الْجَنَّةِ الَّتِي وُعِدَ الْمُتَّقُونَ بِهَذِهِ الْأَبْيَاتِ الَّتِي أَخَذْتُ مِنْ حُرُوفِهَا بِلَا إِغْلَاقٍ عَنَّا أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "شَهْرُ رَمَضَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "شُكْرُ الْإِلَهِ بِالْفُؤَادِ وَالْجَسَدْ",
+        "يُصْلِحُ مَا مِنْ عُمُرِ الشَّخْصِ فَسُدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "هِبَاتُ ذِي الْعَرْشِ الْعَظِيمِ الْأَكْرَمِ",
+        "مُنْقَادَةٌ لِمُبْتَغِي التَّكَرُّمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَبِحَ مَنْ يَتْلُو الْكِتَابَ ذَا قِيَامْ",
+        "بِهِ وَيُحْيِي رَمَضَانَ بِصِيَامْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رِضَى الْإِلَهِ عَنْ ذَوِي التِّلَاوَهْ",
+        "لَهُمْ يَقُودُ الْأَجْرَ وَالْحَلَاوَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَنْ قَرَأَ الْقُرْآنَ بِالتَّأَدُّبِ",
+        "عَصَمَهُ مُنْزِلُهُ مِنْ وَدَبِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "ضِيَافَةُ الْقَارِئِ فِي الدَّارَيْنِ",
+        "تُنْجِيهِ فِيهِمَا مِنَ الْعَارَيْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَمَانُ مَنْ يَتْلُو الْكِتَابَ لِلْجِنَانْ",
+        "يَقُودُهُ وَهُوَ طَيِّبُ الْجَنَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "نَفْعُ الْكِتَابِ لَا يُفَارِقُ الْجَسَدْ",
+        "وَالْقَلْبَ وَهْوَ مُصْلِحٌ لِمَا فَسُدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

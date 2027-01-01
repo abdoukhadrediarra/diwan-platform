@@ -1,0 +1,181 @@
+{
+  "code": "D04K164",
+  "diwan": 4,
+  "number": 164,
+  "source_file": "D04K164_صَائِمَ شَهْرِ رَمَضَانَ.docx",
+  "incipit": "صَلَاةُ بَاقٍ لَا يَزَالُ صَمَدَا",
+  "title": "صَائِمَ شَهْرِ رَمَضَانَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 92,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "bac6e4eadb0904248079a119a4b428cdb07a2ff91b3a97c975f5c00d4732875f",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ الَّذِي كَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "صَائِمَ شَهْرِ رَمَضَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "صَلَاةُ بَاقٍ لَا يَزَالُ صَمَدَا",
+        "عَلَى النَّبِيِّ وَالرَّسُولِ أَحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "أَزْكَى سَلَامَيْ ذِي الْوُجُودِ وَالْقِدَمْ",
+        "عَلَى خَلِيلِ اللهِ صَاحِبِ الْقَدَمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "آلَافُ تَسْلِيمَاتِ بَاقٍ عَنْ صَلَاهْ",
+        "عَلَى حَبِيبِ اللهِ مُظْهِرِ عُلَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ الْبَاقِي",
+        "قَدْ سَادَ فِي الْأَتْبَاعِ وَالسُّبَّاقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "شَهِدْتُ أَنَّ رَبَّهُ لَمْ يَخْلُقَا",
+        "نَظِيرَهُ وَمِثْلُهُ مَا انْخَلَقَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هَدِيَّتِي مِنْ مَالِكِي بِهِ تَصِلْ",
+        "لِي أَبَدًا وَمِنْهُ لِي الْخَيْرُ يَصِلْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "رَدَّ لِغَيْرِي أَبَدًا مَا لَا أُحِبْ",
+        "رَبِّي بِهِ وَلِي يَقُودُ مَا أُحِبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَضِيَ عَنِّي اللهُ وَهْوَ رَضِيَا",
+        "عَنِّي وَزَحْزَحَ بِهِ مَرَضِيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "مَسَّكْتُ بِالسُّنَّةِ وَالْكِتَابِ",
+        "بِلَا مُعَادَاةٍ وَلَا عِتَابِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "ضِيَاءُ قَلْبِي يَتَزَايَدُ لَدَى",
+        "أَخْذِ مُبَاحٍ لِي وَصُنْتُ الْبَلَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "إِلَى سِوَى ذَاتِيَ يَنْتَحِي الْكَدَرْ",
+        "بِحِفْظِ مَنْ يَجْرِي بِإِذْنِهِ الْقَدَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "نَفَعَنِي مَنْ لَا يَزَالُ صَمَدَا",
+        "بِهِ بِعَبْدِهِ الرَّسُولِ أَحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَعَلَى آلِهِ وَصَحْبِهِ وَتَقَبَّلْ هَذِهِ الْأَبْيَاتِ الْمَأْخُوذَةَ مِنْكَ بِهَذِهِ الْحُرُوفِ يَا وَاهِبَ الْأَمَانِ وَالصَّفَاءِ وَالْمَعْرُوفِ آمِينْ يَا رَبَّ الْعَالَمِينَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

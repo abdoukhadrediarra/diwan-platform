@@ -1,0 +1,181 @@
+{
+  "code": "D04K98",
+  "diwan": 4,
+  "number": 98,
+  "source_file": "D04K98_ذَا مَوْلِدُ الشَّفِيعِ.docx",
+  "incipit": "ذَبَّ لِغَيْرِيَ الْحَفِيظُ الْأَكْرَمُ",
+  "title": "ذَا مَوْلِدُ الشَّفِيعِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "7ffd3aa5794a76affea0cd9a8c90a43e152a8404d0d4a8c84fbbd8c1f9474e71",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "ذَا مَوْلِدُ الشَّفِيعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "ذَبَّ لِغَيْرِيَ الْحَفِيظُ الْأَكْرَمُ",
+        "مَا سَاءَنِي وَقَادَنِي الْمُكَرَّمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "أَزْكَى سَلَامَيْ مَنْ هُوَ الْمُقَدِّمُ",
+        "عَلَى الَّذِي انْقَادَ لَهُ التَّقَدُّمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَوْلِدُ أَفْضَلِ الْوَرَى مُعَظَّمُ",
+        "عَلَيْهِ تَسْلِيمَا عَظِيمٍ يَعْظُمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "وَلَدُ عَبْدِ اللهِ وَهْوَ قُثَمُ",
+        "نُورٌ لَهُ لَا يَنْتَحِيهِ قُثَمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "لِمَوْلِدِ الْمُخْتَارِ سِرٌّ يُكْتَمُ",
+        "إِذْ صَوْنُهُ عَنِ الْوَرَى يَنْحَتِمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "دَعَا إِلَى صِحَاحِهِ الْمُعَلِّمُ",
+        "وَبِالْكِتَابَةِ يُجِيبُ الْقَلَمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَحْمَدُنَا قَدَّمَهُ الْمُقَدِّمُ",
+        "عَلَى ذَوِي الْعَصْرِ وَمَنْ تَقَدَّمُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "لِلْمُنْتَقَى خَيْرِ الْبَرَايَا قَدَمُ",
+        "صِدْقٍ بِمَنْ لَهُ الْبَقَآ وَالْقِدَمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "شَهْرِي وَيَوْمِيَ بِهِ لِي نِعَمُ",
+        "وَطَيَّبَ الْعُمْرَ بِهِ لِي الْمُنْعِمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "فَرَّحَتِ الْمُخْتَارَ مِنِّي خِدَمُ",
+        "وَلِسِوَى نَحْوِي انْتَحَى التَّنَدُّمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "يَسُرُّهُ إِلَى الْجِنَانِ قَلَمُ",
+        "لِي وَالْبُخَارِيُّ اقْتَفَاهُ مُسْلِمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "عَلَى الَّذِي هُوَ النَّبِي الْمُكَرَّمُ",
+        "صَلَّى دَوَامًا بِالسَّلَامِ الْأَكْرَمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَبَشَّرَهُ بِهَذِهِ الْأَبْيَاتِ الْمَأْخُوذَةِ مِنْ هَذِهِ الْحُرُوفِ الْمُبَارَكَةِ كَمَا وَهَبَ لَهُ عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ خَصَائِصَهُ بِلَا مُشَارَكَةٍ آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

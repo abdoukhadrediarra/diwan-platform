@@ -1,0 +1,171 @@
+{
+  "code": "D04K126",
+  "diwan": 4,
+  "number": 126,
+  "source_file": "D04K126_أَذْهَبَ شَعْبَانُ مَسَشٍ.docx",
+  "incipit": "إِلَى سِوَى ذَاتِيَ يَنْحُو مَا قَصَدْ",
+  "title": "أَذْهَبَ شَعْبَانُ مَسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "6a8056089e51cebe80758ec7fb84dc789213c45f5c623fbbb36092a2134e1817",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "أَذْهَبَ شَعْبَانُ مَسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "إِلَى سِوَى ذَاتِيَ يَنْحُو مَا قَصَدْ",
+        "غَيْرِي مِنَ الضُّرِّ كُفِيتُ مَنْ رَصَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "ذَهَبَ بِالَّذِي يَصُولُ سَرْمَدَا",
+        "إِلَى سِوَى ذَاتِيَ بَاقٍ حُمِدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "هَرَبَ مِنْ كِتَابَتِي الْمَدْحُورُ",
+        "وَبِحُرُوفِي تَتَغَنَّى الْحُورُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "بَشَّرَنِي الْبَاقِي بِلَا تَخْوِيفِ",
+        "شَرَعْتُ مُسْرِعًا بِلَا تَسْوِيفِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "شَرَعْتُ فِيمَا اخْتَارَ لِي اللهُ الْعَلِيمْ",
+        "مِنَ الْعِبَادَاتِ وَقَادَ لِي الْعُلُومْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "عَلَّمَنِي سِرَّ لِسَانِ الْعَرَبِ",
+        "وَنُورُهُ لِي انْقَادَ حُزْتُ أَرَبِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "بَارَكَ لِي الْبَدِيعُ فِي لُزُومِي",
+        "وَفِي جِنَاسِيَ بِذِي الْحَيْزُومِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "إِذَا كَتَبْتُ اهْتَزَّ عَرْشُ اللهِ",
+        "وَسَبَّحَتْ جُنُودُ رَبِّي اللهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "نَفَى بَيَانِي وَالْمَعَانِي وَالْبَدِيعْ",
+        "لِغَيْرِنَا إِبْلِيسَ ذَبَّهُ الْبَدِيعْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "مَلَّكْتُهُ خَطَّ يَدِي سِنِينَا",
+        "وَلِحَسُودِي زَحْزَحَ الْأَنِينَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "سَاقَ لِغَيْرِي جُمْلَةَ الْمَكَارِهِ",
+        "مَنْ لَا يَكُونُ أَبَدًا بِكَارِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "شُكْرِي لِمَنْ سَاقَ لِغَيْرِي مَنْ رَصَدْ",
+        "وَلِسِوَى ذَاتِي نَفَى ضُرًّا قَصَدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِمَكَارِهِ نَاظِمِ هَذِهِ الْقَصِيدَةِ بِلَا رَدِّ شَيْءٍ مِنْهَا إِلَيْهِ أَبَدًا إِلَى غَيْرِ ذَاتِهِ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

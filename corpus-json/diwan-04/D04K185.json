@@ -1,0 +1,181 @@
+{
+  "code": "D04K185",
+  "diwan": 4,
+  "number": 185,
+  "source_file": "D04K185_يَوْمَ الْأَحَدِ أَبَدًا.docx",
+  "incipit": "يَقُودُ لِي الْمُبِيحُ فِي مُبَاحِي",
+  "title": "يَوْمَ الْأَحَدِ أَبَدًا",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "3471d20339fef69475d9735aaaf65062a877abfa895cea73abbaaa1379923de6",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَقَبِلَ مِنِّي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "يَوْمَ الْأَحَدِ أَبَدًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَقُودُ لِي الْمُبِيحُ فِي مُبَاحِي",
+        "رِضًى وَرَحْمَةً مَعَ الرَّبَاحِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وَاجَهَنِي جَمَالُهُ بِلَا اغْتِرَارْ",
+        "إِلَى الْجِنَانِ عَاصِمًا مِنَ الشِّرَارْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَلَّكَنِي كِتَابَهُ وَأَتْلُو",
+        "وَلَيْسَ يَنْحُونِي أَذًى وَقِتْلُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "إِلَى سِوَى ذَاتِي انْتَحَى مَا سَاءَا",
+        "فِي أَبَدٍ وَكُلُّ مَنْ أَسَاءَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "لَقَّنَنِي التَّفْسِيرَ وَالتَّحْدِيثَا",
+        "قَادَ لِيَ الْقُرْآنَ وَالْحَدِيثَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "أَوْصَلَنِي اللهُ مَعَ الْمُطَاعِ",
+        "للهِ عَاصِمًا مِنَ الْقُطَّاعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "حَفِظْتُ ذِكْرَ اللهِ بِاللهِ الْحَفِيظْ",
+        "وَنَوَّرَ الْقَلْبَ وَنَوَّرَ اللَّفِيظْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "دَعَتْنِيَ الْأَيَّامُ لِلشُّكُورِ",
+        "فِي كُلِّ شَهْرٍ لِلْعَلِي الشَّكُورِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "أَغْنَى مُحَرَّمٌ وَأَكْرَمَ صَفَرْ",
+        "مَعَ رَبِيعَيْنِ وَأَعْطَيَا الظَّفَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "بَارَكَ رَبِّي فِي جُمَادَيَيْنِ",
+        "وَرَجَبٍ لِيَ مَعَ الْخَيْرَيْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "دَوَامُ شَعْبَانَ وَشَهْرِ رَمَضَانْ",
+        "عَلَى بُشَارَاتِي وَخَيْرِ فَيَضَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "أَكْرَمَنِي شَوَّالُ مَعْ ذِي الْقِعْدَهْ",
+        "كَذَاكَ ذُو الْحِجَّةِ فَضْلًا بَعْدَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "كَكُلِّ يَوْمٍ بَعْدُ وَكُلِّ شَهْرٍ وَكُلِّ سَنَةٍ وَجَعَلَ هَذِهِ الْقَصِيدَةَ أَحَبَّ إِلَيْهِ سُبْحَانَهُ وَإِلَيْهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ فِيَّ مِنْ كُلِّ مَا كَتَبْتُهُ قَبْلَهَا وَجَعَلَنِي عَلَى بَصِيرَةٍ مِنْ أَمْرِي فِي كُلِّ شَيْءٍ بِلَا شَكٍّ وَلَا وَهَمٍ وَلَا تَرَدُّدٍ وَلَا مَكْرٍ وَلَا غُرُورٍ وَلَا اسْتِدْرَاجٍ آمِينْ يَا رَبَّ الْعَالَمِينَ وَاجْعَلْ هَذِهِ الْحُرُوفَ فَوْقَ كُلِّ كَرَامَةٍ وَكَشْفٍ آمِينْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

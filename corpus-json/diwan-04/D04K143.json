@@ -1,0 +1,171 @@
+{
+  "code": "D04K143",
+  "diwan": 4,
+  "number": 143,
+  "source_file": "D04K143_ذَلِكَ شَهْرُ رَمَضَانَ.docx",
+  "incipit": "ذَكَاءُ عَقْلِيَ بِشَهْرِ رَمَضَانْ",
+  "title": "ذَلِكَ شَهْرُ رَمَضَانَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "24d2c5b5a4b98e7a1716f0df4aea68481ac86838aaf2edf1c83982bf1eb4b51e",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ صَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "ذَلِكَ شَهْرُ رَمَضَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "ذَكَاءُ عَقْلِيَ بِشَهْرِ رَمَضَانْ",
+        "وَغَيْرِهِ لِي قَادَ خَيْرَ فَيَضَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "إِلَى الْجِنَانِ قَادَ رَبِّي رُوحِي",
+        "بِالْبَسْطِ وَالتَّبْشِيرِ وَالتَّسْرِيحِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "لَمْ يَخْفَ كَوْنِيَ خَلِيلَ اللهِ",
+        "خَلِيلَ عَبْدِهِ ابْنِ عَبْدِ اللهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "كَوْنِيَ عَبْدًا وَحَبِيبًا لِلْإِلَهْ",
+        "خَدِيمَ أَحْمَدَ كَفَانِي كُلَّ لَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "شَهِدَ لِي اللهُ وَأَدْرَى جُنْدَهُ",
+        "بِأَنَّنِي مَعَ الْكِتَابِ عِنْدَهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هَدَانِيَ الَّذِي هَدَى الْمُنْتَبِذَهْ",
+        "مِنْ أَهْلِهَا فَسِلَعِي مُنْتَبَذَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "رَدَّ لِغَيْرِي اللهُ كُلَّ مَفْسَدَهْ",
+        "وَكُلَّ مُفْسِدٍ وَكُلَّ مُفْسِدَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَدَّ إِلَيَّ اللهُ كُلَّ مَصْلَحَهْ",
+        "وَكُلَّ مُصْلِحٍ وَكُلَّ مُصْلِحَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "مَدَّ إِلَيَّ اللهُ مِنْ عَامِ مَسَشْ",
+        "وَقَبِلَ الْخِدْمَةَ مِنْ عَامِ أَسَشْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "ضَمَّتْنِيَ الْخِدَمُ لِلْجُنْدِ الْكِرَامْ",
+        "وَقَادَ لِي اللهُ بِهَا خَيْرَ مَرَامْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "إِلَيَّ قَادَ اللهُ مَا يُؤَثِّرُ",
+        "لِي فِيهِ سُؤْلِي وَهُوَ الْمُؤَثِّرُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "نَفَى لِغَيْرِي كُلَّ مَا لَا يَنْفَعُ",
+        "وَلِيَ قَادَ مَا بِهِ أَنْتَفِعُ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

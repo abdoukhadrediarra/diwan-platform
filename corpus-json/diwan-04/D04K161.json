@@ -1,0 +1,181 @@
+{
+  "code": "D04K161",
+  "diwan": 4,
+  "number": 161,
+  "source_file": "D04K161_بِشَهْرِ رَمَضَانَ مَسَشٍ.docx",
+  "incipit": "بَسْمَلْتُ شَارِعًا لِوَجْهِ اللهِ",
+  "title": "بِشَهْرِ رَمَضَانَ مَسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "465676223f956f052c31be489f7c24602189df75604c60e3a8cf38790aba9a9c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ إِنِّي وَاجَهْتُكَ بِكُلِّيَّتِي إِلَى دُخُولِيَ الْجَنَّةَ الَّتِي وُعِدَ الْمُتَّقُونَ لِوَجْهِكَ الْكَرِيمِ مُحِبًّا فِيكَ وَمُبْغِضًا فِيكَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِشَهْرِ رَمَضَانَ مَسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "بَسْمَلْتُ شَارِعًا لِوَجْهِ اللهِ",
+        "بَعْدَ فِرَاقِي كُلَّ جَانٍ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "شَرَعْتُ فِي الْكِتَابِ وَالْعُلُومِ",
+        "النَّافِعَاتِ وَارْتَقَى تَعْلِيمِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "هَدَانِيَ اللهُ بِخِدْمَةِ الرَّسُولْ",
+        "وَانْقَادَ لِي بِلَا عَنَاءٍ خَيْرُ سُؤْلْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَضِيتُ عَنْ رَبِّي وَرَبِّي رَاضِ",
+        "عَنِّي بِلَا كَدٍّ وَلَا أَمْرَاضِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "رَافَقَنِي الْقُرْآنُ لِلْجِنَانِ",
+        "وَكَانَ لِي الْمُنْزِلُ بِامْتِنَانِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ اللهُ",
+        "مُسَلِّمًا لِيَ بَدَتْ عُلَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "ضَلَالَتِي أَزَالَهَا الْكِتَابُ",
+        "وَلِسِوَايَ اتَّجَهَ الْعِتَابُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "إِلَى لِسَانِي وَفُؤَادِي وَيَدِي",
+        "امْتَدَّ ذِكْرُ مَنْ حَبَا بِالْأَفْيَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "نَوَيْتُ شُكْرَ اللهِ بِالْمُنَزَّلِ",
+        "وَلِلْجِنَانِ كَانَ لِي بِنُزُلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "مَدَّ لِيَ الصَّحَاحَ وَالْحَلَاوَهْ",
+        "وَالْكُتُبَ الصِّحَاحَ وَالتِّلَاوَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "سَقَانِيَ الْبَاطِنُ مَاءَ الْغَيْبِ",
+        "وَزَحْزَحَ الْبَصِيرُ عَنِّي عَيْبِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "شَهِدَ لِي اللهُ لِوَجْهِ اللهِ",
+        "بِعِصْمَتِي مِنْ كُلِّ جَانٍ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُؤْمِنًا مُسْلِمًا مُحْسِنًا عِنْدَكَ وَعِنْدَ رَسُولِ اللهِ فَصَلِّ وَسَلِّمْ وَبَارِكْ عَنِّي بِقَدْرِ عَظَمَةِ ذَاتِكَ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَتَقَبَّلْ مِنِّي مُوَاجَهَتِي إِلَيْكَ بِجَاهِهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

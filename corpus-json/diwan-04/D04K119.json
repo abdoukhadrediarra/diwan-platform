@@ -1,0 +1,84 @@
+{
+  "code": "D04K119",
+  "diwan": 4,
+  "number": 119,
+  "source_file": "D04K119_شَعْبَانُ.docx",
+  "incipit": "شَهِدَ لِي شَعْبَانُ أَنِّي مُؤْمِنُ",
+  "title": "شَعْبَانُ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 5,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "3d01c6c8864c29624a0eb39227569755040a73fbc4fadf113562e5f2929c56a3",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "شَعْبَانُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "شَهِدَ لِي شَعْبَانُ أَنِّي مُؤْمِنُ",
+        "وَمُسْلِمٌ وَمُحْسِنٌ وَمُدْمِنُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "عَلَيَّ مَنَّ اللهُ فِيهِ بِالْكِتَابْ",
+        "وَبِسِوَاهُ وَحَمَانِي عَنْ عِتَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "بَرَرْتُهُ بِنِيَّتِي وَنِيَّهْ",
+        "تَفُوقُ أَعْمَالًا تُرَى زَكِيَّهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "أَعْطَيْتُ فِي شَعْبَانَ رَبِّي كُلِّيَا",
+        "بِلَا تَنَازُعٍ وَجَمَّ قُلِّيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "نَوَيْتُ إِظْهَارَ شُكُورٍ بِعُلُومْ",
+        "مُبَارَكٍ أَجْرًا وَنَفْعًا بِالْعَلِيمْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

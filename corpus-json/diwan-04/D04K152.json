@@ -1,0 +1,171 @@
+{
+  "code": "D04K152",
+  "diwan": 4,
+  "number": 152,
+  "source_file": "D04K152_لِلَّهِ شَهْرُ رَمَضَانَ.docx",
+  "incipit": "للهِ شُكْرِيَ عَلَى الْكِتَابِ",
+  "title": "لِلَّهِ شَهْرُ رَمَضَانَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 92,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "046e2b15ae846b1f3f01aad5cde71c8dbe7b044c597cd0d3df133e5cc790760a",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "لِلَّهِ شَهْرُ رَمَضَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "للهِ شُكْرِيَ عَلَى الْكِتَابِ",
+        "كَمَا بِهِ أَعُوذُ مِنْ عِتَابِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "لَهُ انْصَرَفْتُ بِجَمِيعِ الْحَرَكَاتْ",
+        "وَسَكَنَاتِي وَالْحَيَاةُ بَرَكَاتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "لَهُ صَرَفْتُ السَّعْيَ وَالنِّيَّاتِ",
+        "وَكَرَمًا لِي جَادَ بِالْآيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "هِبَاتُهُ وَافِرَةٌ عِنْدِي بِلَا",
+        "مَكْرٍ وَلَا تَغَرُّرٍ وَلَا بَلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "شَهِدْتُ أَنَّ اللهَ لَا رَبَّ سِوَاهْ",
+        "الْكَوْنُ للهِ وَمَا الْكَوْنُ حَوَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هُدَاهُ أَطْلُبُ بِهِ حَيْثُ أَكُونْ",
+        "وَفِعْلُهُ يَصْدُرُ مِنْ كُنْ فَيَكُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "رَجَوْتُ أَنَّهُ لِغَيْرِ نَحْوِي",
+        "سَاقَ الْأَذَى لِي غَافِرًا بِالْمَحْوِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَدَّ لِغَيْرِ جِهَتِي وَذَاتِي",
+        "مَا لَا يَلِيقُ شَاكِرًا لِذَاتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "مَدَّ لِيَ الْخَيْرَاتِ دُونَ ضَيْرِ",
+        "وَبِالنَّبِي لَهُ انْتِهَاءُ سَيْرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "ضِيَاؤُهُ لِغَيْرِ ذَاتِي أَذْهَبَا",
+        "كُلَّ ظَلَامٍ وَأَذًى فَذَهَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "أَسْأَلُهُ بِحَقِّ وَجْهِهِ الْعَظِيمْ",
+        "قَبُولَهُ مِنِّيَ ذَا الدُّرِّ النَّظِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "نَوَيْتُ شُكْرَ اللهِ بِالْكِتَابِ",
+        "وَهْوَ يُعِيذُنِي مِنَ الْعِتَابِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

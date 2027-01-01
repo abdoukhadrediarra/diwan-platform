@@ -1,0 +1,181 @@
+{
+  "code": "D04K200",
+  "diwan": 4,
+  "number": 200,
+  "source_file": "D04K200_يَوْمَ الْجُمُعَةِ لِيَ.docx",
+  "incipit": "يَقُودُ لِي خَالِقُ كُلِّ يَوْمِ",
+  "title": "يَوْمَ الْجُمُعَةِ لِيَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "e8166a5a2b66fb770371ff91ccba9d25b7a656f005c359e3116e4547a01d4254",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَجَعَلَ بِفَضْلِهِ وَبِجَاهِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "يَوْمَ الْجُمُعَةِ لِيَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَقُودُ لِي خَالِقُ كُلِّ يَوْمِ",
+        "وَغَيْرِهِ الْبُشَرَ دُونَ لَوْمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وَاجَهَنِي بِلَا انْتِهَاءٍ بِشْرُ",
+        "مِمَّنْ لَهُ نَشْرُ الْوَرَى وَالْحَشْرُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَحَا تَوَجُّهَ الْأَذَى وَالْكَدَرِ",
+        "لِجِهَتِي مُجْرِي الْقَضَآ وَالْقَدَرِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "أَوْصَلَنِي اللهُ لَهُ بِلَا ضَرَرْ",
+        "وَصَانَنِي مَعَ الْكِتَابِ وَالدُّرَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي وَلَيْسَ يَنْحُونِي تَعَبْ",
+        "إِلَى الْجِنَانِ وَجَنَابِي لَمْ يُعَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "جَمَعَ لِي الْجَامِعُ يَوْمَ الْجُمُعَهْ",
+        "مَا اخْتَارَ لِي وَلِيَ وَحْدِي جَمَعَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَلَّكَنِي مَا لِسِوَايَ لَا يَمِيلْ",
+        "وَإِنَّنِي أَحْمَدُ بِالشُّكْرِ الْجَمِيلْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "عِبَادَتِي لِلَّهِ رَبِّي وَحْدَهْ",
+        "وَلَا يُرِينِي مَنْ أَدَامَ جَحْدَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "هَدِيَّةُ الْبَاقِي الْوَلِيِّ وَاللَّطِيفْ",
+        "تُوصِلُ لِي دَانِيَ بِشْرٍ وَقُطُوفْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "تَفَضَّلَ الْكَرِيمُ بِالتَّكْرِيمِ",
+        "عَلَيَّ خَيْرُ نَافِعٍ كَرِيمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "لَهُ خِطَابِي وَحَمَى جِهَاتِي",
+        "عَنِ الْمَكَارِهِ وَضُرِّ هَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَعْبُدُهُ كُلِّيَ كُلَّ يَوْمِ",
+        "بِمَا لِيَ اخْتَارَ بِغَيْرِ لَوْمِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "كَكُلِّ يَوْمٍ قَبْلَهُ وَبَعْدَهُ بِلَا آفَةٍ وَلَا كَدَرٍ فِيَّ وَلَا بَيْنِي وَبَيْنَ أَحَدٍ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ وَاخْرِقْ الْعَادَةَ لِي فِي كُلِّ يَوْمٍ مِنَ الْأَيَّامِ خَرْقًا أَشْكُرُكَ بِهِ فِي الْحَالِ وَالْمَآلِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَبِالْإِجَابَةِ جَدِيرٌ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

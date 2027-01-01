@@ -1,0 +1,181 @@
+{
+  "code": "D04K112",
+  "diwan": 4,
+  "number": 112,
+  "source_file": "D04K112_جَزَاءَ خَمِيسِ رَجَبِيَ.docx",
+  "incipit": "جَزَاءُ رَبِّي وَجَزَاءُ أَحْمَدَا",
+  "title": "جَزَاءَ خَمِيسِ رَجَبِيَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "c80520d2f559d181e0490581850ec017a2b528bae3ce1dd3c8e9a21658cf0ac7",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ تَعَالَى عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَجَعَلَ لِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "جَزَاءَ خَمِيسِ رَجَبِيَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "جَزَاءُ رَبِّي وَجَزَاءُ أَحْمَدَا",
+        "قَدْ خَلَّدَا نَفْعِي وَضُرِّي أَخْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "زِنْتُ لِرَبِّي وَلِخَيْرِ الْخَلْقِ",
+        "عِبَادَةً كُلِّي هَدَتْ بِطِلْقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "إِلَى الْكَرِيمِ قُدْتُ تَوْحِيدَ جَمِيعْ",
+        "عِبَادِهِ الْغُرِّ وَإِنَّهُ السَّمِيعْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "آتَانِيَ الْأَعْظَمَ فِي الْخَطِّ الْعَلِيمْ",
+        "أَزْمَانَ إِخْدَامِي مَدِينَةَ الْعُلُومْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "خِدْمَةُ خَيْرِ الْعَالَمِينَ زَحْزَحَتْ",
+        "لِغَيْرِيَ الشَّقَآ وَفَوْزًا مَنَحَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ الرَّبُّ",
+        "وَسِيلَةٌ لِي وَخَلِيلٌ حِبُّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "يَسُرُّهُ بِلَا انْتِهًا إِخْدَامِي",
+        "وَبِي يُبَاهِي جُمْلَةَ الْخُدَّامِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "سَلَامُ رَبِّيَ عَنِ الصَّلَاةِ",
+        "عَلَى النَّبِي الْمُزَحْزِحِ الْقُلَاةِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "رَفَعْتُ أَمْرِيَ لِرَبِّ الْعَالَمِينْ",
+        "وَقَادَ لِي سِرَّ الْأَمِينِ وَالْأَمِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "جَزَاءُ رَبِّي وَجَزَآ الْمُشَفَّعِ",
+        "قَدْ أَغْنَيَانِيَ عَنْ أَخْذِ الْمِدْفَعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "بَرِئْتُ مِنْ كُفْرٍ وَمِنْ فِسْقٍ وَمِنْ",
+        "شِرْكٍ وَرَبِّي بِسَعَادَتِي ضَمِنْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "يَسَّرَ لِي رَبِّي بِجَاهِ أَحْمَدَا",
+        "أَمْرِي وَضُرِّي وَمَلَامِي خَمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "جَزَاءً لَمْ يُسْبَقْ إِلَى مِثْلِهِ وَلَا يُسْبَقُ إِلَى مِثْلِهِ أَبَدًا وَوَهَبَ لِي وَلِأَقَارِبِي وَلِأَجَانِبِي وَلِجَمِيعِ أُمَّةِ سَيِّدِنَا مُحَمَّدٍ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ كُلَّ مَا اخْتَارَهُ لَنَا مِمَّا عِنْدَهُ آمِينْ يَا رَبَّ الْعَالَمِينَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

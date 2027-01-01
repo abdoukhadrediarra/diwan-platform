@@ -1,0 +1,181 @@
+{
+  "code": "D04K166",
+  "diwan": 4,
+  "number": 166,
+  "source_file": "D04K166_قُبِلَ لِي شَهْرُ رَمَضَانَ.docx",
+  "incipit": "قَبِلَ لِي مَنْ كَانَ لِي بِفَيَضَانْ",
+  "title": "قُبِلَ لِي شَهْرُ رَمَضَانَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 92,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "85af35361e6c5d91bd46f653b058b09e232b2a9a306f16beacef6992b46aa8ba",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَمَنْ كَانَ فِي هَذِهِ أَعْمَى فَهُوَ فِي الْآخِرَةِ أَعْمَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "قُبِلَ لِي شَهْرُ رَمَضَانَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "قَبِلَ لِي مَنْ كَانَ لِي بِفَيَضَانْ",
+        "لِوَجْهِهِ الْكَرِيمِ شَهْرَ رَمَضَانْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "بَيَّنَ لِي تَبْيِينَ مَنْ لَا يَنْسَى",
+        "وَإِنَّنِي كِتَابَهُ لَا أَنْسَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي مَرَضٌ اَوْ غُفُولُ",
+        "وَبَدْرُ قَلْبِي مَا لَهُ أُفُولُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "يَقُودُ لِي لَوْحُ إِلَهِي وَالْقَلَمْ",
+        "مَا لِسِوَى ضُرِّيَ دَعَّ مَنْ ظَلَمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "شَكَرْتُهُ بِقَلَمِي مُحْتَسِبَا",
+        "وَالْخَطُّ لِي خَيْرًا كَثِيرًا كَسَبَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هَدَمْتُ بِالْخَطِّ بِنَاءَ مَوْتِ",
+        "لِيَ نَحَا وَقَدْ رَفَعْتُ صَوْتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "رَدَدْتُ بِالْخَطِّ مَمَاتَ كُلِّ مَنْ",
+        "بَارَزَنِي لَهُ وَغَرَّهُ الزَّمَنْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَدَّ مَكَارِهِي لِمَنْ قَبْلُ نَحَا",
+        "مَضَرَّتِي مَنْ لِي يَقُودُ الْمِنَحَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "مَلَّكْتُهُ خَطَّ يَدِي بِالِاحْتِسَابْ",
+        "وَالْخَطُّ لِي قَادَ بَقَاءً ذَا احْتِسَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "ضَمَّنِيَ الْكَرِيمُ لِلصَّحَابَهْ",
+        "وَجَادَ لِي بِمُخْجِلِ السَّحَابَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "إِذَا كَتَبْتُ اهْتَزَّ عَرْشُ الْمَلِكِ",
+        "وَاهْتَزَّ بِالتَّسْبِيحِ كُلُّ مَلَكِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "نَابَتْ كِتَابَتِي لَدَى أَهْلِ الْكِتَابْ",
+        "عَنِ السُّيُوفِ وَالرِّمَاحِ لَا عِتَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "عِنْدَ مَنْ أَنْزَلَ الْقُرْآنَ فِيهِ هُدًى لِلنَّاسِ وَبَيِّنَاتٍ مِنَ الْهُدَى وَالْفُرْقَانِ بِقَدْرِ عَظَمَةِ ذَاتِهِ بِلَا رَدٍّ أَبَدًا بِالْأَدَاءِ فِي الدُّنْيَا وَبِالْجَزَاءِ فِي الْجَنَّةِ الَّتِي وُعِدَ الْمُتَّقُونَ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "code": "D04K222",
+  "diwan": 4,
+  "number": 222,
+  "source_file": "D04K222_مُحَمَّدِيَ الشُّجَاعِ.docx",
+  "incipit": "مَدْحُ النَّبِيِّ ذِي الْمَزَايَا الْمَاحِي",
+  "title": "مُحَمَّدِيَ الشُّجَاعِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "b50cd6c8d90f1e5c6343b106888fbe1009a1fee2429aab910d7416f6ad875574",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا وَوَسِيلَتِنَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مُحَمَّدِيَ الشُّجَاعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَدْحُ النَّبِيِّ ذِي الْمَزَايَا الْمَاحِي",
+        "أَغْنَى عَنِ السُّيُوفِ وَالرِّمَاحِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "حُبُّ رَسُولِ اللهِ وَالصَّحْبِ الْأُسُودْ",
+        "لِغَيْرِ مَا يَسُوءُنِي سَاقَ الْحَسُودْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مَلَّكْتُ أَحْمَدَ رَسُولَ اللهِ",
+        "مَا لِسِوَايَ سَاقَ كُلَّ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "مَدَّ لِيَ الْإِلَهُ بِالرَّسُولِ",
+        "فِي خِدَمِي مُخْجِلَ كُلِّ سُؤْلِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "دَعَا قِلَامِي وَفُؤَادِي وَالْمِدَادْ",
+        "لِلْخَطِّ قَوْدِيَ عِيَالِي لِلسَّدَادْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "يُوصِلُ خَطِّي مَنْ أَحَبَّ لِلْإِلَهْ",
+        "بِغَيْرِ خَلْوَةٍ وَيَكْفِي كُلَّ لَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَمْدَاحُ خَيْرِ الْعَالَمِينَ صَرَفَتْ",
+        "لِغَيْرِ ضُرِّيَ الْعِدَى فَانْصَرَفَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "لَهُ خِطَابِي شَاكِرًا وَرَاضِيَا",
+        "وَلِيَ كَانَ وَمَحَا أَمْرَاضِيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "شِفَاؤُكَ الشَّافِي مَحَا اعْتِلَالِي",
+        "وَذَبَّ ذَا الْغَضَبِ وَالضَّلَالِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "جَزَاكَ أَحْسَنَ الْجَزَآ مَوْلَاكَا",
+        "كَمَا إِلَيْنَا قَادَ مَا أَوْلَاكَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "أَذْهَبْتَ مَا قُلُوبَنَا قَدْ سَاءَا",
+        "لِغَيْرِ نَحْوِنَا وَمَنْ أَسَاءَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "عَلَيْكَ صَلَّى اللهُ ذُو السَّمَاحِ",
+        "فِي الْآلِ وَالصَّحْبِ مَعًا يَا مَاحِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَعَلَى آلِهِ وَصَحْبِهِ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

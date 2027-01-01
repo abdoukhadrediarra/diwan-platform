@@ -1,0 +1,171 @@
+{
+  "code": "D04K219",
+  "diwan": 4,
+  "number": 219,
+  "source_file": "D04K219_نَجْزِي الْمُحْسِنِينَ.docx",
+  "incipit": "نَبِيُّنَا صَلَّى عَلَيْهِ اللهُ",
+  "title": "نَجْزِي الْمُحْسِنِينَ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "abfe690871d06b99ece5f4e084e9cc94553a4e42d7dd464a3a5a6d7b6161c8b4",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ الْفَاتِحِ لِمَا أُغْلِقَ وَالْخَاتِمِ لِمَا سَبَقَ نَاصِرِ الْحَقِّ بِالْحَقِّ وَالْهَادِي إِلَى صِرَاطِكَ الْمُسْتَقِيمِ وَعَلَى آلِهِ حَقَّ قَدْرِهِ وَمِقْدَارِهِ الْعَظِيمِ صَلَاةً تَكْفِينِي بِهَا كُلَّ مَا لَمْ تَرْضَهُ لِي قَبْلَ تَوَجُّهِهِ إِلَيَّ وَقَبْلَ تَوَجُّهِي إِلَيْهِ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "نَجْزِي الْمُحْسِنِينَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "نَبِيُّنَا صَلَّى عَلَيْهِ اللهُ",
+        "فِي الْآلِ وَالصَّحْبِ وَمَنْ وَالَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "جَزَاهُ رَبُّنَا تَعَالَى عَنَّا",
+        "خَيْرَ جَزَاءٍ شَاكِرًا مَا سَنَّا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "زَادَ الْإِلَهُ الْمُصْطَفَى زَيْدًا يَفُوقْ",
+        "نِعْمَ حَبِيبُهُ الْخَلِيفَةُ الرَّفِيقْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "يَفُوقُ كُلَّ الْأَنْبِيَآ وَالْمُرْسَلِينْ",
+        "نَبِيُّنَا أَحْمَدُ تَاجُ الْأَكْمَلِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "أَحْمَدُنَا الْمُخْتَارُ صَلَّى اللهُ",
+        "عَلَيْهِ فِي الْآلِ وَمَنْ وَالَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لَهُ الْبَرَاعَةُ لَهُ التَّقَدُّمُ",
+        "قَدَّمَهُ عَلَى الْوَرَى الْمُقَدِّمُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَنْ لَمْ يُقَدِّمْ قُطْبَنَا عَلَى الْكِرَامْ",
+        "فَحَاسِدٌ لَيْسَ يَفُوزُ بِالْمَرَامْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "حُجِبَ قَلْبٌ لَمْ يُقَدِّمْ أَحْمَدَا",
+        "عَلَى الْوَرَى وَسَعْيُهُ لَنْ يُحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "سُبْحَانَ مَنْ خَلَقَهُ وَصَوَّرَهْ",
+        "أَحْسَنَ تَصْوِيرٍ وَأَعْطَى سُوَرَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "نَبِيُّنَا رَسُولُنَا مُحَمَّدُ",
+        "صَلَّى عَلَيْهِ بِالسَّلَامِ الصَّمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "يَعْلَمُ قَدْرَهُ الَّذِي أَوْلَاهُ",
+        "لَدَيْهِ مَا غَابَ كَمَا أَعْلَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "نُحِبُّهُ صَلَّى عَلَيْهِ اللهُ",
+        "حُبًّا بِهِ نُحِبُّ مَنْ وَالَاهُ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "code": "D04K117",
+  "diwan": 4,
+  "number": 117,
+  "source_file": "D04K117_كَزُ رَجَبْ.docx",
+  "incipit": "كُفِيتُمُ الْأَذَى فَسَارِعُوا إِلَى",
+  "title": "كَزُ رَجَبْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 5,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "87fd7a2eebd06b43805f53275414ba7b493ae49926620700a84551e6365bfa5b",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ بِحَقِّ وَجْهِ اللهِ تَعَالَى الْكَرِيمِ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلِّمْ وَحَقِّقْ رَجَاءَ خَدِيمِهِ كُلَّهُ بِجَاهِهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ وَاجْعَلْ بِحَقِّ وَجْهِكَ الْكَرِيمِ هَذِهِ الْأَبْيَاتِ فَلَاحًا لِمَنْ خُوطِبُوا بِهَا آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "كَزُ رَجَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "كُفِيتُمُ الْأَذَى فَسَارِعُوا إِلَى",
+        "شُكْرِي الَّذِي لَدَيْهِ أَفْضَلُ الْإِلَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "زَادَكُمُ اللهُ تَعَالَى رَغَدَا",
+        "كَالْأَمْسِ وَالْيَوْمِ بِأَمْنٍ وَغَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رُومُوا دَوَامَ الشُّكْرِ بِالطَّاعَاتِ",
+        "وَلْتَعْمُرُوا الْأَوْقَاتَ وَالسَّاعَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "جَزَاءُ مَنْ شَكَرَ زَيْدٌ فَاشْكُرُوا",
+        "مُنْعِمَكُمْ شُكْرًا يَدُومُ وَاذْكُرُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "بِيعُوا الْفُضُولَ بِالْمَنَافِعِ وَلَا",
+        "تُسَوِّفُوا وَلَازِمُوا الْمُعَوَّلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

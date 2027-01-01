@@ -1,0 +1,236 @@
+{
+  "code": "D04K162",
+  "diwan": 4,
+  "number": 162,
+  "source_file": "D04K162_فِي شَهْرِ رَمَضَانَ عَامَ أَلْسَشٍ.docx",
+  "incipit": "فَازَ الَّذِينَ حَافَظُوا عَلَى صِيَامْ",
+  "title": "فِي شَهْرِ رَمَضَانَ عَامَ أَلْسَشٍ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 17,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "0a5e650eaae97e446eed3e8d45498a6d1688b1bf837151d0058253826f2afc8c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ بَشَّرَ اللهُ تَبَارَكَ وَتَعَالَى زُوَّارَ نَاظِمِ هَذِهِ الْقَصِيدَةِ وَغَيْرَهُمْ مِنَ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ مَعًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "فِي شَهْرِ رَمَضَانَ عَامَ أَلْسَشٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "فَازَ الَّذِينَ حَافَظُوا عَلَى صِيَامْ",
+        "شَهْرٍ بِهِ أُغْلِقَ بَابٌ لِلْأُيَامْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "يَرَوْنَ أَفْضَلَ فُطُورٍ فِي الْقُبُورْ",
+        "وَفِي الْقِيَامَةِ مِنَ الْمُغْنِي الْكَبِيرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "شَهِدَ خَالِقُ الْوَرَى لِلصَّائِمِينْ",
+        "فِي رَمَضَانَ بِرِضَاهُ الْقَائِمِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "هِبَاتُهُمْ عِنْدَ الْإِلَهِ وَافِرَهْ",
+        "نَالُوا الْمُنَى فِي دَرَجَاتِ الْآخِرَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "رُدَّ لِغَيْرِهِمْ عَذَابُ النَّارِ",
+        "بِغَيْرِ دِرْهَمٍ وَلَا دِينَارِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "رَفَعَهُمْ بِرَمَضَانَ الرَّافِعُ",
+        "نَفَعَهُمْ بِالصَّلَوَاتِ النَّافِعُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَدَّ لَهُمْ مُنَى النُّفُوسِ الْبَاقِي",
+        "ذُو الْأَرَضِينَ السَّبْعِ وَالطِّبَاقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "ضِيَافَةُ الْبَاقِي لَدَى الْجِنَانِ",
+        "تَمْحُو عَنَاءَ الصَّوْمِ بِامْتِنَانِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "أَجْرُ الَّذِي مَا عِنْدَهُ لَا يَنْفَدُ",
+        "أَجْرٌ كَبِيرٌ مَا اعْتَرَاهُ نَفَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "نَفْعُ صِيَامِ الشَّهْرِ فِي الدَّارَيْنِ",
+        "يَكْفِيكُمُ الْعَارَيْنِ وَالنَّارَيْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "عَبَدْتُمُ اللهَ الْكَرِيمَ الْأَكْرَمَا",
+        "بِخَيْرِ شَهْرٍ قَدْ يَقُودُ الْكَرَمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "إِلَى سِوَاكُمْ تَنْتَحِي النِّيرَانُ",
+        "يَوْمَ الْقِيَامَةِ كَذَا الْخُسْرَانُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 13,
+      "hemistichs": [
+        "مَلَكْتُمُ النُّفُوسَ فِي النَّهَارِ",
+        "يَنْحُو لِغَيْرِكُمْ ذَوُو انْتِهَارِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 16,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 14,
+      "hemistichs": [
+        "أَبْوَابُ جَنَّاتِ النَّعِيمِ فُتِّحَتْ",
+        "لِلصَّائِمِينَ وَالْجَمِيعُ انْفَتَحَتْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 17,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 15,
+      "hemistichs": [
+        "لَكُمْ لَدَى الْفُطُورِ وَاللِّقَاءِ",
+        "يَا قَوْمِ فَرْحَتَانِ بِارْتِقَاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 18,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 16,
+      "hemistichs": [
+        "سَتَعْلَمُونَ أَنَّ رَبَّكُمْ كَرِيمْ",
+        "وَأَنَّ عِنْدَهُ أُجُورًا لَا تَرِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 19,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 17,
+      "hemistichs": [
+        "شَكَرْتُمُ اللهَ عَلَى شَهْرِ الصِّيَامْ",
+        "سَتَدْخُلُونَ جَنَّةً دُونَ إِيَامْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 20,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِهَذِهِ الْأَبْيَاتِ وَأَخْرَجَهَا إِلَيْهِمْ لِتَكُونَ فُطُورَهُمْ يَوْمَ الْعِيدِ وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

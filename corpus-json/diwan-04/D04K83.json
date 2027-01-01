@@ -1,0 +1,148 @@
+{
+  "code": "D04K83",
+  "diwan": 4,
+  "number": 83,
+  "source_file": "D04K83_مَوْلِدَهُ هَذَا.docx",
+  "incipit": "مَوْلِدُ خَيْرِ الْعَالَمِينَ أَحْمَدَا",
+  "title": "مَوْلِدَهُ هَذَا",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 9,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "2cd49760372936643dd4f8f10c92917ce1193f40c59136b959a3b7904139ea09",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ يَا مَنْ وَهَبْتَ لِي بِجَاهِ رَسُولِ اللهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ بَرَكَاتِ حُرُوفِ مَوْلِدِهِ الَّتِي قُلْتُ فِيهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "مَوْلِدَهُ هَذَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "مَوْلِدُ خَيْرِ الْعَالَمِينَ أَحْمَدَا",
+        "نَفَى لِغَيْرِنَا الْأَذَى وَالْكَمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وُضُوحُ كَوْنِ اللهِ لِي لِي بَانَا",
+        "فِي مَوْلِدٍ قَادَ لَنَا قُرْبَانَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "لِأَحْمَدَ الْمَاحِي تَقَدُّمٌ ظَهَرْ",
+        "وَنُورُهُ أَنْوَارَ غَيْرِهِ بَهَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "دُعَاءُ مَنْ بِهِ تَوَسَّلَ مُجَابْ",
+        "بِنُورِهِ الَّذِي يُزَحْزِحُ الْحِجَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "هُوَ السِّرَاجُ وَالْمُنِيرُ ظَاهِرَا",
+        "وَبَاطِنًا وَالْكُلُّ دَامَ طَاهِرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "هَدِيَّتِي مِنْهُ كَفَتْنِي الْعَارَا",
+        "قَبْلُ انْتَحَى وَالنَّارَ وَالْإِذْعَارَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "أَعْطَيْتُهُ كُلِّيَّتِي بِخِدْمَهْ",
+        "وَلَيْسَ تَنْحُو لِجِهَاتِي صَدْمَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "ذَبَبْتُ مُدَّةً لِغَيْرِهِ الضَّرَرْ",
+        "حُبًّا لَهُ وَصَانَ كُلِّي مَعْ دُرَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "أَزْكَى صَلَاةٍ بِسَلَامٍ سَرْمَدَا",
+        "مِنْ مَالِكِي أُدِيمُهَا لِأَحْمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "صَلِّ بِقَدْرِ عَظَمَةِ ذَاتِكَ وَسَلِّمْ وَبَارِكْ كَذَلِكَ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَاخْرِقِ الْعَادَةَ بِهَذِهِ الْأَبْيَاتِ لِكُلِّ مَنِ اعْتَنَى بِهَا خَرْقًا يَسُرُّ وَيَنْفَعُ وَلَا يَضُرُّ آمِينْ يَا رَبَّ الْعَالَمِينْ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

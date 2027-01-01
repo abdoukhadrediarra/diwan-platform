@@ -1,0 +1,181 @@
+{
+  "code": "D04K196",
+  "diwan": 4,
+  "number": 196,
+  "source_file": "D04K196_بِيَوْمِ الثُّلَاثَاءِ.docx",
+  "incipit": "بَيَّنَ لِي الْعَلِيمُ وَالْخَبِيرُ",
+  "title": "بِيَوْمِ الثُّلَاثَاءِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "03d3811038c5c94ac987c5f4e912eb8f41b3c1fa5e80ed082b71a74c9f60dc36",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَبَشَّرَنِي فِي كُلِّ أُسْبُوعٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِيَوْمِ الثُّلَاثَاءِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "بَيَّنَ لِي الْعَلِيمُ وَالْخَبِيرُ",
+        "تَبْيِينَ مَنْ تَدْبِيرُهُ التَّدْبِيرُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "يَنْقَادُ لِي فَتْحُ الْغُيُوبِ مِنْ عَلِيمْ",
+        "تَعْلِيمُهُ لِي قَادَ أَفْضَلَ عُلُومْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "وَاجَهَنِي ثَمَنُ مَا عَنِّيَ بَاعْ",
+        "مَنْ قَادَ لِي خَيْرَ هُدًى وَطُولَ بَاعْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "مَحَا ضَلَالِي وَشُكُوكِي وَالظُّنُونْ",
+        "مَنْ كَانَ لِي بِمَا يُبَيِّنُ الْفُنُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "إِلَيَّ قَادَ اللهُ أَجْرًا أَغْنَى",
+        "عَنِ الْحِسَابِ وَأَطَابَ الْمَغْنَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي ظُلْمٌ وَلَا ظَلَامُ",
+        "وَلَا تَحَاسُدٌ وَلَا مَلَامُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "ثَبَتَ لِي الرُّسُوخُ فِيمَا يَنْفَعُ",
+        "مِنَ الْعُلُومِ وَفِعَالِي تُرْفَعُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي اسْتِدْرَاجٌ أَوْ غُرُورُ",
+        "أَوْ مَكْرٌ أَوْ رَدٌّ وَلَا غُرُورُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "إِبْلِيسُ وَلَّى لِسِوَايَ مُدْبِرَا",
+        "وَيَشْتَكِي بَعْدَ الْفِرَارِ دَبَرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "ثَلَمَ أَسْلِحَتَهُ الَّتِي سَطَا",
+        "بِهَا إِلَيَّ مَنْ هَدَانِي مُقْسِطَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "إِذَا امْتَدَحْتُ الْمُنْتَقَى الَّذِي سَبَقْ",
+        "تَفْضِيلُهُ بَكَى اللَّعِينُ وَأَبَقْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "آتَانِيَ الْعَلِيمُ وَالْخَبِيرُ",
+        "كِتَابَ مَنْ تَدْبِيرُهُ التَّدْبِيرُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "تَبْشِيرًا يَغْبِطُنِي فِيهِ كَثِيرٌ مِمَّنْ يَغْبِطُهُمْ غَيْرُهُمْ أَبَدًا آمِينْ يَا رَبَّ الْعَالَمِينَ وَاجْعَلْ هَذِهِ الْقَصِيدَةَ مِنْ أَغْرَبِ الْكُشُوفَاتِ الْقَائِدَاتِ إِلَى عَيْنِ الْيَقِينِ وَحَقِّ الْيَقِينِ آمِينْ يَا عَلَّامَ الْغُيُوبِ يَا ذَا الْمُلْكِ وَالْمَلَكُوتِ يَا رَبَّ الْعَالَمِينَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينْ لَا إِلَهَ إِلَّا اللهُ سَيِّدُنَا وَمَوْلَانَا مُحَمَّدٌ رَسُولُ اللهِ عَلَيْهِ سَلَامُ اللهِ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "code": "D04K191",
+  "diwan": 4,
+  "number": 191,
+  "source_file": "D04K191_شَرَعْتُ يَوْمَ الْأَحَدِ.docx",
+  "incipit": "شَهِدَ لِي اللهُ تَعَالَى بِشُرُوعْ",
+  "title": "شَرَعْتُ يَوْمَ الْأَحَدِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "361c0a67c1e1a84f679a8f2789fdbc3f0aac2923622c703efeeea47c8eced0ea",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "شَرَعْتُ يَوْمَ الْأَحَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "شَهِدَ لِي اللهُ تَعَالَى بِشُرُوعْ",
+        "فِي رَمَضَانَ ذَائِهِ وَبِبُرُوعْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "رَدَّ الَّذِي أَمَّ جِهَاتِي مِنْ عُيُوبْ",
+        "بِغَيْرِ رَدٍّ لِي مُعَلِّمُ الْغُيُوبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "عَلَّمَنِي بِأَنَّهُ لِي كَانَا",
+        "مُذْ طَيَّبَ الْحَيَاةَ وَالْإِسْكَانَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "تَعَبِيَ امَّحَى بِلَا رُجُوعِ",
+        "لِي أَبَدًا وُقِيتُ ضُرَّ جُوعِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "يَقُودُ لِي مَا سَرَّنِي الْمُقِيتُ",
+        "وَانْقَادَ لِي إِلَى الْجِنَانِ الْقُوتُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "وَلَّى بِلَا قَصْدِ جِهَاتِيَ اللَّعِينْ",
+        "طَرَدَهُ لِغَيْرِ مَا لِيَ الْمُعِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَدَّ لِيَ السِّتْرَ الْجَمِيلَ اللهُ",
+        "لِوَجْهِهِ الْكَرِيمِ نِعْمَ اللهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "إِلَى يَدِي وَكَلْكَلِي قَادَ الْكِتَابْ",
+        "مَنْ لِسِوَى نَحْوِيَ وَجَّهَ الْعِتَابْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "لَمْ يَنْحُنِي وَلَيْسَ يَنْحُو جَسَدِي",
+        "دَاعِي طَبِيبٍ أَوْ أَذًى أَوْ مُفْسِدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "إِلَيَّ قَادَ اللهُ ذِكْرَهُ وَمَا",
+        "وَالَاهُ سَالِبًا إِلَيَّ الْأَقْوَمَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "حَفِظْتُ قُرْآنَ الْكَرِيمِ الْبَاقِي",
+        "بِإِذْنِهِ وَجَادَ لِي بِبَاقِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "دَعَوْتُهُ وَلِيَ جَادَ بِشُرُوعْ",
+        "بِلَا تَرَدُّدٍ وَجَادَ بِبُرُوعْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "فِي شَهْرِ رَمَضَانَ عَامَ مَسَشٍ وَمَضَيْتُ قَطْعًا لِوَجْهِ اللهِ تَبَارَكَ وَتَعَالَى وَاللهُ عَلَى مَا نَقُولُ وَكِيلٌ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

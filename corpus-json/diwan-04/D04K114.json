@@ -1,0 +1,181 @@
+{
+  "code": "D04K114",
+  "diwan": 4,
+  "number": 114,
+  "source_file": "D04K114_يُمْنَ كَزِ شَهْرِكَ رَجَبْ.docx",
+  "incipit": "يَقُولُ لَا إِلَهَ إِلَّا اللهُ",
+  "title": "يُمْنَ كَزِ شَهْرِكَ رَجَبْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "a7c1d4dac07c999cced45d92685071d6090b30a9c15eb46dcf9923cac10bcd1c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَهَبْ لِكَاتِبِ هَذِهِ الْحُرُوفِ وَلِكُلِّ مَنْ يَقْرَؤُهَا بِفَضْلِكَ وَجُودِكَ وَكَرَمِكَ وَبِجَاهِهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ فِي كُلِّ سَنَةٍ وَفِي كُلِّ شَهْرٍ وَفِي كُلِّ أُسْبُوعٍ وَفِي كُلِّ يَوْمٍ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "يُمْنَ كَزِ شَهْرِكَ رَجَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَقُولُ لَا إِلَهَ إِلَّا اللهُ",
+        "كُلِّي وَلَا إِلَهَ إِلَّا اللهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ اللهُ",
+        "أَفْضَلُ مَنْ أَرْسَلَهُ الْإِلَهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "نَبِيُّنَا أَحْمَدُ نُورُ الْأَنْبِيَآ",
+        "وَنُورُ رُسْلِ اللهِ عِنْدَ رَبِّيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "كِتَابُ أَحْمَدَ ابْنِ عَبْدِ اللهِ",
+        "خَزِينَتِي وَصَانَنِي عَنْ لَاهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "زِنْتُ بِسِرِّهِ مَكَاتِيبَ تَسُرْ",
+        "أَحْمَدَنَا مُيَسِّرًا لِي مَا عَسُرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "شَاهَدْتُ فِي الْقُرْآنِ وَالنَّبِيِّ",
+        "مَا جَادَ بِالظَّاهِرِ وَالْمَخْفِيِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "هَدَانِيَ الْإِلَهُ بِالْكِتَابِ",
+        "وَبِنَبِيِّهِ بِلَا عِتَابِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَبِّي الْإِلَهُ وَالنَّبِيُّ أَحْمَدُ",
+        "وَسِيلَتِي لَهُ وَإِنِّي أَحْمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "كَرَامَتِي كَوْنِيَ عَبْدَ اللهِ",
+        "خَدِيمَ عَبْدِهِ ابْنِ عَبْدِ اللهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "رَسُولُنَا أَحْمَدُ زَادِي لِلْإِلَهْ",
+        "صَلَّى عَلَيْهِ وَكَفَانِي ضُرَّ لَاهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "جَزَى الْإِلَهُ الْمُنْتَقَى خَيْرَ جَزَآ",
+        "فِي كُلِّ سَاعَةٍ وَسَاعَةِ الْجَزَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "بِعْتُ بِلَا إِلَهَ إِلَّا اللهُ",
+        "سِرًّا وَلَا إِلَهَ إِلَّا اللهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

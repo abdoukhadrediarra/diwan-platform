@@ -1,0 +1,181 @@
+{
+  "code": "D04K89",
+  "diwan": 4,
+  "number": 89,
+  "source_file": "D04K89_لَيْلَةُ بَلْسَشٍ بُشَرٌ.docx",
+  "incipit": "لِخَيْرِ كُلِّ وَالِدٍ وَوَلَدِ",
+  "title": "لَيْلَةُ بَلْسَشٍ بُشَرٌ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "12e7433d7cec33a70525ab019625b0d9c9811a619ea05966f7e99fc8a6609218",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا وَتَقَبَّلْ مِنِّي هَذِهِ الْأَبْيَاتِ بِبَرَكَاتِهِ النَّافِعَاتِ النَّامِيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "لَيْلَةُ بَلْسَشٍ بُشَرٌ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "لِخَيْرِ كُلِّ وَالِدٍ وَوَلَدِ",
+        "قَادَ الْعُلَى ذُو قِدَمٍ لَمْ يَلِدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "يَقُودُ خَطِّي لِصِحَاحِ السَّنَدِ",
+        "حُبِّيَ لِلْحَقِّ وَبُغْضُ الْفَنَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "لَمْ يُوجِبِ الْخِدْمَةَ حُبُّ الْعَسْجَدِ",
+        "بَلْ حُبُّ مَنْ جَعَلَ نُورَ السُّجَّدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "هَدَانِيَ الْأَكْرَمُ يَوْمَ الْأَحَدِ",
+        "وَلَيْسَ لِي سِوَاهُ مِنْ مُلْتَحَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "تَوْفِيقُهُ جَلَّ يَقُودُ خَلَدِي",
+        "وَلِيَ قَادَ مُخْجِلَ التَّجَلُّدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "بَرَكَةُ الْمَاحِي تَزِيدُ مَدَدِي",
+        "وَلِسِوَايَ زَحْزَحَتْ تَخَدُّدِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "لِلْمُنْتَقَى أَوْصَلْتُ فَيْضَ الْأَحَدِ",
+        "لَهُ بُشَارَةً حَمَتْ عَنْ مُلْحِدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "سَاقَ النَّبِيُّ كُلَّ مَا لَمْ يُحْمَدِ",
+        "لِغَيْرِ نَحْوِيَ بِسَوْقِ الصَّمَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "شَكَرْتُ ذَا الْعَرْشِ عَلَى مُحَمَّدِ",
+        "السَّابِقِ الْمَرْفُوعِ دُونَ عَمَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "بَانَ لِمَنْ لَمْ يَكُ ذَا تَمَرُّدِ",
+        "سَبْقُ النَّبِيِّ وَالرَّسُولِ الْمُفْرَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "شَكَرْتُ ذَا الْكُرْسِيِّ دُونَ وَبَدِ",
+        "عَلَى أَبِي الْقَاسِمِ نُورِ الْعُبَّدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "رِضْوَانُ ذِي الْعَرْشِ الَّذِي لَمْ يَلِدِ",
+        "عَلَى جُمُوعِ خَيْرِ كُلِّ وَلَدِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "آمِينْ يَا رَبَّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

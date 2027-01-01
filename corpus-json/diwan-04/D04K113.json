@@ -1,0 +1,183 @@
+{
+  "code": "D04K113",
+  "diwan": 4,
+  "number": 113,
+  "source_file": "D04K113_يَوْمُ الْخَمِيسِ فِي رَجَبْ.docx",
+  "incipit": "يَا مُتَعَلِّقُونَ كُونُوا مُؤْمِنِينْ",
+  "title": "يَوْمُ الْخَمِيسِ فِي رَجَبْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 14,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "d1c51be24b9ec3d1f505eaaf80121af1df5b60257cda063231339cf11eda857c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "يَوْمُ الْخَمِيسِ فِي رَجَبْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَا مُتَعَلِّقُونَ كُونُوا مُؤْمِنِينْ",
+        "وَمُسْلِمِينَ طَاعَةً وَمُحْسِنِينْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وَاجَهْتُكُمْ بِهَذِهِ النَّصِيحَهْ",
+        "فَلْتَقْبَلُوهَا وَاقْرَءُوا الْفَصِيحَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مُمْتَثِلِينَ كُلَّ مَا بِهِ أَمَرْ",
+        "رَبُّكُمُ الَّذِي هَدَاكُمْ وَعَمَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "اجْتَنِبُوا جُمْلَةَ مَا عَنْهُ نَهَى",
+        "رَبُّكُمُ الَّذِي هَدَى ذَوِي النُّهَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "لَكُمْ طَلَبْتُ مِنْهُ غُفْرَانًا يَدُومْ",
+        "تُوبُوا مَعًا لِرَبِّنَا الْبَاقِي الْقَدِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "خُذُوا الْحَلَالَ وَاتْرُكُوا الْحَرَامَا",
+        "وَلْتَطْلُبُوا بِالْوَرَعِ الْمَرَامَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "مَنْ أَكَلَ الْحَلَالَ أَرْضَى الرَّبَّا",
+        "أَمَّا الْحَرَامُ فَهْوَ يُرْضِي الْخِبَّا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "يَا أَيُّهَا الْعِبَادُ رُومُوا بِالتُّقَى",
+        "كَرَمَ بَاقٍ جَاذِبٍ ذَا الِارْتِقَآ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "سَفِهَ مَنْ يَطْلُبُ جَنَّاتٍ بِلَا",
+        "عِبَادَةٍ فَإِنَّهُ لَنْ يُقْبَلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "فَازَ الَّذِي أَقْبَلَ لِلْخَيْرَاتِ",
+        "بِتَوْبَةٍ مِنْ جُمْلَةِ الْحَسْرَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "يَا أَيُّهَا الْجُهَّالُ فَلْتَعَلَّمُوا",
+        "فَرَائِضَ الْأَعْيَانِ وَلْتَسْتَسْلِمُوا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "رُمْتُ لَكُمْ سَعَادَةَ الدَّارَيْنِ",
+        "بِمَنْ حَمَانِيَ عَنِ الْعَارَيْنِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 13,
+      "hemistichs": [
+        "جُدْتُ لَكُمْ بِهَذِهِ النَّصِيحَهْ",
+        "وَإِنَّهَا تَكْفِيكُمُ الْفَضِيحَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 14,
+      "hemistichs": [
+        "بِجَاهِ مَنْ قَادَ جَمِيعَ الْمُؤْمِنِينْ",
+        "عَلَيْهِ تَسْلِيمَا مُحِبِّ الْمُحْسِنِينْ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

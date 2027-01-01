@@ -1,0 +1,181 @@
+{
+  "code": "D04K140",
+  "diwan": 4,
+  "number": 140,
+  "source_file": "D04K140_شَهْرَ رَمَضَانَ هَذَا.docx",
+  "incipit": "شَكَرْتُ بِالْقَلْبِ إِلَهِي شُكْرَا",
+  "title": "شَهْرَ رَمَضَانَ هَذَا",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "f410343dcaaf8f4b98a38c31e5ab014eae0d0cb3de11f7b5d54e120146f946fb",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى مَنْ وَهَبْتَ لِي بِجَاهِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "شَهْرَ رَمَضَانَ هَذَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "شَكَرْتُ بِالْقَلْبِ إِلَهِي شُكْرَا",
+        "يَعْصِمُنِي مِمَّا يُؤَدِّي مَكْرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "هُوَ الْإِلَهُ وَهُوَ الرَّحْمَانُ",
+        "وَهْوَ الرَّحِيمُ وَلَهُ الْأَزْمَانُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "رَسُولُهُ نَبِيُّهُ مُحَمَّدُ",
+        "صَلَّى عَلَيْهِ خَيْرُ خَلْقٍ يُحْمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "رَضِيتُ عَنْهُ كُلَّ رِضْوَانٍ بِلَا",
+        "سُخْطٍ وَإِنَّهُ حَيَاتِي قَبِلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "مَلَّكَنِي كِتَابَهُ وَمَا أَبَاحْ",
+        "لِيَ إِلَى الْجِنَانِ أَنْفَعَ رَبَاحْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "ضَيْقِيَ قَبْلَ الشَّهْرِ ذَا أَزَالَا",
+        "عَنِّي وَلِي كَانَ وَلَنْ يَزَالَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "إِلَى سِوَى ذَاتِي وَنَحْوِي يَنْتَحِي",
+        "مَكْرٌ وَسُوءٌ كَأَذًى مُنْفَتِحِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "نَفَعَنِي بِالْعِلْمِ وَالْحَلَالِ",
+        "وَلَيْسَ يَنْحُونِي ذُو الْإِضْلَالِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "هُوَ الَّذِي بَيْنِي وَبَيْنَ كُلِّ شَرْ",
+        "حَالَ وَلِي خَلَّدَ أَفْضَلَ بُشَرْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "أَشْكُرُهُ عَلَى الْكِتَابِ وَعَلَى",
+        "سَيِّدِنَا مُحَمَّدٍ بَابِ الْعُلَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "ذَكَرْتُهُ الْيَوْمَ بِشَهْرِهِ الْعَظِيمْ",
+        "وَإِنَّهُ أَجْدَرُ بِالدُّرِّ النَّظِيمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "أَشْكُرُهُ وَلَيْسَ يُفْضِي مَكْرَا",
+        "لِيَ وَيَشْكُرُ حَيَاتِي شُكْرَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 15,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "وَغَيْرَهُ مِنَ الشُّهُورِ وَالْأَيَّامِ وَالنِّعَمِ الظَّاهِرَةِ وَالْبَاطِنَةِ سَيِّدَنَا يَا خَيْرَ مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَاجْعَلْ هَذِهِ الْأَبْيَاتِ مِنْ أَعْجَبِ الْخَوَارِقِ يَا مَنْ لَهُ الْمَغَارِبُ وَالْمَشَارِقُ وَغَيْرُهَا مِنْ كُلِّ جِهَةٍ وَمَكَانٍ يَا خَيْرَ مَنْ سَكَّنَ وَأَمَّنَ بِإِسْكَانٍ آمِينْ يَا رَبَّ الْعَالَمِينَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

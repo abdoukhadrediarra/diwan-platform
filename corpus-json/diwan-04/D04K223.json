@@ -1,0 +1,161 @@
+{
+  "code": "D04K223",
+  "diwan": 4,
+  "number": 223,
+  "source_file": "D04K223_الْحَقُّ مِنْ رَبِّكُمْ.docx",
+  "incipit": "إِنَّ نَبِيَّنَا الرَّسُولَ أَحْمَدَا",
+  "title": "الْحَقُّ مِنْ رَبِّكُمْ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 100,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 12,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "85b9b02ea0341b21cd62d91ce8eefee3fbc0e70b09b71900685b39b9811c7f0c",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "الْحَقُّ مِنْ رَبِّكُمْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "إِنَّ نَبِيَّنَا الرَّسُولَ أَحْمَدَا",
+        "قَدَّمَهُ مَنْ لَا يَزَالُ صَمَدَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "لِلْمُصْطَفَى مَا لَمْ يَكُنْ وَلَا يَكُونْ",
+        "لِغَيْرِهِ مِمَّنْ لَهُ كُنْ فَيَكُونْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "حَازَ نَبِيُّ اللهِ مَا لَا يَعْلَمُهْ",
+        "إِلَّا الَّذِي اللَّوْحُ لَهُ وَقَلَمُهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "قَدَّمَ خَيْرَ الْمُرْسَلِينَ الْمُرْسِلُ",
+        "عَلَى الْجَمِيعِ وَاقْتَفَتْهُ الرُّسُلُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "قَدَمُ أَحْمَدَ عَلَى رِقَابِ مَنْ",
+        "مَضَوْا وَمَنْ يَأْتِي وَمَنْ فِي ذَا الزَّمَنْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "مُحَمَّدٌ صَلَّى عَلَيْهِ اللهُ",
+        "عَلَى الْوَرَى فَضَّلَهُ مَوْلَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "نَبِيُّنَا أَحْمَدُ مَا دَانَاهُ",
+        "عَبْدٌ لَدَى بَاقٍ لَهُ أَدْنَاهُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "رَسُولُنَا أَحْمَدُ فَاقَ الرُّسُلَا",
+        "وَالْأَنْبِيَآ فَضَّلَهُ مَنْ أَرْسَلَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "بَشَّرَنِي مَعَ الرِّضَى مُحَمَّدُ",
+        "صَلَّى وَسَلَّمَ عَلَيْهِ الصَّمَدُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "بِاللهِ لَمْ يَأْتِ وَلَيْسَ يَأْتِي",
+        "مِثْلُ ابْنِ عَبْدِ اللهِ ذِي الْآيَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "كِتَابُهُ كُلَّ كِتَابٍ نَسَخَا",
+        "وَإِنَّهُ بِغَيْرِهِ لَنْ يُنْسَخَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 12,
+      "hemistichs": [
+        "مَنْ رَامَ فِي الْخَلْقِ نَظِيرَ أَحْمَدَا",
+        "أَعْجَزَهُ مَنْ لَا يَزَالُ الصَّمَدَا"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}

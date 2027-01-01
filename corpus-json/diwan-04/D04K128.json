@@ -1,0 +1,170 @@
+{
+  "code": "D04K128",
+  "diwan": 4,
+  "number": 128,
+  "source_file": "D04K128_يَوْمِ نِصْفِ شَعْبَانِهِ.docx",
+  "incipit": "يَا مَنْ لَهُ الْأَيَّامُ وَالشُّهُورُ",
+  "title": "يَوْمِ نِصْفِ شَعْبَانِهِ",
+  "title_source": "name_line",
+  "is_acrostic": true,
+  "acrostic_match": 92,
+  "hemistichs_per_bayt": 2,
+  "bayt_count": 11,
+  "has_open_flags": false,
+  "status": "published",
+  "content_hash": "eb379ea61c13f0b881724b7f5de878974380f09d43b40c87adb32633c40b7de8",
+  "warnings": [],
+  "lines": [
+    {
+      "position": 1,
+      "section": "muqaddima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَهَبْ لِي بِجَاهِهِ صَلَّى اللهُ تَعَالَى عَلَيْهِ وَسَلَّمَ بَرَكَاتِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 2,
+      "section": "title",
+      "kind": "title",
+      "bayt_number": null,
+      "hemistichs": [
+        "يَوْمِ نِصْفِ شَعْبَانِهِ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 3,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 1,
+      "hemistichs": [
+        "يَا مَنْ لَهُ الْأَيَّامُ وَالشُّهُورُ",
+        "وَغَيْرُهَا يَا مَنْ لَهُ الدُّهُورُ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 4,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 2,
+      "hemistichs": [
+        "وَجِّهْ صَلَاةً وَسَلَامًا عَنِّي",
+        "مِنْكَ إِلَى الْمُخْتَارِ بَابِ الْمَنِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 5,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 3,
+      "hemistichs": [
+        "مِنْكَ إِلَى الْمُخْتَارِ أَوْصِلْ عَنِّيَا",
+        "بُشَارَةً وَلْتَتَقَبَّلْ مِنِّيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 6,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 4,
+      "hemistichs": [
+        "نَاجَيْتُكَ الْعَامَ بِلَا مُجَاهَدَهْ",
+        "أَغْنَيْتَنِي عَنْهَا وَعَنْ مُجَاهَدَهْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 7,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 5,
+      "hemistichs": [
+        "صَلِّ وَسَلِّمْ سَرْمَدًا عَنِّي عَلَى",
+        "سَيِّدِنَا مُحَمَّدٍ بَابِ الْعُلَى"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 8,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 6,
+      "hemistichs": [
+        "فَكَكْتَ دُونَ كُلْفَةٍ رَقَبَتِي",
+        "يَا مَنْ بِهِ تَرْفَعُ لِي مَرْتَبَتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 9,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 7,
+      "hemistichs": [
+        "شَهِدْتُ أَنَّكَ الْإِلَهُ الْمُنْفَرِدْ",
+        "وَكُلُّ مَا كَفَيْتَهُ لَيْسَ يَرِدْ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 10,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 8,
+      "hemistichs": [
+        "عَلَيَّ مُنَّ بِعُلُومِ الْأَصْفِيَآ",
+        "وَبِكِتَابَتِيَ كُلَّ دَآ اشْفِيَا"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 11,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 9,
+      "hemistichs": [
+        "بَارِكْ لِيَ اللَّهُمَّ فِي كُلِّيَّتِي",
+        "وَمِنِّيَ اشْكُرْ عَمَلِي وَنِيَّتِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 12,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 10,
+      "hemistichs": [
+        "نَفَعْتَنِي نَفْعًا يَفُوقُ ظَنِّي",
+        "وَأَبَدًا كُنْ لِي بِأَعْلَى مَنِّ"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 13,
+      "section": "matn",
+      "kind": "bayt",
+      "bayt_number": 11,
+      "hemistichs": [
+        "هَبْ لِيَ كُلَّ سَنَةٍ وَشَهْرِ",
+        "وَكُلَّ يَوْمٍ وَلْتُطِبْ لِي دَهْرِي"
+      ],
+      "acrostic_spans": []
+    },
+    {
+      "position": 14,
+      "section": "khatima",
+      "kind": "prose",
+      "bayt_number": null,
+      "hemistichs": [
+        "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      ],
+      "acrostic_spans": []
+    }
+  ]
+}
