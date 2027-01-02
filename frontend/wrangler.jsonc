@@ -19,5 +19,19 @@
     // and add your own domain once it is connected, comma-separated
     "NG_ALLOWED_HOSTS": "diwan-web.abdoukhadremak.workers.dev,addiwaan.com,www.addiwaan.com"
   },
-  "observability": { "enabled": true }
+  
+   // ...
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  }
 }
