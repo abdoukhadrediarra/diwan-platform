@@ -20,8 +20,10 @@
     "NG_ALLOWED_HOSTS": "diwan-web.abdoukhadremak.workers.dev,addiwaan.com,www.addiwaan.com"
   },
   
-   // ...
-  "observability": {
+   "observability": {
+    "enabled": false,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
     "logs": {
       "enabled": true,
       "head_sampling_rate": 1,
@@ -29,9 +31,12 @@
       "persist": true
     },
     "traces": {
-      "enabled": false,
+      "enabled": true,
       "head_sampling_rate": 1,
       "persist": true
+    },
+    "issue_detection": {
+      "enabled": true
     }
   }
 }
